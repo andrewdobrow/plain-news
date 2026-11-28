@@ -22,7 +22,7 @@ TRUSTED_PUBLISHER_DOMAINS={
  'CNN':('cnn.com',),'NBC News':('nbcnews.com',),'CBS News':('cbsnews.com',),'ABC News':('abcnews.go.com',),'Fox News':('foxnews.com',),'USA Today':('usatoday.com',),
  'Politico':('politico.com',),'Axios':('axios.com',),'The Hill':('thehill.com',),'The Verge':('theverge.com',),'Ars Technica':('arstechnica.com',),'TechCrunch':('techcrunch.com',),
  'Variety':('variety.com',),'Rolling Stone':('rollingstone.com',),'ESPN':('espn.com',),'CBS Sports':('cbssports.com',)}
-_LOCKS={}; _LOCK_GUARD=threading.Lock()
+_LOCKS={}; _LOCK_GUARD=threading.Lock(); _NATIVE_HTML_PARSE_LOCK=threading.Lock()
 
 def get_domain(url):
     try:return urlsplit(str(url or '')).netloc.casefold().split(':',1)[0].removeprefix('www.')
@@ -144,8 +144,12 @@ def fetch_article_text(url,*,cache,max_words=2500,content_hint=''):
             if r.status_code==200:
                 page=r.text
                 try:
-                    import trafilatura
-                    cand=_clean_article_text(trafilatura.extract(page,url=url,include_comments=False,include_tables=False,favor_precision=False) or '',max_words)
+                    # Keep native lxml/trafilatura parsing single-threaded;
+                    # downloads can still run concurrently.
+                    with _NATIVE_HTML_PARSE_LOCK:
+                        import trafilatura
+                        raw_text=trafilatura.extract(page,url=url,include_comments=False,include_tables=False,favor_precision=False)
+                    cand=_clean_article_text(raw_text or '',max_words)
                     if len(cand.split())>=FULL_SOURCE_WORDS:text=cand
                 except Exception:pass
                 if not text:

@@ -231,7 +231,7 @@ def get_client():
         if anthropic is None:
             raise RuntimeError("anthropic package is required to generate Plain News content")
         _usage_tracker = ModelUsageTracker(OUTPUT_DIR / "data" / "model-usage-report.json")
-        _client = instrument_anthropic_client(anthropic.Anthropic(api_key=api_key), _usage_tracker)
+        _client = instrument_anthropic_client(anthropic.Anthropic(api_key=api_key, max_retries=0), _usage_tracker)
     return _client
 
 def write_model_usage_report():
@@ -1689,6 +1689,14 @@ def render_index(all_categories, market_data=None, market_live=False, top_cat=No
     heroes_html  = hero_section("all", top_cat["category_label"], top_cat["hero"], visible=True)
     for cat in all_categories:
         heroes_html += hero_section(cat["category_key"], cat["category_label"], cat["hero"], visible=False)
+    available_keys = {cat["category_key"] for cat in all_categories}
+    for key, cfg in CATEGORIES.items():
+        if key not in available_keys:
+            heroes_html += (
+                f'<section data-cat-hero="{key}" style="display:none" class="section-unavailable">'
+                f'<h2>{cfg["label"]}</h2><p>No verified current stories available in this section. '
+                '<a href="/archive.html">Browse the archive</a>.</p></section>'
+            )
 
     # -- Card grid -- category heroes + regular cards, sorted by urgency --
     all_cards = []
@@ -3325,7 +3333,8 @@ def _repair_misbound_live_section_heroes(categories, archive, client):
             hero.get("headline", ""), archive,
             hero.get("link", ""), hero.get("story_id", ""),
         )
-        if not matching or canonical_reuse_is_corroborated(hero, matching):
+        misbound = bool(matching and not canonical_reuse_is_corroborated(hero, matching))
+        if not misbound and _fresh_surface_item(hero, archive, max_hours=72):
             continue
         key = category.get("category_key", "")
         label = category.get("category_label", key)
@@ -3344,7 +3353,7 @@ def _repair_misbound_live_section_heroes(categories, archive, client):
                 replacement = _expand_verified_homepage_card(client, {
                     "item": card, "category_key": key, "category_label": label,
                 })
-                if not _fresh_surface_item(replacement, archive):
+                if not _fresh_surface_item(replacement, archive) or surface_errors(replacement, key, hero=True):
                     continue
             except Exception as exc:
                 print(f"  {label}: fresh-card hero repair declined: {type(exc).__name__}: {exc}")
@@ -3355,11 +3364,28 @@ def _repair_misbound_live_section_heroes(categories, archive, client):
             category["cards"].pop(i)
             fixed += 1
             print(
-                f"  {label}: replaced poisoned lead {old_title[:65]!r} "
+                f"  {label}: replaced stale or poisoned lead {old_title[:65]!r} "
                 f"with independently sourced fresh lead {hero.get('headline','')[:65]!r}"
             )
             break
     return fixed
+
+
+def _omit_unrecoverable_stale_sections(categories, archive, *, max_hours=72, now=None):
+    """Remove an ordinary stale section only if no protected update is lost."""
+    omitted = []
+    for category in list(categories):
+        if _fresh_surface_item(category.get("hero"), archive, max_hours, now=now):
+            continue
+        items = [category.get("hero") or {}, *(category.get("cards") or []),
+                 *(category.get("protected_material_update_commits") or [])]
+        if any(_validated_material_update_target(item) or item.get("pre_generation_material_update") for item in items):
+            raise RuntimeError("Cannot omit stale section containing a protected material update")
+        key = category.get("category_key", "")
+        print(f"  {key}: no safe fresh lead; temporarily omitted from current edition")
+        categories.remove(category)
+        omitted.append(key)
+    return omitted
 
 
 def _verify_surface_hero_freshness(categories, archive, *, max_hours=72, now=None):
@@ -3527,6 +3553,7 @@ def main():
     )
     _source_quality_report(source_sets)
 
+    omitted_sections = []
     for cat_key,cfg in CATEGORIES.items():
         sources=source_sets.get(cat_key,[])
         data=None; cacheable=False; live_error=None
@@ -3536,10 +3563,15 @@ def main():
                 data=dict((cached or {}).get("data") or cached);print(f"  {cfg['label']}: generation cache hit")
             else:
                 print(f"Assigning/writing: {cfg['label']}...");budget=float(os.environ.get("PLAIN_CATEGORY_GENERATION_BUDGET_SECONDS","180") or 180);last=None
-                for attempt in range(1,3):
-                    try:data=run_live_assignment_category(client,cat_key,cfg["label"],sources,card_count=CARDS_PER_CATEGORY,timeout_seconds=budget);cacheable=True;break
-                    except Exception as exc:last=exc;print(f"  attempt {attempt}/2 failed: {type(exc).__name__}: {exc}")
-                if data is None:live_error=f"generation failed after bounded retries: {last}"
+                # The assignment pipeline already performs bounded writer recovery.
+                # Never replay a whole paid category on an ordinary generation error.
+                try:
+                    data=run_live_assignment_category(client,cat_key,cfg["label"],sources,card_count=CARDS_PER_CATEGORY,timeout_seconds=budget)
+                    cacheable=True
+                except Exception as exc:
+                    last=exc
+                    print(f"  Category generation failed (no full-category retry): {type(exc).__name__}: {exc}")
+                if data is None:live_error=f"generation failed: {last}"
         else:
             live_error="no source candidates survived classification/recovery"
 
@@ -3595,12 +3627,17 @@ def main():
                 )
             data=recover_category_from_archive(cat_key,cfg["label"],archive)
             if data is None:
-                raise RuntimeError(f"Required {cfg['label']} category has neither a safe live edition nor a recent canonical recovery: {live_error}")
+                if any(source.get("pre_generation_material_update") for source in sources):
+                    raise RuntimeError(f"{cfg['label']}: no safe edition for protected material update: {live_error}")
+                omitted_sections.append({"category":cat_key,"reason":str(live_error)})
+                print(f"  {cfg['label']}: temporarily omitted; no verified current edition ({live_error})")
+                continue
             print(f"  {cfg['label']}: archive recovery activated ({live_error})")
         elif cacheable:
             cache.put("categories",ck,{"data":data},ttl_seconds=6*3600)
         all_categories.append(data)
-    if len(all_categories)!=len(CATEGORIES):raise RuntimeError(f"Required category coverage incomplete: {len(all_categories)}/{len(CATEGORIES)}")
+    if not all_categories:
+        raise RuntimeError("No safe current sections; preserving the previous edition")
 
     assignment_report={"generated_at":datetime.utcnow().isoformat()+"Z","assignment_editor_model":"claude-sonnet-5","writer_model":"claude-sonnet-4-5","categories":[{"category_key":c.get("category_key"),"hero_source_index":c.get("hero",{}).get("source_index"),"card_source_indexes":[x.get("source_index") for x in c.get("cards",[])],"diagnostics":c.get("assignment_editor",{})} for c in all_categories]}
     (OUTPUT_DIR/"assignment-editor-report.json").write_text(json.dumps(assignment_report,ensure_ascii=False,indent=2),encoding="utf-8")
@@ -3612,6 +3649,10 @@ def main():
     _archive_depth_backfill(all_categories, archive, target_cards=CARDS_PER_CATEGORY, max_age_days=2)
     _prune_stale_surface_cards(all_categories, archive)
     _repair_misbound_live_section_heroes(all_categories, archive, client)
+    omitted_sections.extend({"category":key,"reason":"no safe fresh section lead"} for key in _omit_unrecoverable_stale_sections(all_categories, archive))
+    (OUTPUT_DIR/"section-availability-report.json").write_text(json.dumps({"omitted":omitted_sections,"available":[c["category_key"] for c in all_categories]},indent=2),encoding="utf-8")
+    if not all_categories:
+        raise RuntimeError("No safe current sections remain after freshness validation")
     _verify_surface_hero_freshness(all_categories, archive)
 
     rotator=FallbackRotator(OUTPUT_DIR,SITE_URL);used=set()
@@ -3677,4 +3718,9 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    finally:
+        if _generation_cache is not None:
+            _generation_cache.save(force=True)
+        write_model_usage_report()
