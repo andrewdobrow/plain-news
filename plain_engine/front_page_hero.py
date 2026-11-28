@@ -289,7 +289,9 @@ def evaluate_front_page_candidates(all_categories, archive=None, *, now=None, he
             if not isinstance(item, dict) or not str(item.get("headline") or "").strip():
                 continue
             reason = ""
-            if key in BLOCKED_CATEGORIES:
+            if item.get("_rolling_earlier"):
+                reason = "retained_earlier_category_coverage"
+            elif key in BLOCKED_CATEGORIES:
                 reason = "sports_entertainment_not_eligible"
             elif _SPORTS_EVENT.search(str(item.get("headline") or "")) or _ENTERTAINMENT_EVENT.search(str(item.get("headline") or "")):
                 reason = "misclassified_sports_entertainment_content"

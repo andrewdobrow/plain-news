@@ -42,7 +42,7 @@ from plain_engine.article_quality import enforce_category_quality, write_quality
 from plain_engine.publication_surface import surface_errors, category_fit_reasons, canonical_reuse_is_corroborated, verify_category_heroes
 from plain_engine.model_usage import ModelUsageTracker, instrument_anthropic_client, GenerationStageStop
 from plain_engine.openai_editorial_client import make_openai_editorial_client, DEFAULT_OPENAI_MODEL
-from plain_engine.incremental_edition import StoryCopyCache, select_incremental_sources, plan_for_selected_sources, fill_incremental_cards, carry_previous_cards
+from plain_engine.incremental_edition import StoryCopyCache, select_incremental_sources, plan_for_selected_sources, fill_incremental_cards, rolling_inventory
 from plain_engine.model_response import extract_model_text, parse_first_json_value
 from plain_engine.semantic_publication_gate import retrieve_recent_candidates, adjudicate_candidates, ACTION_DUPLICATE, ACTION_UPDATE, ACTION_NEW, ACTION_HOLD
 from plain_engine.semantic_material_update import compose_material_update
@@ -241,7 +241,8 @@ IMAGE_BANK_FEEDS = [
     "https://news.yahoo.com/rss/science",
     "https://news.yahoo.com/rss/health",
 ]
-CARDS_PER_CATEGORY     = 8
+CARDS_PER_CATEGORY     = 5  # One section lead plus five supporting stories.
+ROLLING_ARCHIVE_BOOTSTRAP_DAYS = 14
 OUTPUT_DIR             = Path(__file__).parent.parent
 SITE_URL               = "https://plainnews.app"
 SITE_NAME              = "Plain"
@@ -1281,10 +1282,11 @@ def format_age(published_str):
             return "A few minutes ago"
         if dt_et.date() == now_et.date():
             return time_str
-        if mins < 2880:
+        if (now_et.date() - dt_et.date()).days == 1:
             return f"Yesterday, {time_str}"
         months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]
-        return f"{months[dt_et.month-1]} {dt_et.day}, {time_str}"
+        year = f", {dt_et.year}" if dt_et.year != now_et.year else ""
+        return f"{months[dt_et.month-1]} {dt_et.day}{year}, {time_str}"
     except Exception:
         return ""
 
@@ -1693,6 +1695,8 @@ def render_index(all_categories, market_data=None, market_live=False, top_cat=No
         credit_html = f'<figcaption class="img-credit">Photo: {img_credit}</figcaption>' if img_url and img_credit else ""
         img_html   = f'<figure class="hero-image-wrap"><img class="hero-image" src="{img_url}" alt="{hero["headline"]}" loading="lazy">{credit_html}</figure>' if img_url else ""
         pub_time   = hero.get("published") or f"Today, {timestamp}"
+        if hero.get("_rolling_earlier"):
+            pub_time = "Earlier coverage · " + pub_time
         # Look up actual archived slug so share URL matches the real article page
         _archive   = load_archive(OUTPUT_DIR / "archive.json")
         _matched = find_matching_entry(hero.get("headline",""), _archive, hero.get("link",""), hero.get("story_id",""))
@@ -1762,6 +1766,8 @@ def render_index(all_categories, market_data=None, market_live=False, top_cat=No
             "is_hero":       True,
             "story_id":      hero.get("story_id", ""),
             "event_key":     hero.get("event_key", ""),
+            "published":     hero.get("published", ""),
+            "_rolling_earlier": bool(hero.get("_rolling_earlier")),
         })
 
     # Add regular cards
@@ -1788,7 +1794,7 @@ def render_index(all_categories, market_data=None, market_live=False, top_cat=No
             (selected_story_id and sid == selected_story_id)
             or (selected_headline_key and title == selected_headline_key)
         )
-    topnews_pool = [card for card in all_cards if not same_as_front_page_hero(card)]
+    topnews_pool = [card for card in all_cards if not card.get("_rolling_earlier") and not same_as_front_page_hero(card)]
     topnews_cards = global_rank(topnews_pool, dedupe_against=top_cat["hero"]["headline"])
 
     # Mark which cards are in the Top News set (by identity) so the JS filter can
@@ -1821,6 +1827,8 @@ def render_index(all_categories, market_data=None, market_live=False, top_cat=No
         ck        = card["cat_key"]
         cl        = card["cat_label"]
         card_time = card.get("published") or timestamp
+        if card.get("_rolling_earlier"):
+            card_time = "Earlier coverage · " + card_time
         is_hero_attr = ' data-is-hero="true"' if card.get("is_hero") else ""
         topnews_attr = ' data-topnews="true"' if id(card) in topnews_ids else ""
         cards_html += f"""
@@ -3423,11 +3431,13 @@ def _repair_misbound_live_section_heroes(categories, archive, client):
     return fixed
 
 
-def _omit_unrecoverable_stale_sections(categories, archive, *, max_hours=72, now=None):
+def _omit_unrecoverable_stale_sections(categories, archive, *, max_hours=72, now=None, rolling=False):
     """Remove an ordinary stale section only if no protected update is lost."""
     omitted = []
     for category in list(categories):
         if _fresh_surface_item(category.get("hero"), archive, max_hours, now=now):
+            continue
+        if rolling and _verified_retained_section_lead(category, archive, now=now):
             continue
         items = [category.get("hero") or {}, *(category.get("cards") or []),
                  *(category.get("protected_material_update_commits") or [])]
@@ -3440,18 +3450,89 @@ def _omit_unrecoverable_stale_sections(categories, archive, *, max_hours=72, now
     return omitted
 
 
-def _verify_surface_hero_freshness(categories, archive, *, max_hours=72, now=None):
+def _verify_surface_hero_freshness(categories, archive, *, max_hours=72, now=None, rolling=False):
     """Fail closed before publishing an out-of-date section lead."""
     stale = [
         (c.get("category_key", ""), (c.get("hero") or {}).get("headline", ""))
         for c in categories
         if not _fresh_surface_item(c.get("hero"), archive, max_hours, now=now)
+        and not (rolling and _verified_retained_section_lead(c,archive,now=now))
     ]
     if stale:
         raise RuntimeError(
             "Stale or undated section lead(s) cannot appear as current news: "
             + repr(stale)
         )
+
+
+def _rolling_item_age(item, archive, *, now=None):
+    """Use original source/corroborated archive time, never a new run timestamp."""
+    if not isinstance(item,dict):return None
+    row=find_matching_entry(item.get("headline",""),archive,item.get("link",""),item.get("story_id",""))
+    if row and canonical_reuse_is_corroborated(item,row):
+        if row.get("withdrawn") or row.get("ranking_eligible") is False:
+            return None
+    else:
+        row=None
+    return _verified_item_age_hours(item,archive_row=row,now=now)
+
+
+def _verified_retained_section_lead(category,archive,*,now=None):
+    hero=category.get("hero") or {}
+    if not hero.get("_rolling_earlier") or not hero.get("_archive_recovery"):return False
+    slug=str(hero.get("_archived_slug") or "")
+    row=next((x for x in archive if str(x.get("slug") or "")==slug),None)
+    if not row or row.get("category_key")!=category.get("category_key") or row.get("withdrawn") or row.get("ranking_eligible") is False:
+        return False
+    if not canonical_reuse_is_corroborated(hero,row):return False
+    age=_rolling_item_age(hero,archive,now=now)
+    return age is not None and age>=-1 and not surface_errors(hero,category["category_key"],hero=True)
+
+
+def _recover_rolling_section(cat_key, label, archive, previous):
+    """Recover an already-published lead. New sections never synthesize old news."""
+    prior=next((x for x in previous if isinstance(x,dict) and x.get("category_key")==cat_key),{})
+    prior_slug=str((prior.get("hero") or {}).get("_archived_slug") or "")
+    eligible=[x for x in archive if x.get("category_key")==cat_key]
+    choices=[]
+    if prior_slug:
+        choices.append([x for x in eligible if x.get("slug")==prior_slug])
+    choices.append(eligible)
+    for i,rows in enumerate(choices):
+        # Prior published lead remains available until replaced. Archive-only
+        # bootstrap is deliberately limited; never resurrect months-old items.
+        days=100000 if prior_slug and i==0 else ROLLING_ARCHIVE_BOOTSTRAP_DAYS
+        rejected=set()
+        while rows:
+            recovered=recover_category_from_archive(cat_key,label,rows,card_count=0,max_age_days=days,excluded_slugs=rejected)
+            if not recovered:break
+            hero=recovered["hero"]
+            if not surface_errors(hero,cat_key,hero=True):
+                hero["_rolling_earlier"]=not _fresh_surface_item(hero,archive,max_hours=48)
+                return recovered
+            rejected.add(hero.get("_archived_slug"))
+    return None
+
+
+def _merge_rolling_inventory(categories,previous,archive,*,now=None,final=False):
+    """Maintain five distinct supporting slots after final editorial checks.
+
+    Older prior-edition cards and demoted heroes are not classified as new
+    news. Backfill from already-published canonical articles only; neither
+    source fetching nor a writer call is needed for retention.
+    """
+    def age(item):return _rolling_item_age(item,archive,now=now)
+    def archive_items(category):
+        recovered=recover_category_from_archive(category["category_key"],category["category_label"],archive,
+            card_count=60,max_age_days=ROLLING_ARCHIVE_BOOTSTRAP_DAYS)
+        return [recovered["hero"],*recovered["cards"]] if recovered else []
+    def compact(item):
+        clone=copy.deepcopy(item)
+        clone["body"]=_compact_card_summary(clone.get("body",""),clone.get("teaser",""))
+        return clone
+    report=rolling_inventory(categories,previous,archive,age=age,archive_items=archive_items,
+        compact=compact,format_date=format_age,target_cards=CARDS_PER_CATEGORY,final=final)
+    return report
 
 
 def _archive_depth_backfill(all_categories, archive, *, target_cards=CARDS_PER_CATEGORY, max_age_days=2):
@@ -3643,7 +3724,7 @@ def main():
     copy_cache=StoryCopyCache(cache)
     copy_cache.seed_legacy_categories()
     previous=cache.get("previous_edition","published")
-    previous=[] if previous is CACHE_MISS else previous
+    previous=[] if previous is CACHE_MISS or not isinstance(previous,list) else previous
     source_pool={key:list(rows) for key,rows in source_sets.items()}
     source_sets={}
     for key in priority:
@@ -3688,7 +3769,9 @@ def main():
         if data is None:
             if any(source.get("pre_generation_material_update") for source in sources):
                 raise RuntimeError(f"{cfg['label']}: protected update cannot be safely written: {live_error}")
-            data=recover_category_from_archive(cat_key,cfg["label"],archive)
+            data=recover_category_from_archive(cat_key,cfg["label"],archive,card_count=0)
+            if data is None:
+                data=_recover_rolling_section(cat_key,cfg["label"],archive,previous)
             if data is None:
                 omitted_sections.append({"category":cat_key,"reason":live_error})
                 print(f"  {cfg['label']}: temporarily omitted ({live_error})")
@@ -3710,7 +3793,6 @@ def main():
         if cat_key not in generated:continue
         fill_incremental_cards(client,copy_cache,generated[cat_key],source_sets.get(cat_key,[]),
                                phase="new",tracker=_usage_tracker,reserve=publication_reserve,target=target_cost)
-    carry_previous_cards(all_categories,previous,source_pool,archive,fresh=_fresh_surface_item)
     for category in all_categories:
         _format_generated_times(category);enforce_category_quality(category)
     (OUTPUT_DIR/"incremental-edition-report.json").write_text(json.dumps({
@@ -3727,16 +3809,17 @@ def main():
     print("Applying persistent Plain editorial engine...")
     audit=apply_editorial_engine(all_categories,output_dir=OUTPUT_DIR,mode=os.environ.get("PLAIN_ENGINE_MODE","enforce"));counts=audit.get("counts",{});print(f"  Editorial engine: {counts.get('processed',0)} processed, {counts.get('rejected',0)} rejected, {counts.get('same_category_duplicates',0)} same-category duplicates")
 
-    print("Backfilling thin sections from recent Plain canonicals...")
-    _archive_depth_backfill(all_categories, archive, target_cards=CARDS_PER_CATEGORY, max_age_days=2)
-    _prune_stale_surface_cards(all_categories, archive)
+    print("Merging rolling category inventory (no AI)...")
+    rolling_report=_merge_rolling_inventory(all_categories,previous,archive)
     with _usage_tracker.stage_budget(reserve=publication_reserve):
         _repair_misbound_live_section_heroes(all_categories, archive, client)
-    omitted_sections.extend({"category":key,"reason":"no safe fresh section lead"} for key in _omit_unrecoverable_stale_sections(all_categories, archive))
+    # Promotions can consume a supporting slot; restore it before publication.
+    rolling_report=_merge_rolling_inventory(all_categories,previous,archive)
+    omitted_sections.extend({"category":key,"reason":"no safe fresh or retained section lead"} for key in _omit_unrecoverable_stale_sections(all_categories, archive,rolling=True))
     (OUTPUT_DIR/"section-availability-report.json").write_text(json.dumps({"omitted":omitted_sections,"available":[c["category_key"] for c in all_categories]},indent=2),encoding="utf-8")
     if not all_categories:
         raise RuntimeError("No safe current sections remain after freshness validation")
-    _verify_surface_hero_freshness(all_categories, archive)
+    _verify_surface_hero_freshness(all_categories, archive,rolling=True)
 
     rotator=FallbackRotator(OUTPUT_DIR,SITE_URL);used=set()
     for cat in all_categories:
@@ -3752,8 +3835,9 @@ def main():
         )
     if top_cat is None:
         raise RuntimeError("No safe fresh national homepage hero; refusing to publish a stale or unvalidated lead")
-    with _usage_tracker.stage_budget(reserve=publication_reserve):
-        promote_duplicate_heroes(top_cat,all_categories)
+    # The legacy duplicate-hero helper promoted an unvalidated short card,
+    # dropping provenance. Instead let terminal canonical identity gates handle
+    # the leads; global ranking already deduplicates the Top News view.
     _card_compactions = _enforce_card_summary_product(all_categories)
     if _card_compactions:
         print(f"  Card product contract compacted {_card_compactions} supporting card body/bodies to concise two-paragraph summaries")
@@ -3767,8 +3851,14 @@ def main():
     if material_update_entries:
         print(f"  Protected material-update commit queue: {len(material_update_entries)} canonical target(s)")
     final_archive=write_archives(all_categories,top_cat,client=client,cache=cache,material_update_entries=material_update_entries)
-    _prune_stale_surface_cards(all_categories, final_archive)
-    _verify_surface_hero_freshness(all_categories, final_archive)
+    # Canonical substitutions may consume a card or alter the lead identity.
+    # Refill only with independently verified prior/public items.
+    rolling_report=_merge_rolling_inventory(all_categories,previous,final_archive,final=True)
+    _verify_surface_hero_freshness(all_categories, final_archive,rolling=True)
+    (OUTPUT_DIR/"rolling-edition-report.json").write_text(json.dumps({
+        "generated_at":datetime.now(timezone.utc).isoformat(),
+        "target_total":CARDS_PER_CATEGORY+1,"sections":rolling_report,
+        "omitted":omitted_sections},indent=2),encoding="utf-8")
     top_cat=enforce_final_front_page_hero(
         top_cat,all_categories,final_archive,
         audit_path=OUTPUT_DIR/"front-page-hero-selection-final.json",
@@ -3795,14 +3885,17 @@ def main():
     all_cards=[]
     for cat in all_categories:
         for is_hero,item in [(True,cat["hero"]),*[(False,c) for c in cat.get("cards",[])]]:
+            if item.get("_rolling_earlier"):continue
             all_cards.append({"headline":item.get("headline",""),"teaser":item.get("teaser",""),"body":item.get("body",""),"published":item.get("published",""),"cat_label":cat["category_label"],"urgency_score":item.get("urgency_score",0),"story_id":item.get("story_id",""),"event_key":item.get("event_key",""),"is_hero":is_hero})
     all_cards.sort(key=lambda c:int(c.get("urgency_score",0) or 0),reverse=True);all_cards=_deterministic_story_dedupe(all_cards,top_cat["hero"].get("story_id",""))
     with _usage_tracker.stage_budget():
         all_cards=global_rank(all_cards,dedupe_against=top_cat["hero"].get("headline",""))
     def card_to_dict(c):return {k:c.get(k,"" if k!="urgency_score" else 0) for k in ("headline","teaser","body","published","cat_label","urgency_score","story_id","event_key")}
-    app_data={"updated":now_et(),"market":{"live":market_live,"sp500":market_data.get("sp500") if market_data else None,"dow":market_data.get("dow") if market_data else None,"nasdaq":market_data.get("nasdaq") if market_data else None,"oil":market_data.get("oil") if market_data else None},"front_page":{"hero":{"headline":top_cat["hero"].get("headline",""),"teaser":top_cat["hero"].get("teaser",""),"body":top_cat["hero"].get("body",""),"image_url":top_cat["hero"].get("image_url",""),"image_credit":top_cat["hero"].get("image_credit",""),"published":top_cat["hero"].get("published",""),"cat_label":top_cat["category_label"],"urgency_score":top_cat["hero"].get("urgency_score",0),"story_id":top_cat["hero"].get("story_id",""),"event_key":top_cat["hero"].get("event_key","")},"cards":[card_to_dict(c) for c in all_cards[:6]]},"categories":[{"key":cat["category_key"],"label":cat["category_label"],"hero":{"headline":cat["hero"].get("headline",""),"teaser":cat["hero"].get("teaser",""),"body":cat["hero"].get("body",""),"image_url":cat["hero"].get("image_url",""),"image_credit":cat["hero"].get("image_credit",""),"published":cat["hero"].get("published",""),"urgency_score":cat["hero"].get("urgency_score",0),"story_id":cat["hero"].get("story_id",""),"event_key":cat["hero"].get("event_key","")},"cards":[{"headline":c.get("headline",""),"teaser":c.get("teaser",""),"body":c.get("body",""),"published":c.get("published",""),"urgency_score":c.get("urgency_score",0),"story_id":c.get("story_id",""),"event_key":c.get("event_key","")} for c in cat.get("cards",[])[:6]]} for cat in all_categories]}
+    app_data={"updated":now_et(),"market":{"live":market_live,"sp500":market_data.get("sp500") if market_data else None,"dow":market_data.get("dow") if market_data else None,"nasdaq":market_data.get("nasdaq") if market_data else None,"oil":market_data.get("oil") if market_data else None},"front_page":{"hero":{"headline":top_cat["hero"].get("headline",""),"teaser":top_cat["hero"].get("teaser",""),"body":top_cat["hero"].get("body",""),"image_url":top_cat["hero"].get("image_url",""),"image_credit":top_cat["hero"].get("image_credit",""),"published":top_cat["hero"].get("published",""),"cat_label":top_cat["category_label"],"urgency_score":top_cat["hero"].get("urgency_score",0),"story_id":top_cat["hero"].get("story_id",""),"event_key":top_cat["hero"].get("event_key","")},"cards":[card_to_dict(c) for c in all_cards[:6]]},"categories":[{"key":cat["category_key"],"label":cat["category_label"],"hero":{"headline":cat["hero"].get("headline",""),"teaser":cat["hero"].get("teaser",""),"body":cat["hero"].get("body",""),"image_url":cat["hero"].get("image_url",""),"image_credit":cat["hero"].get("image_credit",""),"published":("Earlier coverage · " if cat["hero"].get("_rolling_earlier") else "")+cat["hero"].get("published",""),"urgency_score":cat["hero"].get("urgency_score",0),"story_id":cat["hero"].get("story_id",""),"event_key":cat["hero"].get("event_key","")},"cards":[{"headline":c.get("headline",""),"teaser":c.get("teaser",""),"body":c.get("body",""),"published":("Earlier coverage · " if c.get("_rolling_earlier") else "")+c.get("published",""),"urgency_score":c.get("urgency_score",0),"story_id":c.get("story_id",""),"event_key":c.get("event_key","")} for c in cat.get("cards",[])[:CARDS_PER_CATEGORY]]} for cat in all_categories]}
     (OUTPUT_DIR/"data.json").write_text(json.dumps(app_data,ensure_ascii=False,indent=2),encoding="utf-8")
-    cache.put("previous_edition","published",all_categories,ttl_seconds=48*3600)
+    # Retain the last published inventory until successfully replaced, not
+    # until an arbitrary cache TTL elapses. No newly written copy is required.
+    cache.put("previous_edition","published",all_categories)
     cache.save(force=True);write_model_usage_report();print(f"  Generation cache: {cache.summary()}");print(f"\nDone. {len(all_categories)} categories written with TCT-derived backend protections.")
 
 
