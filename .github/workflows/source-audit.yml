@@ -1,0 +1,28 @@
+name: Source availability audit (no AI)
+on:
+  workflow_dispatch: {}
+  pull_request:
+    paths:
+      - 'scripts/generate.py'
+      - 'plain_engine/source_recovery.py'
+      - '.github/workflows/source-audit.yml'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Retrieve feeds and test article extraction without AI
+        run: python -u scripts/generate.py --source-audit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: feed-health
+          path: feed-health-report.json
+          if-no-files-found: warn
