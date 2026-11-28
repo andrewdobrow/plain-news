@@ -157,7 +157,7 @@ def fill_incremental_cards(client,copy_cache,category,sources,*,phase,tracker,re
             pending.append((source,assignment))
     if phase!="new" or not pending:return
     # No quota chasing. At most two new ordinary blurbs per section per run.
-    pending=pending[:max(0,min(2,8-len(cards)))]
+    pending=pending[:max(0,min(2,5-len(cards)))]
     if not pending:return
     try:
         with tracker.stage_budget(reserve=reserve,target=target):
@@ -194,3 +194,78 @@ def carry_previous_cards(categories,previous,source_pool,archive,*,fresh):
                     conflict=True;break
             if conflict:continue
             clone=deepcopy(item);cards.append(clone);current.append(clone)
+
+
+def _retention_identity(item):
+    import re
+    return {("url",normalize_cache_url(item.get("link"))),
+            ("title",re.sub(r"[^a-z0-9]+"," ",str(item.get("headline") or "").casefold()).strip()),
+            ("story",str(item.get("story_id") or "")),("event",str(item.get("event_key") or "")),
+            ("slug",str(item.get("_archived_slug") or item.get("pre_generation_material_update_canonical_slug") or ""))} - {("url",""),("title",""),("story",""),("event",""),("slug","")}
+
+
+def rolling_inventory(categories,previous,archive,*,age,archive_items,compact,format_date,target_cards=5,final=False):
+    """Retain verified stories and evict the oldest when replacement arrives.
+
+    Only candidates from current validated generation, a successful previous
+    edition, or the permanent canonical archive can enter this inventory.
+    Previous cards retain original publication timestamps. No quota filler
+    may use a rejected, undated, future, withdrawn or duplicate story.
+    """
+    prior={c.get("category_key"):c for c in previous if isinstance(c,dict)}
+    withdrawn=set()
+    for row in archive:
+        if row.get("withdrawn") or row.get("ranking_eligible") is False:
+            withdrawn.update(_retention_identity({"headline":row.get("headline"),"link":row.get("source_url"),
+                "story_id":row.get("story_id"),"event_key":row.get("event_key"),"_archived_slug":row.get("slug")}))
+    report=[]
+    for category in categories:
+        key=category["category_key"];hero=category.get("hero") or {}
+        current=list(category.get("cards") or [])
+        past=prior.get(key) or {}
+        candidates=[];seen=_retention_identity(hero)
+        hero_age=age(hero)
+        if hero_age is not None:
+            hero["_rolling_earlier"]=hero_age>48
+            hero["published"]=format_date(hero.get("source_published_raw") or hero.get("first_published") or hero.get("date") or "")
+        # Old copy must not repeat a protected material-update transaction.
+        # After commit, its canonical can enter through the archive as usual.
+        for origin,items in (("current",current),("previous",[past.get("hero"),*list(past.get("cards") or [])]),("archive",archive_items(category))):
+            for item in items:
+                if not isinstance(item,dict) or not item.get("headline") or not item.get("link"):continue
+                if item.get("editorial_eligible") is False or item.get("ranking_eligible") is False or item.get("withdrawn"):continue
+                if origin!="current" and item.get("pre_generation_material_update"):continue
+                original_age=age(item)
+                if original_age is None or original_age < -1:continue
+                # A newly generated stale source is not allowed to bootstrap a
+                # historical story. Previously published inventory may remain.
+                if origin=="current" and original_age>48 and not (item.get("_rolling_retained") or item.get("_archive_recovery") or item.get("_rolling_earlier")):
+                    continue
+                identity=_retention_identity(item)
+                if not identity or identity & withdrawn:continue
+                clone=compact(item)
+                if surface_errors(clone,key,hero=False):continue
+                # The current valid version wins over earlier copies of the same event.
+                if identity & seen:continue
+                if any(_same_source_story(_source_from_item(clone),_source_from_item(other[2])) for other in candidates):
+                    continue
+                if _same_source_story(_source_from_item(clone),_source_from_item(hero)):continue
+                seen.update(identity)
+                clone["_rolling_retained"]=origin!="current" or bool(item.get("_rolling_retained"))
+                clone["_rolling_earlier"]=original_age>48
+                clone["published"]=format_date(clone.get("source_published_raw") or clone.get("first_published") or clone.get("date") or "")
+                candidates.append((original_age,origin,clone))
+        # Youngest reporting survives, independent of model urgency. Stable
+        # ordering preserves current assignment order on equal timestamps.
+        candidates.sort(key=lambda x:x[0])
+        chosen=candidates[:target_cards]
+        if not final:
+            for entry in candidates[target_cards:]:
+                if entry[2].get("pre_generation_material_update"):
+                    chosen.append(entry)
+        category["cards"]=[x[2] for x in chosen]
+        report.append({"category":key,"total":1+len(chosen),
+            "retained":sum(bool(x[2].get("_rolling_retained")) for x in chosen),
+            "earlier":sum(bool(x[2].get("_rolling_earlier")) for x in chosen),
+            "shortfall":max(0,target_cards-len(chosen))})
+    return report
