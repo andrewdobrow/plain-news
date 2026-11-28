@@ -2345,6 +2345,10 @@ def _pre_generation_semantic_decision(source, archive, canonicals, client, cache
         candidates=candidates,
         timeout_seconds=45,
     )
+    if decision.get("status") == "model_error":
+        # An unavailable/stage-limited provider is not an editorial decision.
+        # Hold this candidate now, but never persist the transient failure.
+        return decision
     if decision.get("action") == ACTION_HOLD:
         broad = retrieve_recent_candidates(incoming, canonicals, window_days=14, max_candidates=10)
         if broad:
@@ -2356,7 +2360,8 @@ def _pre_generation_semantic_decision(source, archive, canonicals, client, cache
                 timeout_seconds=60,
             )
             decision["high_recall_resolution_pass"] = True
-    cache.put("pre_generation_materiality", key, decision, ttl_seconds=86400)
+    if decision.get("status") != "model_error":
+        cache.put("pre_generation_materiality", key, decision, ttl_seconds=86400)
     return decision
 
 
@@ -2368,8 +2373,6 @@ def apply_pre_generation_materiality(source_sets, archive, client, cache):
     queue.  This is the Plain adaptation of TCT's late material-update placement
     and no-silent-loss authority.
     """
-    # Exact canonical contexts remain available even if old. Other rows are
-    # metadata-only until the bounded recent candidate retrieval needs them.
     canonicals = [_canonical_for_gate(row) for row in archive]
     by_slug = {str(row.get("slug") or ""): row for row in archive if row.get("slug")}
     report = {
@@ -2463,11 +2466,14 @@ def _semantic_publication_decision(hero, archive, client, cache):
     if cached is not CACHE_MISS:
         return dict(cached or {})
     decision = adjudicate_candidates(client, model="claude-sonnet-5", incoming=incoming, candidates=candidates, timeout_seconds=45)
+    if decision.get("status") == "model_error":
+        return decision
     if decision.get("action") == ACTION_HOLD:
         broad = retrieve_recent_candidates(incoming, canonicals, window_days=14, max_candidates=12)
         decision = adjudicate_candidates(client, model="claude-sonnet-5", incoming=incoming, candidates=broad, timeout_seconds=60)
         decision["terminal_high_recall_pass"] = True
-    cache.put("semantic_gate", key, decision, ttl_seconds=86400)
+    if decision.get("status") != "model_error":
+        cache.put("semantic_gate", key, decision, ttl_seconds=86400)
     return decision
 
 
@@ -3582,16 +3588,25 @@ def main():
     _content_bank=build_recovered_content_bank(feed_documents,CONTENT_BANK_FEEDS)
 
     source_sets=discover_source_sets(feed_documents,cache,archive)
+    publication_reserve=float(os.environ.get("PLAIN_PUBLICATION_RESERVE_USD","0.12"))
+    target_cost=float(os.environ.get("PLAIN_TARGET_API_COST_USD","0.30"))
+    priority=("us","politics","world","business","tech","sports","entertainment")
 
     # TCT-style classifier separates section eligibility from the writer.
     unique=[];key_to_row={}
-    for rows in source_sets.values():
-        for row in rows:
+    for cat_key in priority:
+        for row in source_sets.get(cat_key,[]):
             k=(str(row.get("link") or ""),re.sub(r"[^a-z0-9]+"," ",str(row.get("title") or "").casefold()).strip())
             if k not in key_to_row:key_to_row[k]=row;unique.append(row)
     classifications={}
     for start in range(0,len(unique),40):
-        batch=unique[start:start+40];res=classify_stories(client,batch,cache)
+        batch=unique[start:start+40]
+        try:
+            with _usage_tracker.stage_budget(reserve=publication_reserve):
+                res=classify_stories(client,batch,cache)
+        except GenerationStageStop as exc:
+            print(f"  Remaining classification deferred: {exc}")
+            break
         for i,cats in res.items():
             row=batch[i-1];k=(str(row.get("link") or ""),re.sub(r"[^a-z0-9]+"," ",str(row.get("title") or "").casefold()).strip());classifications[k]=cats
     for cat_key,rows in source_sets.items():
@@ -3630,9 +3645,6 @@ def main():
     previous=cache.get("previous_edition","published")
     previous=[] if previous is CACHE_MISS else previous
     source_pool={key:list(rows) for key,rows in source_sets.items()}
-    priority=("us","politics","world","business","tech","sports","entertainment")
-    publication_reserve=float(os.environ.get("PLAIN_PUBLICATION_RESERVE_USD","0.12"))
-    target_cost=float(os.environ.get("PLAIN_TARGET_API_COST_USD","0.30"))
     source_sets={}
     for key in priority:
         with _usage_tracker.stage_budget(reserve=publication_reserve):
@@ -3645,7 +3657,8 @@ def main():
                 print(f"  {key}: assignment selection unavailable ({exc})")
                 source_sets[key]=[]
     print("Running pre-generation duplicate/material-update authority on selected assignments...")
-    materiality_report = apply_pre_generation_materiality(source_sets, archive, client, cache)
+    with _usage_tracker.stage_budget(reserve=publication_reserve):
+        materiality_report = apply_pre_generation_materiality(source_sets, archive, client, cache)
     print(
         "  Pre-generation semantic gate: "
         f"{materiality_report.get('material_updates', 0)} material update(s), "

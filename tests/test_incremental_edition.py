@@ -62,3 +62,30 @@ def test_story_copy_can_be_reused_without_writer(tmp_path,monkeypatch):
     copies.store("us",source,{"headline":"A","body":"body"},False)
     monkeypatch.setattr(inc,"run_assignment_writer",lambda *a,**k:pytest.fail("unnecessary write"))
     assert copies.write(None,category_key="us",category_label="U.S.",source=source,assignment={"source_index":3},hero=False)["source_index"]==3
+
+def test_recent_retrieval_skips_expensive_old_candidate_comparison(monkeypatch):
+    from plain_engine import semantic_publication_gate as gate
+    compared=[]
+    def evidence(incoming,candidate,**kwargs):
+        compared.append(candidate["slug"])
+        return {"eligible":True,"retrieval_score":1,"day_gap":0}
+    monkeypatch.setattr(gate,"candidate_evidence",evidence)
+    rows=[{"slug":"old","date":"2020-01-01"},{"slug":"recent","date":"2026-11-26"},
+          {"slug":"undated"}]
+    result=gate.retrieve_recent_candidates({"published_at":"2026-11-27"},rows,window_days=7)
+    assert set(compared)=={"recent","undated"}
+    assert {x["slug"] for x in result}=={"recent","undated"}
+
+
+def test_optional_blurbs_defer_without_discarding_lead(tmp_path,monkeypatch):
+    cache=PersistentGenerationCache(tmp_path/"cache.json");copies=inc.StoryCopyCache(cache)
+    monkeypatch.setenv("PLAIN_MAX_API_COST_USD","0.50")
+    tracker=ModelUsageTracker(tmp_path/"usage.json")
+    section={"category_key":"us","category_label":"U.S.","hero":{"headline":"Lead","link":"https://example.com/lead"},"cards":[]}
+    source={"title":"Independent story","link":"https://example.com/card","article_text":"source"}
+    def stop(*a,**kw):raise GenerationStageStop("reserve")
+    monkeypatch.setattr(inc,"run_assignment_card_batch",stop)
+    inc.fill_incremental_cards(None,copies,section,[source],phase="new",tracker=tracker,reserve=.12,target=.30)
+    assert section["hero"]["headline"]=="Lead"
+    assert section["cards"]==[]
+    assert copies.stats["optional_batches_deferred"]==1

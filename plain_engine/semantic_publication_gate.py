@@ -604,12 +604,20 @@ def retrieve_recent_candidates(
     """Return a bounded candidate set; fuzzy similarity never makes the decision."""
     candidates: list[dict[str, Any]] = []
     incoming_slug = str(incoming.get("slug") or "").strip()
+    incoming_dt = _article_datetime(incoming)
     for candidate in archive_articles:
         if not isinstance(candidate, Mapping):
             continue
         slug = str(candidate.get("slug") or "").strip()
         if not slug or slug == incoming_slug:
             continue
+        # candidate_evidence already requires precisely this same time window.
+        # Reject known out-of-window dates before expensive full-text comparison.
+        # Undated articles still use the original conservative retrieval path.
+        candidate_dt = _article_datetime(candidate)
+        if incoming_dt is not None and candidate_dt is not None:
+            if abs((incoming_dt.date()-candidate_dt.date()).days) > max(1,int(window_days)):
+                continue
         evidence = candidate_evidence(incoming, candidate, window_days=window_days)
         if not evidence.get("eligible"):
             continue

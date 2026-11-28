@@ -327,7 +327,15 @@ def run_assignment_card_batch(client, *, category_key, category_label, assignmen
         model=WRITER_MODEL,max_tokens=1200 if len(packet)==1 else 2000,
         system=[{"type":"text","text":SYSTEM_PROMPT,"cache_control":{"type":"ephemeral"}}],
         messages=[{"role":"user","content":prompt}])
-    raw=_parse(extract_model_text(response))
+    def unique_keys(pairs):
+        obj={}
+        for key,value in pairs:
+            if key in obj:
+                raise ValueError("duplicate response index or field")
+            obj[key]=value
+        return obj
+    # Unlike single-article JSON repair, never repair ambiguity in a multi-source batch.
+    raw=json.loads(extract_model_text(response).strip(),object_pairs_hook=unique_keys)
     expected={str(item["index"]) for item in packet}
     if not isinstance(raw,dict) or not set(raw).issubset(expected):
         raise ValueError("invalid batch response indices")

@@ -139,7 +139,10 @@ def fill_incremental_cards(client,copy_cache,category,sources,*,phase,tracker,re
         protected=bool(source.get("pre_generation_material_update"))
         if phase=="protected":
             if not protected:continue
-            item=copy_cache.write(client,category_key=key,category_label=label,source=source,assignment=assignment,hero=False)
+            # A selected validated update must never be silently dropped.
+            # Spend on its write, reserving terminal publication funds.
+            with tracker.stage_budget(reserve=reserve):
+                item=copy_cache.write(client,category_key=key,category_label=label,source=source,assignment=assignment,hero=False)
             if item.get("publication_quality_ok") and not surface_errors(item,key,hero=False):
                 cards.append(item);completed.add(url)
             elif defer_protected_material_update_quality_failure(item,item.get("publication_quality_reasons",[]),guard="incremental_protected_card"):
