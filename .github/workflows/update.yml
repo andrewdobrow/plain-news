@@ -21,7 +21,9 @@ jobs:
       PYTHONUNBUFFERED: '1'
       PLAIN_ENGINE_MODE: enforce
       PLAIN_CATEGORY_GENERATION_BUDGET_SECONDS: '240'
-      PLAIN_MAX_API_COST_USD: ${{ vars.PLAIN_MAX_API_COST_USD || '1.25' }}
+      PLAIN_MAX_API_COST_USD: ${{ vars.PLAIN_MAX_API_COST_USD || '0.50' }}
+      PLAIN_TARGET_API_COST_USD: ${{ vars.PLAIN_TARGET_API_COST_USD || '0.30' }}
+      PLAIN_PUBLICATION_RESERVE_USD: ${{ vars.PLAIN_PUBLICATION_RESERVE_USD || '0.12' }}
 
     steps:
       - name: Checkout repo
@@ -73,6 +75,8 @@ jobs:
           /usr/bin/time -f "Generate elapsed: %E" python -u scripts/generate.py
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          PLAIN_LLM_PROVIDER: ${{ vars.PLAIN_LLM_PROVIDER || 'openai' }}
           GUARDIAN_API_KEY: ${{ secrets.GUARDIAN_API_KEY }}
           PLAIN_ENGINE_MODE: enforce
 
@@ -100,6 +104,7 @@ jobs:
             source-image-quality-report.json
             article-quality-report.json
             assignment-editor-report.json
+            incremental-edition-report.json
             editorial-audit.json
             editorial-observability.json
             ranking-recommendations.json

@@ -39,7 +39,7 @@ def source_content_hint(source):
     return cache_hash({'title':source.get('title',''),'summary':source.get('summary',''),'published':source.get('published','')})
 
 class PersistentGenerationCache:
-    LIMITS={'source_text':500,'source_resolutions':700,'classifications':2500,'categories':140,'guardian_text':400,'semantic_gate':600,'pre_generation_materiality':900,'material_updates':300}
+    LIMITS={'source_text':500,'source_resolutions':700,'classifications':2500,'categories':140,'guardian_text':400,'semantic_gate':600,'pre_generation_materiality':900,'material_updates':300,'story_copy':750,'individual_classifications':3000,'assignment_plans':150,'previous_edition':1}
     def __init__(self,path):
         self.path=Path(path); self.lock=threading.RLock(); self.dirty=False; self.stats=defaultdict(int); self.payload=self._empty(); self._load()
     def _empty(self): return {'schema_version':CACHE_SCHEMA_VERSION,'updated_at':'',**{k:{} for k in self.LIMITS}}
