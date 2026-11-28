@@ -4,41 +4,41 @@
 
 ## Hero
 
-- Current: **Israeli forces push into central Gaza to destroy tunnel, prompting Hamas ceasefire breach accusation**
-- Recommended: **Israeli forces push into central Gaza to destroy tunnel, prompting Hamas ceasefire breach accusation**
-- Recommendation: KEEP (not enforced)
+- Current: **Hundreds of thousands remain without power after Thanksgiving storms across Northeast and mid-Atlantic**
+- Recommended: **Thousands protest in Puerto Rico over electric rates and deteriorating services after court cancels grid contract**
+- Recommendation: CHANGE (not enforced)
 
 ## Top Stories deck
 
 | Rank | Current | Recommended | Score | Why |
 | ---: | --- | --- | ---: | --- |
-| 1 | Israeli forces push into central Gaza to destroy tunnel, prompting Hamas ceasefire breach accusation | Israeli forces push into central Gaza to destroy tunnel, prompting Hamas ceasefire breach accusation | 79 | importance 100; freshness 60.15; urgency 5/10 |
-| 2 | ADNOC oil tanker attacked in Strait of Hormuz, one crew member missing | Nvidia interim CEO tells employees to move forward at first all-hands meeting since Huang resignation | 56 | importance 40; freshness 60.15; urgency 5/10 |
-| 3 | Central Florida faces flooding threat through Friday as heavy rain continues across multiple counties | Cascio siblings sue Michael Jackson estate attorney for malpractice over 2019 abuse settlement | 56 | importance 40; freshness 60.15; urgency 5/10 |
-| 4 | Nvidia interim CEO tells employees to move forward at first all-hands meeting since Huang resignation | UK household energy bills forecast to rise 26% in January as inflation climbs | 53 | importance 58; freshness 43.55; urgency 3/10 |
-| 5 | UK household energy bills forecast to rise 26% in January as inflation climbs | Grand Theft Auto 6 earns 99 Metacritic average in critical reviews, tying industry record | 50 | importance 40; freshness 43.55; urgency 3/10 |
-| 6 | Nvidia's Jensen Huang resigns amid scandal, raising concerns about AI investment and US economic impact | Georgia attorney general urges SEC action against LSU over disputed player eligibility | 48 | importance 10; freshness 60.15; urgency 5/10 |
-| 7 | Anthropic prices IPO at $83 a share, valuing AI company at $1.5 trillion | Laurel Lee seeks top GOP spot on House Judiciary as Democrats signal Trump investigations | 48 | importance 10; freshness 60.15; urgency 5/10 |
-| 8 | Voyager 1 reaches one light-day from Earth, the farthest any human-made object has traveled | Central Florida faces flooding threat through Friday as heavy rain continues across multiple counties | 46 | importance 30; freshness 43.55; urgency 5/10 |
-| 9 | Georgia attorney general urges SEC action against LSU over disputed player eligibility | ADNOC oil tanker attacked in Strait of Hormuz, one crew member missing | 45 | importance 38; freshness 43.55; urgency 3/10 |
-| 10 | England sweep Australia in ODI series behind Duckett century and new-ball bowlers | Voyager 1 reaches one light-day from Earth, the farthest any human-made object has traveled | 45 | importance 25; freshness 43.55; urgency 3/10 |
-| 11 | Cascio siblings sue Michael Jackson estate attorney for malpractice over 2019 abuse settlement | Anthropic prices IPO at $83 a share, valuing AI company at $1.5 trillion | 40 | importance 0; freshness 60.15; urgency 5/10 |
-| 12 | Grand Theft Auto 6 earns 99 Metacritic average in critical reviews, tying industry record | Nvidia's Jensen Huang resigns amid scandal, raising concerns about AI investment and US economic impact | 42 | importance 15; freshness 43.55; urgency 3/10; -6 category saturation |
+| 1 | Thousands protest in Puerto Rico over electric rates and deteriorating services after court cancels grid contract | Thousands protest in Puerto Rico over electric rates and deteriorating services after court cancels grid contract | 90 | importance 92; freshness 99.99; urgency 7/10 |
+| 2 | Canadian man who sold poison in 40 countries apologizes as prosecutors seek 25 years for aiding 14 suicides | Nvidia CEO Jensen Huang to testify before Congress next week on export controls and security concerns | 81 | importance 80; freshness 99.99; urgency 6/10 |
+| 3 | Spanish PM, conservative and far-right rivals hold final rallies before Sunday election | Hundreds of thousands remain without power after Thanksgiving storms across Northeast and mid-Atlantic | 77 | importance 55; freshness 99.99; urgency 7/10 |
+| 4 | Capsized diesel tanker off Ibiza to be towed to Cartagena after crew member's death | Jason Iskandar's 'First Breath After Coma' Unveils First-Look Images at Indonesian Film Festival | 71 | importance 40; freshness 99.06; urgency 7/10 |
+| 5 | Hundreds of thousands remain without power after Thanksgiving storms across Northeast and mid-Atlantic | Gayle King's son-in-law Virgil Miller dies at 45 after cancer battle | 71 | importance 63; freshness 91.48; urgency 4/10 |
+| 6 | Nvidia CEO Jensen Huang to testify before Congress next week on export controls and security concerns | Outlander: Blood of My Blood showrunners discuss Season 2 finale twist that could rewrite family lore | 68 | importance 56; freshness 94.89; urgency 4/10; -6 category saturation |
+| 7 | AI tools used to clone GTA 6 for PC within days of console launch | Spanish PM, conservative and far-right rivals hold final rallies before Sunday election | 60 | importance 31; freshness 90.61; urgency 6/10 |
+| 8 | Antarctic ozone hole grew to one of the largest in 48 years | Grand Theft Auto VI launch drives global PlayStation 5 shortage, record console usage | 57 | importance 10; freshness 98.03; urgency 5/10 |
+| 9 | Grand Theft Auto VI launch drives global PlayStation 5 shortage, record console usage | BAFTA releases 2027 film awards entries with record 126 best film contenders | 67 | importance 46; freshness 91.28; urgency 5/10; -12 category saturation |
+| 10 | Yooka-Laylee developer cites costs, technical challenges for skipping Xbox on Definitive Edition upgrade | AI tools used to clone GTA 6 for PC within days of console launch | 52 | importance 0; freshness 99.99; urgency 6/10 |
+| 11 | WWE wrestler Bronson Reed dies at 38 from medical complications following Crown Jewel injury | Canadian man who sold poison in 40 countries apologizes as prosecutors seek 25 years for aiding 14 suicides | 53 | importance 6; freshness 95.64; urgency 6/10; -6 category saturation |
+| 12 | BAFTA releases 2027 film awards entries with record 126 best film contenders | WWE wrestler Bronson Reed dies at 38 from medical complications following Crown Jewel injury | 61 | importance 21; freshness 99.99; urgency 6/10; -18 category saturation |
 
 ## Recommended moves
 
-- **Cascio siblings sue Michael Jackson estate attorney for malpractice over 2019 abuse settlement**: 11 → 3 — importance 40; freshness 60.15; urgency 5/10
-- **Grand Theft Auto 6 earns 99 Metacritic average in critical reviews, tying industry record**: 12 → 5 — importance 40; freshness 43.55; urgency 3/10
-- **ADNOC oil tanker attacked in Strait of Hormuz, one crew member missing**: 2 → 9 — importance 38; freshness 43.55; urgency 3/10
-- **Laurel Lee seeks top GOP spot on House Judiciary as Democrats signal Trump investigations**: 13 → 7 — importance 10; freshness 60.15; urgency 5/10
-- **Nvidia's Jensen Huang resigns amid scandal, raising concerns about AI investment and US economic impact**: 6 → 12 — importance 15; freshness 43.55; urgency 3/10; -6 category saturation
-- **Central Florida faces flooding threat through Friday as heavy rain continues across multiple counties**: 3 → 8 — importance 30; freshness 43.55; urgency 5/10
-- **Anthropic prices IPO at $83 a share, valuing AI company at $1.5 trillion**: 7 → 11 — importance 0; freshness 60.15; urgency 5/10
-- **England sweep Australia in ODI series behind Duckett century and new-ball bowlers**: 10 → 13 — importance 50; freshness 43.55; urgency 3/10
-- **Georgia attorney general urges SEC action against LSU over disputed player eligibility**: 9 → 6 — importance 10; freshness 60.15; urgency 5/10
-- **Nvidia interim CEO tells employees to move forward at first all-hands meeting since Huang resignation**: 4 → 2 — importance 40; freshness 60.15; urgency 5/10
-- **Voyager 1 reaches one light-day from Earth, the farthest any human-made object has traveled**: 8 → 10 — importance 25; freshness 43.55; urgency 3/10
-- **UK household energy bills forecast to rise 26% in January as inflation climbs**: 5 → 4 — importance 58; freshness 43.55; urgency 3/10
+- **Jason Iskandar's 'First Breath After Coma' Unveils First-Look Images at Indonesian Film Festival**: 18 → 4 — importance 40; freshness 99.06; urgency 7/10
+- **Gayle King's son-in-law Virgil Miller dies at 45 after cancer battle**: 14 → 5 — importance 63; freshness 91.48; urgency 4/10
+- **Outlander: Blood of My Blood showrunners discuss Season 2 finale twist that could rewrite family lore**: 15 → 6 — importance 56; freshness 94.89; urgency 4/10; -6 category saturation
+- **Canadian man who sold poison in 40 countries apologizes as prosecutors seek 25 years for aiding 14 suicides**: 2 → 11 — importance 6; freshness 95.64; urgency 6/10; -6 category saturation
+- **Capsized diesel tanker off Ibiza to be towed to Cartagena after crew member's death**: 4 → 13 — importance 6; freshness 88.36; urgency 5/10
+- **Antarctic ozone hole grew to one of the largest in 48 years**: 8 → 14 — importance 0; freshness 84.61; urgency 6/10
+- **Yooka-Laylee developer cites costs, technical challenges for skipping Xbox on Definitive Edition upgrade**: 10 → 15 — importance 0; freshness 85.95; urgency 3/10
+- **Nvidia CEO Jensen Huang to testify before Congress next week on export controls and security concerns**: 6 → 2 — importance 80; freshness 99.99; urgency 6/10
+- **Spanish PM, conservative and far-right rivals hold final rallies before Sunday election**: 3 → 7 — importance 31; freshness 90.61; urgency 6/10
+- **BAFTA releases 2027 film awards entries with record 126 best film contenders**: 12 → 9 — importance 46; freshness 91.28; urgency 5/10; -12 category saturation
+- **AI tools used to clone GTA 6 for PC within days of console launch**: 7 → 10 — importance 0; freshness 99.99; urgency 6/10
+- **Hundreds of thousands remain without power after Thanksgiving storms across Northeast and mid-Atlantic**: 5 → 3 — importance 55; freshness 99.99; urgency 7/10
 
 ## Guardrails
 

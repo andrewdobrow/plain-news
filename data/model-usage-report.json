@@ -1,21 +1,159 @@
 {
   "billing_note": "Estimated standard/global Claude API list cost from response usage metadata. Actual invoice cost can differ because of credits, negotiated pricing, regional inference, or provider billing adjustments. Prompts and generated text are never stored in this report.",
-  "by_callsite": {},
-  "by_model": {},
-  "by_workload_class": {},
-  "calls": [],
-  "failed_requests_without_usage": 23,
-  "failures": [
+  "by_callsite": {
+    "assignment_pipeline.py:run_assignment_editor": {
+      "base_input_tokens": 64812,
+      "cache_read_tokens": 7710,
+      "cache_write_tokens": 1542,
+      "estimated_list_cost_usd": 0.168389,
+      "output_tokens": 3337,
+      "requests": 6,
+      "total_input_context_tokens": 74064,
+      "unpriced_requests": 0
+    },
+    "assignment_pipeline.py:run_assignment_writer": {
+      "base_input_tokens": 46996,
+      "cache_read_tokens": 31500,
+      "cache_write_tokens": 1050,
+      "estimated_list_cost_usd": 0.296441,
+      "output_tokens": 9471,
+      "requests": 31,
+      "total_input_context_tokens": 79546,
+      "unpriced_requests": 0
+    },
+    "category_classifier.py:classify_stories": {
+      "base_input_tokens": 20300,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "estimated_list_cost_usd": 0.082035,
+      "output_tokens": 1409,
+      "requests": 5,
+      "total_input_context_tokens": 20300,
+      "unpriced_requests": 0
+    },
+    "generate.py:global_rank": {
+      "base_input_tokens": 2244,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "estimated_list_cost_usd": 0.005924,
+      "output_tokens": 736,
+      "requests": 2,
+      "total_input_context_tokens": 2244,
+      "unpriced_requests": 0
+    },
+    "generate.py:promote_duplicate_heroes": {
+      "base_input_tokens": 222,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "estimated_list_cost_usd": 0.000732,
+      "output_tokens": 102,
+      "requests": 1,
+      "total_input_context_tokens": 222,
+      "unpriced_requests": 0
+    }
+  },
+  "by_model": {
+    "claude-haiku-4-5-20251001": {
+      "base_input_tokens": 2466,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "estimated_list_cost_usd": 0.006656,
+      "output_tokens": 838,
+      "requests": 3,
+      "total_input_context_tokens": 2466,
+      "unpriced_requests": 0
+    },
+    "claude-sonnet-4-5-20250929": {
+      "base_input_tokens": 67296,
+      "cache_read_tokens": 31500,
+      "cache_write_tokens": 1050,
+      "estimated_list_cost_usd": 0.378476,
+      "output_tokens": 10880,
+      "requests": 36,
+      "total_input_context_tokens": 99846,
+      "unpriced_requests": 0
+    },
+    "claude-sonnet-5": {
+      "base_input_tokens": 64812,
+      "cache_read_tokens": 7710,
+      "cache_write_tokens": 1542,
+      "estimated_list_cost_usd": 0.168389,
+      "output_tokens": 3337,
+      "requests": 6,
+      "total_input_context_tokens": 74064,
+      "unpriced_requests": 0
+    }
+  },
+  "by_workload_class": {
+    "assignment_editor": {
+      "base_input_tokens": 64812,
+      "cache_read_tokens": 7710,
+      "cache_write_tokens": 1542,
+      "estimated_list_cost_usd": 0.168389,
+      "output_tokens": 3337,
+      "requests": 6,
+      "total_input_context_tokens": 74064,
+      "unpriced_requests": 0
+    },
+    "assignment_writer": {
+      "base_input_tokens": 46996,
+      "cache_read_tokens": 31500,
+      "cache_write_tokens": 1050,
+      "estimated_list_cost_usd": 0.296441,
+      "output_tokens": 9471,
+      "requests": 31,
+      "total_input_context_tokens": 79546,
+      "unpriced_requests": 0
+    },
+    "classification": {
+      "base_input_tokens": 20300,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "estimated_list_cost_usd": 0.082035,
+      "output_tokens": 1409,
+      "requests": 5,
+      "total_input_context_tokens": 20300,
+      "unpriced_requests": 0
+    },
+    "other": {
+      "base_input_tokens": 2466,
+      "cache_read_tokens": 0,
+      "cache_write_tokens": 0,
+      "estimated_list_cost_usd": 0.006656,
+      "output_tokens": 838,
+      "requests": 3,
+      "total_input_context_tokens": 2466,
+      "unpriced_requests": 0
+    }
+  },
+  "calls": [
     {
       "callsite": {
         "file": "category_classifier.py",
         "function": "classify_stories",
         "line": 20
       },
-      "duration_seconds": 0.256,
-      "error_type": "BadRequestError",
+      "cost_components_usd": {
+        "base_input_usd": 0.012321,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00519
+      },
+      "duration_seconds": 3.995,
+      "estimated_list_cost_usd": 0.017511,
+      "model": "claude-sonnet-4-5-20250929",
       "requested_model": "claude-sonnet-4-5",
       "sequence": 1,
+      "tokens": {
+        "base_input": 4107,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 346,
+        "total_input_context": 4107
+      },
       "workload_class": "classification"
     },
     {
@@ -24,10 +162,27 @@
         "function": "classify_stories",
         "line": 20
       },
-      "duration_seconds": 0.148,
-      "error_type": "BadRequestError",
+      "cost_components_usd": {
+        "base_input_usd": 0.01629,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00537
+      },
+      "duration_seconds": 4.6,
+      "estimated_list_cost_usd": 0.02166,
+      "model": "claude-sonnet-4-5-20250929",
       "requested_model": "claude-sonnet-4-5",
       "sequence": 2,
+      "tokens": {
+        "base_input": 5430,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 358,
+        "total_input_context": 5430
+      },
       "workload_class": "classification"
     },
     {
@@ -36,10 +191,27 @@
         "function": "classify_stories",
         "line": 20
       },
-      "duration_seconds": 0.153,
-      "error_type": "BadRequestError",
+      "cost_components_usd": {
+        "base_input_usd": 0.018012,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.004965
+      },
+      "duration_seconds": 3.412,
+      "estimated_list_cost_usd": 0.022977,
+      "model": "claude-sonnet-4-5-20250929",
       "requested_model": "claude-sonnet-4-5",
       "sequence": 3,
+      "tokens": {
+        "base_input": 6004,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 331,
+        "total_input_context": 6004
+      },
       "workload_class": "classification"
     },
     {
@@ -48,95 +220,231 @@
         "function": "classify_stories",
         "line": 20
       },
-      "duration_seconds": 0.151,
-      "error_type": "BadRequestError",
+      "cost_components_usd": {
+        "base_input_usd": 0.01335,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.005235
+      },
+      "duration_seconds": 3.96,
+      "estimated_list_cost_usd": 0.018585,
+      "model": "claude-sonnet-4-5-20250929",
       "requested_model": "claude-sonnet-4-5",
       "sequence": 4,
+      "tokens": {
+        "base_input": 4450,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 349,
+        "total_input_context": 4450
+      },
       "workload_class": "classification"
     },
     {
       "callsite": {
-        "file": "semantic_publication_gate.py",
-        "function": "adjudicate_candidates",
-        "line": 956
+        "file": "category_classifier.py",
+        "function": "classify_stories",
+        "line": 20
       },
-      "duration_seconds": 0.183,
-      "error_type": "BadRequestError",
-      "requested_model": "claude-sonnet-5",
+      "cost_components_usd": {
+        "base_input_usd": 0.000927,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.000375
+      },
+      "duration_seconds": 0.737,
+      "estimated_list_cost_usd": 0.001302,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
       "sequence": 5,
-      "workload_class": "identity_decision"
+      "tokens": {
+        "base_input": 309,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 25,
+        "total_input_context": 309
+      },
+      "workload_class": "classification"
     },
     {
       "callsite": {
-        "file": "semantic_publication_gate.py",
-        "function": "adjudicate_candidates",
-        "line": 956
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_editor",
+        "line": 146
       },
-      "duration_seconds": 0.222,
-      "error_type": "BadRequestError",
+      "cost_components_usd": {
+        "base_input_usd": 0.020662,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.003855,
+        "output_usd": 0.00554
+      },
+      "duration_seconds": 5.438,
+      "estimated_list_cost_usd": 0.030057,
+      "model": "claude-sonnet-5",
       "requested_model": "claude-sonnet-5",
       "sequence": 6,
-      "workload_class": "identity_decision"
+      "tokens": {
+        "base_input": 10331,
+        "cache_read": 0,
+        "cache_write": 1542,
+        "cache_write_1h": 0,
+        "cache_write_5m": 1542,
+        "output": 554,
+        "total_input_context": 11873
+      },
+      "workload_class": "assignment_editor"
     },
     {
       "callsite": {
         "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
+        "function": "run_assignment_writer",
+        "line": 172
       },
-      "duration_seconds": 0.233,
-      "error_type": "BadRequestError",
-      "requested_model": "claude-sonnet-5",
+      "cost_components_usd": {
+        "base_input_usd": 0.003255,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.003938,
+        "output_usd": 0.007125
+      },
+      "duration_seconds": 8.022,
+      "estimated_list_cost_usd": 0.014318,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
       "sequence": 7,
-      "workload_class": "assignment_editor"
+      "tokens": {
+        "base_input": 1085,
+        "cache_read": 0,
+        "cache_write": 1050,
+        "cache_write_1h": 0,
+        "cache_write_5m": 1050,
+        "output": 475,
+        "total_input_context": 2135
+      },
+      "workload_class": "assignment_writer"
     },
     {
       "callsite": {
         "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
+        "function": "run_assignment_writer",
+        "line": 172
       },
-      "duration_seconds": 0.147,
-      "error_type": "BadRequestError",
-      "requested_model": "claude-sonnet-5",
+      "cost_components_usd": {
+        "base_input_usd": 0.003084,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00372
+      },
+      "duration_seconds": 4.223,
+      "estimated_list_cost_usd": 0.007119,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
       "sequence": 8,
-      "workload_class": "assignment_editor"
+      "tokens": {
+        "base_input": 1028,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 248,
+        "total_input_context": 2078
+      },
+      "workload_class": "assignment_writer"
     },
     {
       "callsite": {
         "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
+        "function": "run_assignment_writer",
+        "line": 172
       },
-      "duration_seconds": 0.144,
-      "error_type": "BadRequestError",
-      "requested_model": "claude-sonnet-5",
+      "cost_components_usd": {
+        "base_input_usd": 0.008187,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.004005
+      },
+      "duration_seconds": 5.586,
+      "estimated_list_cost_usd": 0.012507,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
       "sequence": 9,
-      "workload_class": "assignment_editor"
+      "tokens": {
+        "base_input": 2729,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 267,
+        "total_input_context": 3779
+      },
+      "workload_class": "assignment_writer"
     },
     {
       "callsite": {
         "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
+        "function": "run_assignment_writer",
+        "line": 172
       },
-      "duration_seconds": 0.154,
-      "error_type": "BadRequestError",
-      "requested_model": "claude-sonnet-5",
+      "cost_components_usd": {
+        "base_input_usd": 0.005514,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.003645
+      },
+      "duration_seconds": 4.775,
+      "estimated_list_cost_usd": 0.009474,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
       "sequence": 10,
-      "workload_class": "assignment_editor"
+      "tokens": {
+        "base_input": 1838,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 243,
+        "total_input_context": 2888
+      },
+      "workload_class": "assignment_writer"
     },
     {
       "callsite": {
         "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
+        "function": "run_assignment_writer",
+        "line": 172
       },
-      "duration_seconds": 0.16,
-      "error_type": "BadRequestError",
-      "requested_model": "claude-sonnet-5",
+      "cost_components_usd": {
+        "base_input_usd": 0.003072,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.003585
+      },
+      "duration_seconds": 3.783,
+      "estimated_list_cost_usd": 0.006972,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
       "sequence": 11,
-      "workload_class": "assignment_editor"
+      "tokens": {
+        "base_input": 1024,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 239,
+        "total_input_context": 2074
+      },
+      "workload_class": "assignment_writer"
     },
     {
       "callsite": {
@@ -144,23 +452,57 @@
         "function": "run_assignment_editor",
         "line": 146
       },
-      "duration_seconds": 0.147,
-      "error_type": "BadRequestError",
+      "cost_components_usd": {
+        "base_input_usd": 0.00492,
+        "cache_read_usd": 0.000308,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.0014
+      },
+      "duration_seconds": 1.532,
+      "estimated_list_cost_usd": 0.006628,
+      "model": "claude-sonnet-5",
       "requested_model": "claude-sonnet-5",
       "sequence": 12,
+      "tokens": {
+        "base_input": 2460,
+        "cache_read": 1542,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 140,
+        "total_input_context": 4002
+      },
       "workload_class": "assignment_editor"
     },
     {
       "callsite": {
         "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
+        "function": "run_assignment_writer",
+        "line": 172
       },
-      "duration_seconds": 0.157,
-      "error_type": "BadRequestError",
-      "requested_model": "claude-sonnet-5",
+      "cost_components_usd": {
+        "base_input_usd": 0.005361,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.006435
+      },
+      "duration_seconds": 8.751,
+      "estimated_list_cost_usd": 0.012111,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
       "sequence": 13,
-      "workload_class": "assignment_editor"
+      "tokens": {
+        "base_input": 1787,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 429,
+        "total_input_context": 2837
+      },
+      "workload_class": "assignment_writer"
     },
     {
       "callsite": {
@@ -168,71 +510,173 @@
         "function": "run_assignment_editor",
         "line": 146
       },
-      "duration_seconds": 0.139,
-      "error_type": "BadRequestError",
+      "cost_components_usd": {
+        "base_input_usd": 0.013766,
+        "cache_read_usd": 0.000308,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00359
+      },
+      "duration_seconds": 3.363,
+      "estimated_list_cost_usd": 0.017664,
+      "model": "claude-sonnet-5",
       "requested_model": "claude-sonnet-5",
       "sequence": 14,
+      "tokens": {
+        "base_input": 6883,
+        "cache_read": 1542,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 359,
+        "total_input_context": 8425
+      },
       "workload_class": "assignment_editor"
     },
     {
       "callsite": {
         "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
+        "function": "run_assignment_writer",
+        "line": 172
       },
-      "duration_seconds": 0.148,
-      "error_type": "BadRequestError",
-      "requested_model": "claude-sonnet-5",
+      "cost_components_usd": {
+        "base_input_usd": 0.003417,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00708
+      },
+      "duration_seconds": 8.62,
+      "estimated_list_cost_usd": 0.010812,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
       "sequence": 15,
-      "workload_class": "assignment_editor"
+      "tokens": {
+        "base_input": 1139,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 472,
+        "total_input_context": 2189
+      },
+      "workload_class": "assignment_writer"
     },
     {
       "callsite": {
         "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
+        "function": "run_assignment_writer",
+        "line": 172
       },
-      "duration_seconds": 0.15,
-      "error_type": "BadRequestError",
-      "requested_model": "claude-sonnet-5",
+      "cost_components_usd": {
+        "base_input_usd": 0.004389,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00585
+      },
+      "duration_seconds": 7.432,
+      "estimated_list_cost_usd": 0.010554,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
       "sequence": 16,
-      "workload_class": "assignment_editor"
+      "tokens": {
+        "base_input": 1463,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 390,
+        "total_input_context": 2513
+      },
+      "workload_class": "assignment_writer"
     },
     {
       "callsite": {
         "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
+        "function": "run_assignment_writer",
+        "line": 172
       },
-      "duration_seconds": 0.147,
-      "error_type": "BadRequestError",
-      "requested_model": "claude-sonnet-5",
+      "cost_components_usd": {
+        "base_input_usd": 0.002871,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.003585
+      },
+      "duration_seconds": 4.732,
+      "estimated_list_cost_usd": 0.006771,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
       "sequence": 17,
-      "workload_class": "assignment_editor"
+      "tokens": {
+        "base_input": 957,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 239,
+        "total_input_context": 2007
+      },
+      "workload_class": "assignment_writer"
     },
     {
       "callsite": {
         "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
+        "function": "run_assignment_writer",
+        "line": 172
       },
-      "duration_seconds": 0.147,
-      "error_type": "BadRequestError",
-      "requested_model": "claude-sonnet-5",
+      "cost_components_usd": {
+        "base_input_usd": 0.004098,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00396
+      },
+      "duration_seconds": 4.97,
+      "estimated_list_cost_usd": 0.008373,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
       "sequence": 18,
-      "workload_class": "assignment_editor"
+      "tokens": {
+        "base_input": 1366,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 264,
+        "total_input_context": 2416
+      },
+      "workload_class": "assignment_writer"
     },
     {
       "callsite": {
         "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
+        "function": "run_assignment_writer",
+        "line": 172
       },
-      "duration_seconds": 0.144,
-      "error_type": "BadRequestError",
-      "requested_model": "claude-sonnet-5",
+      "cost_components_usd": {
+        "base_input_usd": 0.003501,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.004005
+      },
+      "duration_seconds": 5.07,
+      "estimated_list_cost_usd": 0.007821,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
       "sequence": 19,
-      "workload_class": "assignment_editor"
+      "tokens": {
+        "base_input": 1167,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 267,
+        "total_input_context": 2217
+      },
+      "workload_class": "assignment_writer"
     },
     {
       "callsite": {
@@ -240,11 +684,666 @@
         "function": "run_assignment_editor",
         "line": 146
       },
-      "duration_seconds": 0.162,
-      "error_type": "BadRequestError",
+      "cost_components_usd": {
+        "base_input_usd": 0.020344,
+        "cache_read_usd": 0.000308,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00547
+      },
+      "duration_seconds": 5.542,
+      "estimated_list_cost_usd": 0.026122,
+      "model": "claude-sonnet-5",
       "requested_model": "claude-sonnet-5",
       "sequence": 20,
+      "tokens": {
+        "base_input": 10172,
+        "cache_read": 1542,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 547,
+        "total_input_context": 11714
+      },
       "workload_class": "assignment_editor"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.005928,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.007425
+      },
+      "duration_seconds": 10.01,
+      "estimated_list_cost_usd": 0.013668,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 21,
+      "tokens": {
+        "base_input": 1976,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 495,
+        "total_input_context": 3026
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003852,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.0036
+      },
+      "duration_seconds": 3.884,
+      "estimated_list_cost_usd": 0.007767,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 22,
+      "tokens": {
+        "base_input": 1284,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 240,
+        "total_input_context": 2334
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.001536,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00264
+      },
+      "duration_seconds": 3.8,
+      "estimated_list_cost_usd": 0.004491,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 23,
+      "tokens": {
+        "base_input": 512,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 176,
+        "total_input_context": 1562
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.002616,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00345
+      },
+      "duration_seconds": 4.121,
+      "estimated_list_cost_usd": 0.006381,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 24,
+      "tokens": {
+        "base_input": 872,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 230,
+        "total_input_context": 1922
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003414,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00354
+      },
+      "duration_seconds": 5.188,
+      "estimated_list_cost_usd": 0.007269,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 25,
+      "tokens": {
+        "base_input": 1138,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 236,
+        "total_input_context": 2188
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_editor",
+        "line": 146
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.03427,
+        "cache_read_usd": 0.000308,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00762
+      },
+      "duration_seconds": 8.183,
+      "estimated_list_cost_usd": 0.042198,
+      "model": "claude-sonnet-5",
+      "requested_model": "claude-sonnet-5",
+      "sequence": 26,
+      "tokens": {
+        "base_input": 17135,
+        "cache_read": 1542,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 762,
+        "total_input_context": 18677
+      },
+      "workload_class": "assignment_editor"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.001827,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.004095
+      },
+      "duration_seconds": 5.006,
+      "estimated_list_cost_usd": 0.006237,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 27,
+      "tokens": {
+        "base_input": 609,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 273,
+        "total_input_context": 1659
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.009327,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00723
+      },
+      "duration_seconds": 8.64,
+      "estimated_list_cost_usd": 0.016872,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 28,
+      "tokens": {
+        "base_input": 3109,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 482,
+        "total_input_context": 4159
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.004182,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.007395
+      },
+      "duration_seconds": 9.703,
+      "estimated_list_cost_usd": 0.011892,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 29,
+      "tokens": {
+        "base_input": 1394,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 493,
+        "total_input_context": 2444
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.001347,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.003345
+      },
+      "duration_seconds": 6.425,
+      "estimated_list_cost_usd": 0.005007,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 30,
+      "tokens": {
+        "base_input": 449,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 223,
+        "total_input_context": 1499
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_editor",
+        "line": 146
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.035662,
+        "cache_read_usd": 0.000308,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00975
+      },
+      "duration_seconds": 9.336,
+      "estimated_list_cost_usd": 0.04572,
+      "model": "claude-sonnet-5",
+      "requested_model": "claude-sonnet-5",
+      "sequence": 31,
+      "tokens": {
+        "base_input": 17831,
+        "cache_read": 1542,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 975,
+        "total_input_context": 19373
+      },
+      "workload_class": "assignment_editor"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.002658,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.005925
+      },
+      "duration_seconds": 7.858,
+      "estimated_list_cost_usd": 0.008898,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 32,
+      "tokens": {
+        "base_input": 886,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 395,
+        "total_input_context": 1936
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.011322,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.003795
+      },
+      "duration_seconds": 5.014,
+      "estimated_list_cost_usd": 0.015432,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 33,
+      "tokens": {
+        "base_input": 3774,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 253,
+        "total_input_context": 4824
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003468,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.004065
+      },
+      "duration_seconds": 4.736,
+      "estimated_list_cost_usd": 0.007848,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 34,
+      "tokens": {
+        "base_input": 1156,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 271,
+        "total_input_context": 2206
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.002664,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00351
+      },
+      "duration_seconds": 4.021,
+      "estimated_list_cost_usd": 0.006489,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 35,
+      "tokens": {
+        "base_input": 888,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 234,
+        "total_input_context": 1938
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.006228,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00393
+      },
+      "duration_seconds": 5.733,
+      "estimated_list_cost_usd": 0.010473,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 36,
+      "tokens": {
+        "base_input": 2076,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 262,
+        "total_input_context": 3126
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.006504,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00429
+      },
+      "duration_seconds": 6.467,
+      "estimated_list_cost_usd": 0.011109,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 37,
+      "tokens": {
+        "base_input": 2168,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 286,
+        "total_input_context": 3218
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.010098,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00459
+      },
+      "duration_seconds": 7.582,
+      "estimated_list_cost_usd": 0.015003,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 38,
+      "tokens": {
+        "base_input": 3366,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 306,
+        "total_input_context": 4416
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.004734,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00474
+      },
+      "duration_seconds": 7.296,
+      "estimated_list_cost_usd": 0.009789,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 39,
+      "tokens": {
+        "base_input": 1578,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 316,
+        "total_input_context": 2628
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.0051,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00462
+      },
+      "duration_seconds": 7.142,
+      "estimated_list_cost_usd": 0.010035,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 40,
+      "tokens": {
+        "base_input": 1700,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 308,
+        "total_input_context": 2750
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.005037,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.003645
+      },
+      "duration_seconds": 5.842,
+      "estimated_list_cost_usd": 0.008997,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 41,
+      "tokens": {
+        "base_input": 1679,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 243,
+        "total_input_context": 2729
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.002397,
+        "cache_read_usd": 0.000315,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00324
+      },
+      "duration_seconds": 4.184,
+      "estimated_list_cost_usd": 0.005952,
+      "model": "claude-sonnet-4-5-20250929",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 42,
+      "tokens": {
+        "base_input": 799,
+        "cache_read": 1050,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 216,
+        "total_input_context": 1849
+      },
+      "workload_class": "assignment_writer"
     },
     {
       "callsite": {
@@ -252,10 +1351,27 @@
         "function": "promote_duplicate_heroes",
         "line": 1432
       },
-      "duration_seconds": 0.168,
-      "error_type": "BadRequestError",
+      "cost_components_usd": {
+        "base_input_usd": 0.000222,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00051
+      },
+      "duration_seconds": 1.181,
+      "estimated_list_cost_usd": 0.000732,
+      "model": "claude-haiku-4-5-20251001",
       "requested_model": "claude-haiku-4-5-20251001",
-      "sequence": 21,
+      "sequence": 43,
+      "tokens": {
+        "base_input": 222,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 102,
+        "total_input_context": 222
+      },
       "workload_class": "other"
     },
     {
@@ -264,10 +1380,27 @@
         "function": "global_rank",
         "line": 1524
       },
-      "duration_seconds": 0.143,
-      "error_type": "BadRequestError",
+      "cost_components_usd": {
+        "base_input_usd": 0.001122,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00144
+      },
+      "duration_seconds": 3.679,
+      "estimated_list_cost_usd": 0.002562,
+      "model": "claude-haiku-4-5-20251001",
       "requested_model": "claude-haiku-4-5-20251001",
-      "sequence": 22,
+      "sequence": 44,
+      "tokens": {
+        "base_input": 1122,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 288,
+        "total_input_context": 1122
+      },
       "workload_class": "other"
     },
     {
@@ -276,16 +1409,46 @@
         "function": "global_rank",
         "line": 1524
       },
-      "duration_seconds": 0.149,
-      "error_type": "BadRequestError",
+      "cost_components_usd": {
+        "base_input_usd": 0.001122,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00224
+      },
+      "duration_seconds": 5.367,
+      "estimated_list_cost_usd": 0.003362,
+      "model": "claude-haiku-4-5-20251001",
       "requested_model": "claude-haiku-4-5-20251001",
-      "sequence": 23,
+      "sequence": 45,
+      "tokens": {
+        "base_input": 1122,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 448,
+        "total_input_context": 1122
+      },
       "workload_class": "other"
     }
   ],
-  "finished_at": "2026-11-19T23:04:03Z",
+  "failed_requests_without_usage": 0,
+  "failures": [],
+  "finished_at": "2026-11-28T03:34:06Z",
   "observability_version": "1.13.7.1y",
   "pricing_catalog": {
+    "claude-haiku-4-5": {
+      "scope": "Claude API standard/global",
+      "source_date": "2025-10-15",
+      "usd_per_million_tokens": {
+        "base_input": 1.0,
+        "cache_read": 0.1,
+        "cache_write_1h": 2.0,
+        "cache_write_5m": 1.25,
+        "output": 5.0
+      }
+    },
     "claude-opus-5": {
       "scope": "Claude API standard/global",
       "source_date": "2026-07-24",
@@ -322,15 +1485,15 @@
   },
   "provider": "anthropic",
   "schema_version": 1,
-  "started_at": "2026-11-19T23:00:43Z",
+  "started_at": "2026-11-28T03:25:47Z",
   "totals": {
-    "base_input_tokens": 0,
-    "cache_read_tokens": 0,
-    "cache_write_tokens": 0,
-    "estimated_list_cost_usd": 0.0,
-    "output_tokens": 0,
-    "requests": 0,
-    "total_input_context_tokens": 0,
+    "base_input_tokens": 134574,
+    "cache_read_tokens": 39210,
+    "cache_write_tokens": 2592,
+    "estimated_list_cost_usd": 0.553521,
+    "output_tokens": 15055,
+    "requests": 45,
+    "total_input_context_tokens": 176376,
     "unpriced_requests": 0
   }
 }
