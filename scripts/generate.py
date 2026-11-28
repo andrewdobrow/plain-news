@@ -40,7 +40,9 @@ from plain_engine.front_page_hero import evaluate_front_page_candidates, candida
 from plain_engine.category_classifier import classify_stories
 from plain_engine.article_quality import enforce_category_quality, write_quality_report, publication_quality, protected_material_update_pending_recomposition, word_count, MIN_SOURCE_WORDS
 from plain_engine.publication_surface import surface_errors, category_fit_reasons, canonical_reuse_is_corroborated, verify_category_heroes
-from plain_engine.model_usage import ModelUsageTracker, instrument_anthropic_client
+from plain_engine.model_usage import ModelUsageTracker, instrument_anthropic_client, GenerationStageStop
+from plain_engine.openai_editorial_client import make_openai_editorial_client, DEFAULT_OPENAI_MODEL
+from plain_engine.incremental_edition import StoryCopyCache, select_incremental_sources, plan_for_selected_sources, fill_incremental_cards, carry_previous_cards
 from plain_engine.model_response import extract_model_text, parse_first_json_value
 from plain_engine.semantic_publication_gate import retrieve_recent_candidates, adjudicate_candidates, ACTION_DUPLICATE, ACTION_UPDATE, ACTION_NEW, ACTION_HOLD
 from plain_engine.semantic_material_update import compose_material_update
@@ -258,13 +260,22 @@ def get_generation_cache():
 def get_client():
     global _client, _usage_tracker
     if _client is None:
-        api_key = os.environ.get("ANTHROPIC_API_KEY", "").strip()
-        if not api_key:
-            raise RuntimeError("ANTHROPIC_API_KEY is required to generate Plain News content")
-        if anthropic is None:
-            raise RuntimeError("anthropic package is required to generate Plain News content")
+        provider=os.environ.get("PLAIN_LLM_PROVIDER","openai").strip().casefold()
+        if provider=="openai":
+            api_key=os.environ.get("OPENAI_API_KEY","").strip()
+            if not api_key:
+                raise RuntimeError("Plain requires an OPENAI_API_KEY GitHub Actions secret; no paid calls made. Set PLAIN_LLM_PROVIDER=anthropic only for explicit rollback.")
+            raw_client=make_openai_editorial_client(api_key=api_key)
+        elif provider=="anthropic":
+            api_key=os.environ.get("ANTHROPIC_API_KEY","").strip()
+            if not api_key or anthropic is None:
+                raise RuntimeError("Anthropic rollback requires ANTHROPIC_API_KEY and SDK")
+            raw_client=anthropic.Anthropic(api_key=api_key,max_retries=0)
+        else:
+            raise RuntimeError("Invalid PLAIN_LLM_PROVIDER; no paid calls made")
         _usage_tracker = ModelUsageTracker(OUTPUT_DIR / "data" / "model-usage-report.json")
-        _client = instrument_anthropic_client(anthropic.Anthropic(api_key=api_key, max_retries=0), _usage_tracker)
+        _client = instrument_anthropic_client(raw_client, _usage_tracker)
+        print(f"  Editorial provider: {provider}")
     return _client
 
 def write_model_usage_report():
@@ -2334,6 +2345,10 @@ def _pre_generation_semantic_decision(source, archive, canonicals, client, cache
         candidates=candidates,
         timeout_seconds=45,
     )
+    if decision.get("status") == "model_error":
+        # An unavailable/stage-limited provider is not an editorial decision.
+        # Hold this candidate now, but never persist the transient failure.
+        return decision
     if decision.get("action") == ACTION_HOLD:
         broad = retrieve_recent_candidates(incoming, canonicals, window_days=14, max_candidates=10)
         if broad:
@@ -2345,7 +2360,8 @@ def _pre_generation_semantic_decision(source, archive, canonicals, client, cache
                 timeout_seconds=60,
             )
             decision["high_recall_resolution_pass"] = True
-    cache.put("pre_generation_materiality", key, decision, ttl_seconds=86400)
+    if decision.get("status") != "model_error":
+        cache.put("pre_generation_materiality", key, decision, ttl_seconds=86400)
     return decision
 
 
@@ -2450,11 +2466,14 @@ def _semantic_publication_decision(hero, archive, client, cache):
     if cached is not CACHE_MISS:
         return dict(cached or {})
     decision = adjudicate_candidates(client, model="claude-sonnet-5", incoming=incoming, candidates=candidates, timeout_seconds=45)
+    if decision.get("status") == "model_error":
+        return decision
     if decision.get("action") == ACTION_HOLD:
         broad = retrieve_recent_candidates(incoming, canonicals, window_days=14, max_candidates=12)
         decision = adjudicate_candidates(client, model="claude-sonnet-5", incoming=incoming, candidates=broad, timeout_seconds=60)
         decision["terminal_high_recall_pass"] = True
-    cache.put("semantic_gate", key, decision, ttl_seconds=86400)
+    if decision.get("status") != "model_error":
+        cache.put("semantic_gate", key, decision, ttl_seconds=86400)
     return decision
 
 
@@ -3569,16 +3588,25 @@ def main():
     _content_bank=build_recovered_content_bank(feed_documents,CONTENT_BANK_FEEDS)
 
     source_sets=discover_source_sets(feed_documents,cache,archive)
+    publication_reserve=float(os.environ.get("PLAIN_PUBLICATION_RESERVE_USD","0.12"))
+    target_cost=float(os.environ.get("PLAIN_TARGET_API_COST_USD","0.30"))
+    priority=("us","politics","world","business","tech","sports","entertainment")
 
     # TCT-style classifier separates section eligibility from the writer.
     unique=[];key_to_row={}
-    for rows in source_sets.values():
-        for row in rows:
+    for cat_key in priority:
+        for row in source_sets.get(cat_key,[]):
             k=(str(row.get("link") or ""),re.sub(r"[^a-z0-9]+"," ",str(row.get("title") or "").casefold()).strip())
             if k not in key_to_row:key_to_row[k]=row;unique.append(row)
     classifications={}
     for start in range(0,len(unique),40):
-        batch=unique[start:start+40];res=classify_stories(client,batch,cache)
+        batch=unique[start:start+40]
+        try:
+            with _usage_tracker.stage_budget(reserve=publication_reserve):
+                res=classify_stories(client,batch,cache)
+        except GenerationStageStop as exc:
+            print(f"  Remaining classification deferred: {exc}")
+            break
         for i,cats in res.items():
             row=batch[i-1];k=(str(row.get("link") or ""),re.sub(r"[^a-z0-9]+"," ",str(row.get("title") or "").casefold()).strip());classifications[k]=cats
     for cat_key,rows in source_sets.items():
@@ -3610,10 +3638,27 @@ def main():
         encoding="utf-8",
     )
 
-    for cat_key, rows in source_sets.items():
-        source_sets[cat_key] = publisher_balanced_rows(rows,18)
-    print("Running pre-generation duplicate/material-update authority...")
-    materiality_report = apply_pre_generation_materiality(source_sets, archive, client, cache)
+    # Select newsworthy assignments before expensive semantic adjudication.
+    # Prioritize domestic leads; no cards are written in this first pass.
+    copy_cache=StoryCopyCache(cache)
+    copy_cache.seed_legacy_categories()
+    previous=cache.get("previous_edition","published")
+    previous=[] if previous is CACHE_MISS else previous
+    source_pool={key:list(rows) for key,rows in source_sets.items()}
+    source_sets={}
+    for key in priority:
+        with _usage_tracker.stage_budget(reserve=publication_reserve):
+            try:
+                source_sets[key]=select_incremental_sources(client,cache,key,CATEGORIES[key]["label"],source_pool.get(key,[]))
+            except GenerationStageStop as exc:
+                print(f"  {key}: selection deferred ({exc})")
+                source_sets[key]=[]
+            except Exception as exc:
+                print(f"  {key}: assignment selection unavailable ({exc})")
+                source_sets[key]=[]
+    print("Running pre-generation duplicate/material-update authority on selected assignments...")
+    with _usage_tracker.stage_budget(reserve=publication_reserve):
+        materiality_report = apply_pre_generation_materiality(source_sets, archive, client, cache)
     print(
         "  Pre-generation semantic gate: "
         f"{materiality_report.get('material_updates', 0)} material update(s), "
@@ -3622,93 +3667,61 @@ def main():
     )
     _source_quality_report(source_sets)
 
-    omitted_sections = []
-    for cat_key,cfg in CATEGORIES.items():
-        sources=source_sets.get(cat_key,[])
-        data=None; cacheable=False; live_error=None
+    omitted_sections=[]; generated={}
+    # All section leads before any optional supporting work.
+    for cat_key in priority:
+        cfg=CATEGORIES[cat_key]; sources=source_sets.get(cat_key,[])
+        data=None;live_error="no safe selected source"
         if sources:
-            ck=_category_cache_key(cat_key,sources);cached=cache.get("categories",ck)
-            if cached is not CACHE_MISS:
-                data=dict((cached or {}).get("data") or cached);print(f"  {cfg['label']}: generation cache hit")
-            else:
-                print(f"Assigning/writing: {cfg['label']}...");budget=float(os.environ.get("PLAIN_CATEGORY_GENERATION_BUDGET_SECONDS","180") or 180);last=None
-                # The assignment pipeline already performs bounded writer recovery.
-                # Never replay a whole paid category on an ordinary generation error.
-                try:
-                    data=run_live_assignment_category(client,cat_key,cfg["label"],sources,card_count=CARDS_PER_CATEGORY,timeout_seconds=budget)
-                    cacheable=True
-                except Exception as exc:
-                    last=exc
-                    print(f"  Category generation failed (no full-category retry): {type(exc).__name__}: {exc}")
-                if data is None:live_error=f"generation failed: {last}"
-        else:
-            live_error="no source candidates survived classification/recovery"
-
-        if data is not None:
-            _format_generated_times(data);enforce_category_quality(data)
-            _diag=(data.get("assignment_editor") or {})
-            print(
-                f"  {cfg['label']}: {len(data.get('cards',[]))}/{CARDS_PER_CATEGORY} live cards accepted "
-                f"(editor selected {_diag.get('editor_selected_card_count','?')}; "
-                f"writer attempts {_diag.get('writer_card_attempts','?')}; "
-                f"depth backfill {_diag.get('depth_backfill_writer_attempts',0)}; "
-                f"writer failures {len(_diag.get('writer_failures') or [])})"
-            )
-            if len(data.get("cards",[]))<CARDS_PER_CATEGORY:
-                print(f"  {cfg['label']}: live section-depth shortfall {len(data.get('cards',[]))}/{CARDS_PER_CATEGORY}; recent canonical cards will backfill after editorial dedupe")
-            _writer_failures = list(_diag.get("writer_failures") or [])
-            if _writer_failures:
-                _reason_counts = Counter()
-                for _failure in _writer_failures:
-                    for _reason in (_failure.get("reason") or ["unknown"]):
-                        _reason_counts[str(_reason)] += 1
-                print(f"  {cfg['label']}: writer failure reasons {dict(_reason_counts.most_common())}")
-            repairs=((data.get("assignment_editor") or {}).get("protected_material_update_repairs") or [])
-            if repairs:
-                for repair in repairs:
-                    print(
-                        f"  {cfg['label']}: protected material update queued for canonical recomposition "
-                        f"({repair.get('surface')}; {','.join(repair.get('reasons') or ['unknown'])})"
-                    )
-            hero_item=data.get("hero") or {}
-            hero_quality_ok=bool(hero_item.get("publication_quality_ok",True) or protected_material_update_pending_recomposition(hero_item))
-            # A model can output source-access refusals that superficially meet
-            # word-count tests, or write a valid article for the wrong section.
-            # Recover safely before the persistent engine/cache sees it.
-            hero_surface_reasons=surface_errors(hero_item,cat_key,hero=True) if hero_item else ["missing_hero"]
-            if not hero_item or not hero_quality_ok or (
-                hero_surface_reasons and not protected_material_update_pending_recomposition(hero_item)
-            ):
-                live_error="live hero failed editorial surface checks: "+str(hero_surface_reasons)
-                data=None;cacheable=False
+            try:
+                with _usage_tracker.stage_budget(reserve=publication_reserve):
+                    data=run_live_assignment_category(client,cat_key,cfg["label"],sources,
+                        card_count=0,plan=plan_for_selected_sources(sources),writer=copy_cache.write,
+                        timeout_seconds=float(os.environ.get("PLAIN_CATEGORY_GENERATION_BUDGET_SECONDS","180")))
+                _format_generated_times(data);enforce_category_quality(data)
+                hero_item=data.get("hero") or {}
+                if not hero_item or ((surface_errors(hero_item,cat_key,hero=True) or hero_item.get("publication_quality_ok") is False)
+                    and not protected_material_update_pending_recomposition(hero_item)):
+                    live_error="lead failed editorial surface checks";data=None
+            except Exception as exc:
+                live_error=f"{type(exc).__name__}: {exc}";data=None
         if data is None:
-            protected_failure = bool(
-                sources
-                and any(s.get("pre_generation_material_update") for s in sources)
-                and live_error
-                and "validated material update" in str(live_error).casefold()
-            )
-            if protected_failure:
-                raise RuntimeError(
-                    f"{cfg['label']} selected a validated material update but could not safely write it; "
-                    "failing closed instead of silently recovering an older category edition: "
-                    f"{live_error}"
-                )
+            if any(source.get("pre_generation_material_update") for source in sources):
+                raise RuntimeError(f"{cfg['label']}: protected update cannot be safely written: {live_error}")
             data=recover_category_from_archive(cat_key,cfg["label"],archive)
             if data is None:
-                if any(source.get("pre_generation_material_update") for source in sources):
-                    raise RuntimeError(f"{cfg['label']}: no safe edition for protected material update: {live_error}")
-                omitted_sections.append({"category":cat_key,"reason":str(live_error)})
-                print(f"  {cfg['label']}: temporarily omitted; no verified current edition ({live_error})")
+                omitted_sections.append({"category":cat_key,"reason":live_error})
+                print(f"  {cfg['label']}: temporarily omitted ({live_error})")
                 continue
-            print(f"  {cfg['label']}: archive recovery activated ({live_error})")
-        elif cacheable:
-            cache.put("categories",ck,{"data":data},ttl_seconds=6*3600)
-        all_categories.append(data)
+        generated[cat_key]=data;all_categories.append(data)
+        print(f"  {cfg['label']}: section lead ready: {data['hero'].get('headline','')}")
+    # Protected updates are obligations; ordinary cards are discretionary.
+    # First reuse exact cached drafts for every section; then round-robin
+    # one isolated two-card batch per section while there is budget.
+    for cat_key in priority:
+        if cat_key not in generated:continue
+        fill_incremental_cards(client,copy_cache,generated[cat_key],source_sets.get(cat_key,[]),
+                               phase="protected",tracker=_usage_tracker,reserve=publication_reserve,target=target_cost)
+    for cat_key in priority:
+        if cat_key not in generated:continue
+        fill_incremental_cards(client,copy_cache,generated[cat_key],source_sets.get(cat_key,[]),
+                               phase="reuse",tracker=_usage_tracker,reserve=publication_reserve,target=target_cost)
+    for cat_key in priority:
+        if cat_key not in generated:continue
+        fill_incremental_cards(client,copy_cache,generated[cat_key],source_sets.get(cat_key,[]),
+                               phase="new",tracker=_usage_tracker,reserve=publication_reserve,target=target_cost)
+    carry_previous_cards(all_categories,previous,source_pool,archive,fresh=_fresh_surface_item)
+    for category in all_categories:
+        _format_generated_times(category);enforce_category_quality(category)
+    (OUTPUT_DIR/"incremental-edition-report.json").write_text(json.dumps({
+        "copy_cache":copy_cache.stats,"target_cost":target_cost,"publication_reserve":publication_reserve,
+        "selected":{key:len(rows) for key,rows in source_sets.items()},
+        "sections":[{"category":cat["category_key"],"cards":len(cat.get("cards",[]))} for cat in all_categories]
+    },indent=2),encoding="utf-8")
     if not all_categories:
         raise RuntimeError("No safe current sections; preserving the previous edition")
 
-    assignment_report={"generated_at":datetime.utcnow().isoformat()+"Z","assignment_editor_model":"claude-sonnet-5","writer_model":"claude-sonnet-4-5","categories":[{"category_key":c.get("category_key"),"hero_source_index":c.get("hero",{}).get("source_index"),"card_source_indexes":[x.get("source_index") for x in c.get("cards",[])],"diagnostics":c.get("assignment_editor",{})} for c in all_categories]}
+    assignment_report={"generated_at":datetime.utcnow().isoformat()+"Z","assignment_editor_model":DEFAULT_OPENAI_MODEL if os.environ.get("PLAIN_LLM_PROVIDER","openai")=="openai" else "claude-sonnet-5","writer_model":DEFAULT_OPENAI_MODEL if os.environ.get("PLAIN_LLM_PROVIDER","openai")=="openai" else "claude-sonnet-4-5","categories":[{"category_key":c.get("category_key"),"hero_source_index":c.get("hero",{}).get("source_index"),"card_source_indexes":[x.get("source_index") for x in c.get("cards",[])],"diagnostics":c.get("assignment_editor",{})} for c in all_categories]}
     (OUTPUT_DIR/"assignment-editor-report.json").write_text(json.dumps(assignment_report,ensure_ascii=False,indent=2),encoding="utf-8")
 
     print("Applying persistent Plain editorial engine...")
@@ -3717,7 +3730,8 @@ def main():
     print("Backfilling thin sections from recent Plain canonicals...")
     _archive_depth_backfill(all_categories, archive, target_cards=CARDS_PER_CATEGORY, max_age_days=2)
     _prune_stale_surface_cards(all_categories, archive)
-    _repair_misbound_live_section_heroes(all_categories, archive, client)
+    with _usage_tracker.stage_budget(reserve=publication_reserve):
+        _repair_misbound_live_section_heroes(all_categories, archive, client)
     omitted_sections.extend({"category":key,"reason":"no safe fresh section lead"} for key in _omit_unrecoverable_stale_sections(all_categories, archive))
     (OUTPUT_DIR/"section-availability-report.json").write_text(json.dumps({"omitted":omitted_sections,"available":[c["category_key"] for c in all_categories]},indent=2),encoding="utf-8")
     if not all_categories:
@@ -3731,13 +3745,15 @@ def main():
     rotator.save();write_image_quality_report(all_categories,OUTPUT_DIR/"source-image-quality-report.json");write_quality_report(all_categories,OUTPUT_DIR/"article-quality-report.json")
 
     print("Fetching market data...");market_data,market_live=fetch_market_data()
-    top_cat=select_front_page_hero(
-        all_categories, client=client, archive=archive,
-        audit_path=OUTPUT_DIR/"front-page-hero-selection.json",
-    )
+    with _usage_tracker.stage_budget(reserve=publication_reserve):
+        top_cat=select_front_page_hero(
+            all_categories, client=client, archive=archive,
+            audit_path=OUTPUT_DIR/"front-page-hero-selection.json",
+        )
     if top_cat is None:
         raise RuntimeError("No safe fresh national homepage hero; refusing to publish a stale or unvalidated lead")
-    promote_duplicate_heroes(top_cat,all_categories)
+    with _usage_tracker.stage_budget(reserve=publication_reserve):
+        promote_duplicate_heroes(top_cat,all_categories)
     _card_compactions = _enforce_card_summary_product(all_categories)
     if _card_compactions:
         print(f"  Card product contract compacted {_card_compactions} supporting card body/bodies to concise two-paragraph summaries")
@@ -3773,16 +3789,20 @@ def main():
     except Exception as exc:print(f"  Ranking observability warning: {exc}")
 
 
-    (OUTPUT_DIR/"news.html").write_text(render_index(all_categories,market_data,market_live,top_cat=top_cat),encoding="utf-8")
+    with _usage_tracker.stage_budget():
+        (OUTPUT_DIR/"news.html").write_text(render_index(all_categories,market_data,market_live,top_cat=top_cat),encoding="utf-8")
 
     all_cards=[]
     for cat in all_categories:
         for is_hero,item in [(True,cat["hero"]),*[(False,c) for c in cat.get("cards",[])]]:
             all_cards.append({"headline":item.get("headline",""),"teaser":item.get("teaser",""),"body":item.get("body",""),"published":item.get("published",""),"cat_label":cat["category_label"],"urgency_score":item.get("urgency_score",0),"story_id":item.get("story_id",""),"event_key":item.get("event_key",""),"is_hero":is_hero})
-    all_cards.sort(key=lambda c:int(c.get("urgency_score",0) or 0),reverse=True);all_cards=_deterministic_story_dedupe(all_cards,top_cat["hero"].get("story_id",""));all_cards=global_rank(all_cards,dedupe_against=top_cat["hero"].get("headline",""))
+    all_cards.sort(key=lambda c:int(c.get("urgency_score",0) or 0),reverse=True);all_cards=_deterministic_story_dedupe(all_cards,top_cat["hero"].get("story_id",""))
+    with _usage_tracker.stage_budget():
+        all_cards=global_rank(all_cards,dedupe_against=top_cat["hero"].get("headline",""))
     def card_to_dict(c):return {k:c.get(k,"" if k!="urgency_score" else 0) for k in ("headline","teaser","body","published","cat_label","urgency_score","story_id","event_key")}
     app_data={"updated":now_et(),"market":{"live":market_live,"sp500":market_data.get("sp500") if market_data else None,"dow":market_data.get("dow") if market_data else None,"nasdaq":market_data.get("nasdaq") if market_data else None,"oil":market_data.get("oil") if market_data else None},"front_page":{"hero":{"headline":top_cat["hero"].get("headline",""),"teaser":top_cat["hero"].get("teaser",""),"body":top_cat["hero"].get("body",""),"image_url":top_cat["hero"].get("image_url",""),"image_credit":top_cat["hero"].get("image_credit",""),"published":top_cat["hero"].get("published",""),"cat_label":top_cat["category_label"],"urgency_score":top_cat["hero"].get("urgency_score",0),"story_id":top_cat["hero"].get("story_id",""),"event_key":top_cat["hero"].get("event_key","")},"cards":[card_to_dict(c) for c in all_cards[:6]]},"categories":[{"key":cat["category_key"],"label":cat["category_label"],"hero":{"headline":cat["hero"].get("headline",""),"teaser":cat["hero"].get("teaser",""),"body":cat["hero"].get("body",""),"image_url":cat["hero"].get("image_url",""),"image_credit":cat["hero"].get("image_credit",""),"published":cat["hero"].get("published",""),"urgency_score":cat["hero"].get("urgency_score",0),"story_id":cat["hero"].get("story_id",""),"event_key":cat["hero"].get("event_key","")},"cards":[{"headline":c.get("headline",""),"teaser":c.get("teaser",""),"body":c.get("body",""),"published":c.get("published",""),"urgency_score":c.get("urgency_score",0),"story_id":c.get("story_id",""),"event_key":c.get("event_key","")} for c in cat.get("cards",[])[:6]]} for cat in all_categories]}
     (OUTPUT_DIR/"data.json").write_text(json.dumps(app_data,ensure_ascii=False,indent=2),encoding="utf-8")
+    cache.put("previous_edition","published",all_categories,ttl_seconds=48*3600)
     cache.save(force=True);write_model_usage_report();print(f"  Generation cache: {cache.summary()}");print(f"\nDone. {len(all_categories)} categories written with TCT-derived backend protections.")
 
 

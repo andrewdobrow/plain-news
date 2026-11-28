@@ -48,8 +48,8 @@ def _record(i,s):
  return {
   'source_index':i,'title':s.get('title',''),'published':s.get('published',''),'publisher':s.get('publisher_name',''),
   'source_quality':q,'source_word_count':words,'hero_eligible':q in {'full','summary'} and words>=80 and (age is None or age<=72),
-  'summary':str(s.get('summary') or '')[:850],
-  'article_text':_editor_source_excerpt(s.get('article_text') or '',head=3200,tail=500),
+  'summary':str(s.get('summary') or '')[:400],
+  'article_text':_editor_source_excerpt(s.get('article_text') or '',head=900,tail=220),
   'classified_categories':list(s.get('classified_categories') or []),'category_fit_hint':str(s.get('category_fit_hint') or ''),
   'canonical_context':canonical,
   'material_update_candidate':bool(s.get('pre_generation_material_update')),
@@ -140,7 +140,7 @@ def run_assignment_editor(client,category_key,category_label,sources,*,card_coun
  prompt=f'''You are Plain's assignment editor. SELECT exact source indices and angles; DO NOT write article copy.
 Plain is a nationwide U.S. general-news product. Category rule: {category_rule(category_key)}
 The source packet includes classified_categories/category_fit_hint. Treat these as advisory routing signals, not automatic authority: prefer positive matches, and use a cross-tagged source only when its actual source text clearly belongs in this section.
-Reject routine local incidents without national significance, promotions/listicles, opinion-only items, thin/discovery-only sources, stale reprints and category misfits. Choose one hero only from hero_eligible=true and then {card_count} distinct cards whenever at least {card_count} additional safe, current, nonduplicate sources exist. Return fewer than {card_count} cards ONLY when the packet genuinely contains fewer safe publishable stories; lower priority alone is not a reason to leave the section thin. A source with material_update_candidate=true has already passed a bounded semantic same-event/material-new-facts gate against an existing Plain canonical; treat it as a protected current development and strongly prefer selecting it unless it is unsafe or outside this category. Do not assign two reports of the same event. For every omitted source you consider unsafe, stale, duplicate, off-category, promotional/opinion, or too thin, include it in rejected with a concise reason.
+Reject routine local incidents without national significance, promotions/listicles, opinion-only items, thin/discovery-only sources, stale reprints and category misfits. Choose one hero only from hero_eligible=true and up to {card_count} distinct supporting assignments, in descending newsworthiness. Do not fill a quota with marginal stories. Favor meaningful national developments, and prefer a genuinely new development over another version of an existing event. A source with material_update_candidate=true has already passed a bounded semantic same-event/material-new-facts gate against an existing Plain canonical; treat it as a protected current development and strongly prefer selecting it unless it is unsafe or outside this category. Do not assign two reports of the same event. For every omitted source you consider unsafe, stale, duplicate, off-category, promotional/opinion, or too thin, include it in rejected with a concise reason.
 Return ONLY JSON: {{"hero":{{"source_index":1,"angle":"specific factual angle","urgency_score":8}},"cards":[{{"source_index":2,"angle":"...","urgency_score":6}}],"rejected":[{{"source_index":3,"reason":"..."}}]}}
 SOURCE PACKET:\n{build_assignment_editor_packet(category_key,category_label,sources)}'''
  r=client.with_options(timeout=max(1,float(timeout_seconds)),max_retries=0).messages.create(model=ASSIGNMENT_EDITOR_MODEL,max_tokens=1800,thinking=ASSIGNMENT_EDITOR_THINKING,system=[{'type':'text','text':SYSTEM_PROMPT,'cache_control':{'type':'ephemeral'}}],messages=[{'role':'user','content':prompt}],extra_headers={'anthropic-beta':'prompt-caching-2024-07-31'});data=_parse(extract_model_text(r));valid=set(range(1,len(sources)+1));hero=data.get('hero') if isinstance(data,dict) and isinstance(data.get('hero'),dict) else None
@@ -170,6 +170,10 @@ Category: {category_label}. Rule: {category_rule(category_key)}. Assigned angle:
 ARTICLE CONTRACT: The lead must stand alone and establish who/what/where plus the principal new fact. Any money, percentage, named policy/program, jurisdiction, or major quantitative claim in the headline must also be in the lead. Use full names on first reference. For an update, establish both the original event and what is newly confirmed. Do not invent context, consequences, reactions, motives or what happens next. Do not pad missing information. Paraphrase the source. Return ONLY JSON: {schema}
 EXACT SOURCE TITLE: {source.get('title','')}\nSOURCE PUBLISHED: {source.get('published','')}\nSOURCE QUALITY: {source.get('source_quality','')}\nSOURCE TEXT:\n{text[:12000]}\nPRIOR CANONICAL CONTEXT:\n{_context(source)}'''
  r=client.with_options(timeout=max(1,float(timeout_seconds)),max_retries=0).messages.create(model=WRITER_MODEL,max_tokens=2600 if hero else 1200,system=[{'type':'text','text':SYSTEM_PROMPT,'cache_control':{'type':'ephemeral'}}],messages=[{'role':'user','content':prompt}],extra_headers={'anthropic-beta':'prompt-caching-2024-07-31'});d=_parse(extract_model_text(r))
+ return _bind_written_item(d,source,assignment,hero=hero)
+
+def _bind_written_item(d,source,assignment,*,hero):
+ text=str(source.get('article_text') or source.get('summary') or '').strip()
  item={'headline':str(d.get('headline') or '').strip(),'body':str(d.get('body') or '').strip(),'teaser':str(d.get('teaser') or '').strip(),'urgency_score':int(assignment.get('urgency_score') or 5),'source_index':int(assignment.get('source_index')),'published':str(source.get('published') or ''),'source_published_raw':str(source.get('published') or ''),'link':str(source.get('link') or source.get('source_url') or ''),'source_title':str(source.get('title') or ''),'source_summary':str(source.get('summary') or ''),'article_text':text,'source_quality':str(source.get('source_quality') or ''),'source_name':str(source.get('publisher_name') or ''),'image_url':str(source.get('image_url') or ''),'assignment_angle':str(assignment.get('angle') or '')}
  if source.get('canonical_context'):item['canonical_context']=source['canonical_context']
  if source.get('pre_generation_material_update'):
@@ -179,17 +183,18 @@ EXACT SOURCE TITLE: {source.get('title','')}\nSOURCE PUBLISHED: {source.get('pub
   item['material_update_novel_facts']=list(source.get('material_update_novel_facts') or [])
   item['material_update_confidence']=float(source.get('material_update_confidence') or 0.0)
  ok,reasons=publication_quality(item,hero=hero);item['publication_quality_ok']=ok;item['publication_quality_reasons']=reasons;return item
-def run_live_assignment_category(client,category_key,category_label,sources,*,card_count=DEFAULT_CARD_COUNT,timeout_seconds=240):
+def run_live_assignment_category(client,category_key,category_label,sources,*,card_count=DEFAULT_CARD_COUNT,timeout_seconds=240,plan=None,writer=None):
  started=time.perf_counter();deadline=started+max(1,float(timeout_seconds))
  def remaining(default):
   left=deadline-time.perf_counter()
   if left<=1:raise TimeoutError(f'category budget exhausted for {category_label}')
   return min(default,left)
- plan=run_assignment_editor(client,category_key,category_label,sources,card_count=card_count,timeout_seconds=remaining(60))
+ plan=plan or run_assignment_editor(client,category_key,category_label,sources,card_count=card_count,timeout_seconds=remaining(60))
+ write=writer or run_assignment_writer
  ha=plan['hero'];hero_index=int(ha['source_index']);hero_source=sources[hero_index-1]
  hero_recovery_attempts=[];original_hero_index=hero_index
  try:
-  hero=run_assignment_writer(client,category_key=category_key,category_label=category_label,source=hero_source,assignment=ha,hero=True,timeout_seconds=remaining(90))
+  hero=write(client,category_key=category_key,category_label=category_label,source=hero_source,assignment=ha,hero=True,timeout_seconds=remaining(90))
  except Exception as exc:
   if hero_source.get('pre_generation_material_update'):
    raise RuntimeError(f'selected validated material update failed hero writer: {type(exc).__name__}: {exc}') from exc
@@ -212,7 +217,7 @@ def run_live_assignment_category(client,category_key,category_label,sources,*,ca
    if len(hero_recovery_attempts)>=4:break
    candidate=sources[i-1];assignment={'source_index':i,'angle':str(candidate.get('title') or ''),'urgency_score':6,'hero_recovery':True}
    try:
-    proposed=run_assignment_writer(client,category_key=category_key,category_label=category_label,source=candidate,assignment=assignment,hero=True,timeout_seconds=remaining(90))
+    proposed=write(client,category_key=category_key,category_label=category_label,source=candidate,assignment=assignment,hero=True,timeout_seconds=remaining(90))
     if proposed.get('publication_quality_ok'):
      hero=proposed;hero_index=i;hero_source=candidate;ha=assignment;break
     if candidate.get('pre_generation_material_update'):
@@ -250,7 +255,7 @@ def run_live_assignment_category(client,category_key,category_label,sources,*,ca
   used.add(i);attempts+=1
   if a.get('depth_backfill'):backfill_attempts+=1
   try:
-   c=run_assignment_writer(client,category_key=category_key,category_label=category_label,source=source,assignment=a,hero=False,timeout_seconds=remaining(90))
+   c=write(client,category_key=category_key,category_label=category_label,source=source,assignment=a,hero=False,timeout_seconds=remaining(90))
    if c.get('publication_quality_ok'):
     cards.append(c);selected_sources.append(source)
    elif source.get('pre_generation_material_update'):
@@ -271,7 +276,7 @@ def run_live_assignment_category(client,category_key,category_label,sources,*,ca
    if len(cards)>=card_count or attempts>=max_card_attempts:break
    i=int(a['source_index']);source=sources[i-1];used.add(i);attempts+=1;backfill_attempts+=1
    try:
-    c=run_assignment_writer(client,category_key=category_key,category_label=category_label,source=source,assignment=a,hero=False,timeout_seconds=remaining(90))
+    c=write(client,category_key=category_key,category_label=category_label,source=source,assignment=a,hero=False,timeout_seconds=remaining(90))
     if c.get('publication_quality_ok'):
      cards.append(c);selected_sources.append(source)
     elif source.get('pre_generation_material_update'):
@@ -295,3 +300,49 @@ def run_live_assignment_category(client,category_key,category_label,sources,*,ca
    'duration_seconds':round(time.perf_counter()-started,3),
   },
  }
+
+def run_assignment_card_batch(client, *, category_key, category_label, assignments, timeout_seconds=90):
+    """At most two unrelated ordinary stories, indexed and validated separately.
+
+    A protected update always uses the single-source path. A missing, repeated,
+    invalid, or unexpected response index never becomes a card.
+    """
+    if not 1 <= len(assignments) <= 2:
+        raise ValueError("card batch must contain one or two exact sources")
+    packet=[]
+    for source, assignment in assignments:
+        if source.get("pre_generation_material_update") or source.get("canonical_context"):
+            raise ValueError("canonical context requires single-source writing")
+        packet.append({"index":int(assignment["source_index"]),"angle":assignment.get("angle",""),
+                       "title":source.get("title"),"published":source.get("published"),
+                       "source_text":str(source.get("article_text") or source.get("summary") or "")[:6500]})
+    prompt=("Write independent Plain news blurbs for "+category_label+". Rule: "+category_rule(category_key)
+            +". Each indexed input is an isolated exact source; NEVER transfer a fact, person, number, "
+            "or context between entries. Each blurb must be 90-120 words in exactly 2 concise paragraphs, "
+            "maximum 130 words. Lead establishes who, what, where and the new fact. Include full names "
+            "on first reference. Every headline money, percentage, named policy, or jurisdiction must "
+            "be in the lead. Paraphrase, do not invent or pad. Return ONLY a JSON object with each original "
+            "index as a key and {headline,teaser,body} as its value. INPUT: "+json.dumps(packet,ensure_ascii=False))
+    response=client.with_options(timeout=timeout_seconds,max_retries=0).messages.create(
+        model=WRITER_MODEL,max_tokens=1200 if len(packet)==1 else 2000,
+        system=[{"type":"text","text":SYSTEM_PROMPT,"cache_control":{"type":"ephemeral"}}],
+        messages=[{"role":"user","content":prompt}])
+    def unique_keys(pairs):
+        obj={}
+        for key,value in pairs:
+            if key in obj:
+                raise ValueError("duplicate response index or field")
+            obj[key]=value
+        return obj
+    # Unlike single-article JSON repair, never repair ambiguity in a multi-source batch.
+    raw=json.loads(extract_model_text(response).strip(),object_pairs_hook=unique_keys)
+    expected={str(item["index"]) for item in packet}
+    if not isinstance(raw,dict) or not set(raw).issubset(expected):
+        raise ValueError("invalid batch response indices")
+    result={}
+    for source, assignment in assignments:
+        index=int(assignment["source_index"])
+        data=raw.get(str(index))
+        if isinstance(data,dict):
+            result[index]=_bind_written_item(data,source,assignment,hero=False)
+    return result

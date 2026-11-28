@@ -8,6 +8,7 @@ no prompts, source text, generated text, API keys, or user data.
 from __future__ import annotations
 
 import inspect
+from contextlib import contextmanager
 import math
 import os
 import json
@@ -27,6 +28,12 @@ MODEL_USAGE_OBSERVABILITY_VERSION = "1.13.7.1y"
 # Keep the raw token counts in every report so historical workloads can be
 # repriced later without changing or rerunning the generator.
 _ANTHROPIC_PRICING = {
+    # Same provisional list-cost basis as TCT's production report.
+    "gpt-6.1-sol": {
+        "base_input": 2.0, "cache_write_5m": 0.0, "cache_write_1h": 0.0,
+        "cache_read": 0.20, "output": 10.0, "source_date": "2026-10-25",
+        "scope": "TCT GPT-6.1 Sol cost assumption; verify provider invoice",
+    },
     "claude-haiku-4-5": {
         "base_input": 1.00, "cache_write_5m": 1.25,
         "cache_write_1h": 2.00, "cache_read": 0.10, "output": 5.00,
@@ -79,6 +86,7 @@ _WORKLOAD_CLASS_BY_FUNCTION = {
     "_run_assignment_writer": "assignment_writer",
     "run_assignment_editor": "assignment_editor",
     "run_assignment_writer": "assignment_writer",
+    "run_assignment_card_batch": "assignment_writer",
 }
 
 
@@ -142,6 +150,10 @@ def _round_money(value: float) -> float:
     return round(float(value), 6)
 
 
+class GenerationStageStop(RuntimeError):
+    """Optional work exhausted its allocation; proceed to final publication gates."""
+
+
 class GenerationSpendStop(SystemExit):
     """Non-retryable provider/budget stop; bypass ordinary editorial recovery."""
 
@@ -150,7 +162,7 @@ def _billing_error(exc: BaseException) -> bool:
     message = str(exc).casefold()
     return any(fragment in message for fragment in (
         "credit balance is too low", "insufficient credit", "billing hard limit",
-        "payment required", "insufficient_quota",
+        "payment required", "insufficient_quota", "exceeded your current quota",
     )) or getattr(exc, "status_code", None) == 402
 
 
@@ -164,7 +176,21 @@ class ModelUsageTracker:
         self.spend_limit = float(os.environ.get("PLAIN_MAX_API_COST_USD", "0") or 0)
         if not math.isfinite(self.spend_limit) or self.spend_limit < 0:
             raise ValueError("PLAIN_MAX_API_COST_USD must be finite and nonnegative")
+        self.stage_limit = None
         self.reset()
+
+    @contextmanager
+    def stage_budget(self, *, reserve=0.0, target=None):
+        previous = self.stage_limit
+        if self.spend_limit:
+            limit = max(0.0, self.spend_limit - reserve)
+            if target is not None:
+                limit = min(limit, target)
+            self.stage_limit = min(previous, limit) if previous is not None else limit
+        try:
+            yield
+        finally:
+            self.stage_limit = previous
 
     def check_request_budget(self, messages: Any, kwargs: Dict[str, Any]) -> None:
         """Reserve conservatively using provider token count and maximum output.
@@ -175,7 +201,7 @@ class ModelUsageTracker:
         """
         if not self.spend_limit:
             return
-        pricing = _pricing_for_model(str(kwargs.get("model") or ""))
+        pricing = _pricing_for_model(str(getattr(messages, "budget_model", None) or kwargs.get("model") or ""))
         if not pricing:
             raise GenerationSpendStop("API budget guard: unpriced model; refusing paid request")
         if any(row.get("estimated_list_cost_usd") is None for row in self.calls):
@@ -189,12 +215,16 @@ class ModelUsageTracker:
                 raise ValueError("missing token count")
         except Exception as exc:
             if _billing_error(exc):
-                raise GenerationSpendStop("Anthropic credits insufficient; stopped before further paid calls") from exc
+                raise GenerationSpendStop("Model provider credits insufficient; stopped before further paid calls") from exc
             raise GenerationSpendStop(f"API budget guard: cannot verify input token count ({type(exc).__name__}); no paid request sent") from exc
         spent = sum(float(row["estimated_list_cost_usd"]) for row in self.calls)
         # Token counting is an estimate; reserve additional headroom.
-        reserve = (math.ceil(tokens * 1.10) * pricing["cache_write_1h"] +
-                   int(kwargs.get("max_tokens") or 0) * pricing["output"]) / 1_000_000
+        output_cap = (messages.budget_output_tokens(kwargs) if hasattr(messages,"budget_output_tokens")
+                      else int(kwargs.get("max_tokens") or 0))
+        reserve = (math.ceil(tokens * 1.15) * max(pricing["base_input"],pricing["cache_write_1h"]) +
+                   output_cap * pricing["output"]) / 1_000_000
+        if self.stage_limit is not None and spent + reserve > self.stage_limit:
+            raise GenerationStageStop(f"Optional/staged allocation exhausted: spent ${spent:.4f}, reserve ${reserve:.4f}, stage limit ${self.stage_limit:.2f}")
         if spent + reserve > self.spend_limit:
             raise GenerationSpendStop(
                 f"API budget guard: estimated spent ${spent:.4f}, next-request reserve ${reserve:.4f}, "
@@ -366,9 +396,9 @@ class ModelUsageTracker:
             "observability_version": MODEL_USAGE_OBSERVABILITY_VERSION,
             "started_at": started_at,
             "finished_at": _utc_now_iso(),
-            "provider": "anthropic",
+            "provider": "openai" if any(str(k).startswith("gpt-") for k in by_model) else "anthropic",
             "billing_note": (
-                "Estimated standard/global Claude API list cost from response usage metadata. "
+                "Estimated provider API cost from response usage; OpenAI pricing uses TCT provisional assumptions. "
                 "Actual invoice cost can differ because of credits, negotiated pricing, regional inference, "
                 "or provider billing adjustments. Prompts and generated text are never stored in this report."
             ),
@@ -412,7 +442,7 @@ class _TrackedMessagesProxy:
                     error=exc,
                 )
                 if _billing_error(exc):
-                    raise GenerationSpendStop("Anthropic credits insufficient; stopped before further paid calls") from exc
+                    raise GenerationSpendStop("Model provider credits insufficient; stopped before further paid calls") from exc
                 raise
             self._tracker.record_response(
                 response=response,
