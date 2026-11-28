@@ -21,6 +21,7 @@ jobs:
       PYTHONUNBUFFERED: '1'
       PLAIN_ENGINE_MODE: enforce
       PLAIN_CATEGORY_GENERATION_BUDGET_SECONDS: '240'
+      PLAIN_MAX_API_COST_USD: ${{ vars.PLAIN_MAX_API_COST_USD || '1.25' }}
 
     steps:
       - name: Checkout repo
@@ -106,6 +107,7 @@ jobs:
             story-registry.json
             editorial-state.json
             data/model-usage-report.json
+            section-availability-report.json
             archive.json
 
       - name: Remove transient Python artifacts

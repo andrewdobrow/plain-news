@@ -8,6 +8,8 @@ no prompts, source text, generated text, API keys, or user data.
 from __future__ import annotations
 
 import inspect
+import math
+import os
 import json
 import threading
 import time
@@ -25,6 +27,11 @@ MODEL_USAGE_OBSERVABILITY_VERSION = "1.13.7.1y"
 # Keep the raw token counts in every report so historical workloads can be
 # repriced later without changing or rerunning the generator.
 _ANTHROPIC_PRICING = {
+    "claude-haiku-4-5": {
+        "base_input": 1.00, "cache_write_5m": 1.25,
+        "cache_write_1h": 2.00, "cache_read": 0.10, "output": 5.00,
+        "source_date": "2025-10-15", "scope": "Claude API standard/global",
+    },
     "claude-sonnet-4-5": {
         "base_input": 3.00,
         "cache_write_5m": 3.75,
@@ -135,13 +142,64 @@ def _round_money(value: float) -> float:
     return round(float(value), 6)
 
 
+class GenerationSpendStop(SystemExit):
+    """Non-retryable provider/budget stop; bypass ordinary editorial recovery."""
+
+
+def _billing_error(exc: BaseException) -> bool:
+    message = str(exc).casefold()
+    return any(fragment in message for fragment in (
+        "credit balance is too low", "insufficient credit", "billing hard limit",
+        "payment required", "insufficient_quota",
+    )) or getattr(exc, "status_code", None) == 402
+
+
 class ModelUsageTracker:
     """Thread-safe accumulator for one generator process."""
 
     def __init__(self, report_path: Path):
         self.report_path = Path(report_path)
         self._lock = threading.RLock()
+        self._request_lock = threading.RLock()
+        self.spend_limit = float(os.environ.get("PLAIN_MAX_API_COST_USD", "0") or 0)
+        if not math.isfinite(self.spend_limit) or self.spend_limit < 0:
+            raise ValueError("PLAIN_MAX_API_COST_USD must be finite and nonnegative")
         self.reset()
+
+    def check_request_budget(self, messages: Any, kwargs: Dict[str, Any]) -> None:
+        """Reserve conservatively using provider token count and maximum output.
+
+        Count-tokens is non-generative. Assume all input is charged at the
+        highest applicable cache-write rate, even if it actually hits cache.
+        The ceiling is a list-cost estimate, not an invoice/balance guarantee.
+        """
+        if not self.spend_limit:
+            return
+        pricing = _pricing_for_model(str(kwargs.get("model") or ""))
+        if not pricing:
+            raise GenerationSpendStop("API budget guard: unpriced model; refusing paid request")
+        if any(row.get("estimated_list_cost_usd") is None for row in self.calls):
+            raise GenerationSpendStop("API budget guard: previous model response is unpriced")
+        try:
+            count_args = {k: v for k, v in kwargs.items()
+                          if k in {"model", "messages", "system", "tools", "tool_choice", "thinking"}}
+            count = messages.count_tokens(**count_args)
+            tokens = _usage_value(count, "input_tokens")
+            if tokens <= 0:
+                raise ValueError("missing token count")
+        except Exception as exc:
+            if _billing_error(exc):
+                raise GenerationSpendStop("Anthropic credits insufficient; stopped before further paid calls") from exc
+            raise GenerationSpendStop(f"API budget guard: cannot verify input token count ({type(exc).__name__}); no paid request sent") from exc
+        spent = sum(float(row["estimated_list_cost_usd"]) for row in self.calls)
+        # Token counting is an estimate; reserve additional headroom.
+        reserve = (math.ceil(tokens * 1.10) * pricing["cache_write_1h"] +
+                   int(kwargs.get("max_tokens") or 0) * pricing["output"]) / 1_000_000
+        if spent + reserve > self.spend_limit:
+            raise GenerationSpendStop(
+                f"API budget guard: estimated spent ${spent:.4f}, next-request reserve ${reserve:.4f}, "
+                f"ceiling ${self.spend_limit:.2f}; no further paid request sent"
+            )
 
     def reset(self) -> None:
         with self._lock:
@@ -341,24 +399,28 @@ class _TrackedMessagesProxy:
     def create(self, **kwargs: Any) -> Any:
         requested_model = str(kwargs.get("model") or "unknown")
         callsite = _callsite()
-        started = time.perf_counter()
-        try:
-            response = self._messages.create(**kwargs)
-        except Exception as exc:
-            self._tracker.record_failure(
+        with self._tracker._request_lock:
+            self._tracker.check_request_budget(self._messages, kwargs)
+            started = time.perf_counter()
+            try:
+                response = self._messages.create(**kwargs)
+            except Exception as exc:
+                self._tracker.record_failure(
+                    requested_model=requested_model,
+                    callsite=callsite,
+                    duration_seconds=time.perf_counter() - started,
+                    error=exc,
+                )
+                if _billing_error(exc):
+                    raise GenerationSpendStop("Anthropic credits insufficient; stopped before further paid calls") from exc
+                raise
+            self._tracker.record_response(
+                response=response,
                 requested_model=requested_model,
                 callsite=callsite,
                 duration_seconds=time.perf_counter() - started,
-                error=exc,
             )
-            raise
-        self._tracker.record_response(
-            response=response,
-            requested_model=requested_model,
-            callsite=callsite,
-            duration_seconds=time.perf_counter() - started,
-        )
-        return response
+            return response
 
     def __getattr__(self, name: str) -> Any:
         return getattr(self._messages, name)
