@@ -4,41 +4,41 @@
 
 ## Hero
 
-- Current: **Hundreds of thousands remain without power after Thanksgiving storms across Northeast and mid-Atlantic**
-- Recommended: **Thousands protest in Puerto Rico over electric rates and deteriorating services after court cancels grid contract**
-- Recommendation: CHANGE (not enforced)
+- Current: **Republicans open to revisiting Trump tariffs after election losses**
+- Recommended: **Republicans open to revisiting Trump tariffs after election losses**
+- Recommendation: KEEP (not enforced)
 
 ## Top Stories deck
 
 | Rank | Current | Recommended | Score | Why |
 | ---: | --- | --- | ---: | --- |
-| 1 | Thousands protest in Puerto Rico over electric rates and deteriorating services after court cancels grid contract | Thousands protest in Puerto Rico over electric rates and deteriorating services after court cancels grid contract | 90 | importance 92; freshness 99.99; urgency 7/10 |
-| 2 | Canadian man who sold poison in 40 countries apologizes as prosecutors seek 25 years for aiding 14 suicides | Nvidia CEO Jensen Huang to testify before Congress next week on export controls and security concerns | 81 | importance 80; freshness 99.99; urgency 6/10 |
-| 3 | Spanish PM, conservative and far-right rivals hold final rallies before Sunday election | Hundreds of thousands remain without power after Thanksgiving storms across Northeast and mid-Atlantic | 77 | importance 55; freshness 99.99; urgency 7/10 |
-| 4 | Capsized diesel tanker off Ibiza to be towed to Cartagena after crew member's death | Jason Iskandar's 'First Breath After Coma' Unveils First-Look Images at Indonesian Film Festival | 71 | importance 40; freshness 99.06; urgency 7/10 |
-| 5 | Hundreds of thousands remain without power after Thanksgiving storms across Northeast and mid-Atlantic | Gayle King's son-in-law Virgil Miller dies at 45 after cancer battle | 71 | importance 63; freshness 91.48; urgency 4/10 |
-| 6 | Nvidia CEO Jensen Huang to testify before Congress next week on export controls and security concerns | Outlander: Blood of My Blood showrunners discuss Season 2 finale twist that could rewrite family lore | 68 | importance 56; freshness 94.89; urgency 4/10; -6 category saturation |
-| 7 | AI tools used to clone GTA 6 for PC within days of console launch | Spanish PM, conservative and far-right rivals hold final rallies before Sunday election | 60 | importance 31; freshness 90.61; urgency 6/10 |
-| 8 | Antarctic ozone hole grew to one of the largest in 48 years | Grand Theft Auto VI launch drives global PlayStation 5 shortage, record console usage | 57 | importance 10; freshness 98.03; urgency 5/10 |
-| 9 | Grand Theft Auto VI launch drives global PlayStation 5 shortage, record console usage | BAFTA releases 2027 film awards entries with record 126 best film contenders | 67 | importance 46; freshness 91.28; urgency 5/10; -12 category saturation |
-| 10 | Yooka-Laylee developer cites costs, technical challenges for skipping Xbox on Definitive Edition upgrade | AI tools used to clone GTA 6 for PC within days of console launch | 52 | importance 0; freshness 99.99; urgency 6/10 |
-| 11 | WWE wrestler Bronson Reed dies at 38 from medical complications following Crown Jewel injury | Canadian man who sold poison in 40 countries apologizes as prosecutors seek 25 years for aiding 14 suicides | 53 | importance 6; freshness 95.64; urgency 6/10; -6 category saturation |
-| 12 | BAFTA releases 2027 film awards entries with record 126 best film contenders | WWE wrestler Bronson Reed dies at 38 from medical complications following Crown Jewel injury | 61 | importance 21; freshness 99.99; urgency 6/10; -18 category saturation |
+| 1 | Hackers breached Air Force’s Cloud One platform, Reuters reports | Republicans open to revisiting Trump tariffs after election losses | 95 | importance 100; freshness 100.0; urgency 8/10 |
+| 2 | EPA reports zero detectable airborne lead after Iowa ammunition plant detonation | Hackers breached Air Force’s Cloud One platform, Reuters reports | 89 | importance 82; freshness 100.0; urgency 8/10 |
+| 3 | Hundreds of thousands remain without power after Thanksgiving storms across Northeast and mid-Atlantic | Petition signed by 290,000 Canadians seeks expulsion of U.S. ambassador | 88 | importance 100; freshness 88.1; urgency 6/10 |
+| 4 | Republicans open to revisiting Trump tariffs after election losses | China reserves right to respond as proposed U.S. tariffs could reach 45% | 88 | importance 73; freshness 100.0; urgency 9/10 |
+| 5 | Thousands protest in Puerto Rico over electric rates and deteriorating services after court cancels grid contract | Thousands protest in Puerto Rico over electric rates and deteriorating services after court cancels grid contract | 85 | importance 92; freshness 98.36; urgency 5/10 |
+| 6 | Mexico protests DEA cartel tip lines as interference amid fentanyl probe scrutiny | Nvidia CEO Jensen Huang to testify before Congress next week on export controls and security concerns | 74 | importance 80; freshness 98.36; urgency 3/10 |
+| 7 | Spanish PM and rivals hold final rallies ahead of Sunday's national election | Hundreds of thousands remain without power after Thanksgiving storms across Northeast and mid-Atlantic | 68 | importance 55; freshness 98.36; urgency 3/10 |
+| 8 | Taiwan holds nationwide local elections with closely watched Taipei mayoral race | Norse Atlantic Airways files for bankruptcy after halting flights | 73 | importance 63; freshness 80.83; urgency 7/10; -6 category saturation |
+| 9 | Petition signed by 290,000 Canadians seeks expulsion of U.S. ambassador | U.S. women qualify for World Cup with 8-0 win over El Salvador | 65 | importance 25; freshness 100.0; urgency 6/10 |
+| 10 | China reserves right to respond as proposed U.S. tariffs could reach 45% | FCC approval of SpaceX license for up to 1 million orbital satellites draws pushback from astronomers | 59 | importance 10; freshness 100.0; urgency 8/10 |
+| 11 | Norse Atlantic Airways files for bankruptcy after halting flights | French appeals court orders Gérard Depardieu to face rape trial | 59 | importance 15; freshness 100.0; urgency 6/10 |
+| 12 | Allstate customers unable to file claims, seek roadside help during Thanksgiving week tech outage | Argentina bars central bank from printing money to fund government as economy enters recession | 68 | importance 72; freshness 49.28; urgency 7/10; -12 category saturation |
 
 ## Recommended moves
 
-- **Jason Iskandar's 'First Breath After Coma' Unveils First-Look Images at Indonesian Film Festival**: 18 → 4 — importance 40; freshness 99.06; urgency 7/10
-- **Gayle King's son-in-law Virgil Miller dies at 45 after cancer battle**: 14 → 5 — importance 63; freshness 91.48; urgency 4/10
-- **Outlander: Blood of My Blood showrunners discuss Season 2 finale twist that could rewrite family lore**: 15 → 6 — importance 56; freshness 94.89; urgency 4/10; -6 category saturation
-- **Canadian man who sold poison in 40 countries apologizes as prosecutors seek 25 years for aiding 14 suicides**: 2 → 11 — importance 6; freshness 95.64; urgency 6/10; -6 category saturation
-- **Capsized diesel tanker off Ibiza to be towed to Cartagena after crew member's death**: 4 → 13 — importance 6; freshness 88.36; urgency 5/10
-- **Antarctic ozone hole grew to one of the largest in 48 years**: 8 → 14 — importance 0; freshness 84.61; urgency 6/10
-- **Yooka-Laylee developer cites costs, technical challenges for skipping Xbox on Definitive Edition upgrade**: 10 → 15 — importance 0; freshness 85.95; urgency 3/10
-- **Nvidia CEO Jensen Huang to testify before Congress next week on export controls and security concerns**: 6 → 2 — importance 80; freshness 99.99; urgency 6/10
-- **Spanish PM, conservative and far-right rivals hold final rallies before Sunday election**: 3 → 7 — importance 31; freshness 90.61; urgency 6/10
-- **BAFTA releases 2027 film awards entries with record 126 best film contenders**: 12 → 9 — importance 46; freshness 91.28; urgency 5/10; -12 category saturation
-- **AI tools used to clone GTA 6 for PC within days of console launch**: 7 → 10 — importance 0; freshness 99.99; urgency 6/10
-- **Hundreds of thousands remain without power after Thanksgiving storms across Northeast and mid-Atlantic**: 5 → 3 — importance 55; freshness 99.99; urgency 7/10
+- **EPA reports zero detectable airborne lead after Iowa ammunition plant detonation**: 2 → 13 — importance 15; freshness 88.84; urgency 6/10
+- **Nvidia CEO Jensen Huang to testify before Congress next week on export controls and security concerns**: 15 → 6 — importance 80; freshness 98.36; urgency 3/10
+- **U.S. women qualify for World Cup with 8-0 win over El Salvador**: 18 → 9 — importance 25; freshness 100.0; urgency 6/10
+- **Spanish PM and rivals hold final rallies ahead of Sunday's national election**: 7 → 15 — importance 31; freshness 88.98; urgency 7/10
+- **Taiwan holds nationwide local elections with closely watched Taipei mayoral race**: 8 → 16 — importance 25; freshness 95.91; urgency 7/10
+- **Mexico protests DEA cartel tip lines as interference amid fentanyl probe scrutiny**: 6 → 14 — importance 68; freshness 0.0; urgency 8/10
+- **French appeals court orders Gérard Depardieu to face rape trial**: 19 → 11 — importance 15; freshness 100.0; urgency 6/10
+- **Petition signed by 290,000 Canadians seeks expulsion of U.S. ambassador**: 9 → 3 — importance 100; freshness 88.1; urgency 6/10
+- **China reserves right to respond as proposed U.S. tariffs could reach 45%**: 10 → 4 — importance 73; freshness 100.0; urgency 9/10
+- **FCC approval of SpaceX license for up to 1 million orbital satellites draws pushback from astronomers**: 16 → 10 — importance 10; freshness 100.0; urgency 8/10
+- **Allstate customers unable to file claims, seek roadside help during Thanksgiving week tech outage**: 12 → 17 — importance 32; freshness 69.28; urgency 7/10
+- **Hundreds of thousands remain without power after Thanksgiving storms across Northeast and mid-Atlantic**: 3 → 7 — importance 55; freshness 98.36; urgency 3/10
 
 ## Guardrails
 
