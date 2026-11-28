@@ -7,25 +7,25 @@
     "resolver_version": "3.0",
     "relationship_engine_version": "1.5"
   },
-  "generated_at": "2026-11-28T13:06:06Z",
+  "generated_at": "2026-11-28T23:05:57Z",
   "mode": "enforce",
   "publication_behavior_changed": false,
   "activation": {},
   "registry_path": "/home/runner/work/plain-news/plain-news/story-registry.json",
   "audit": {
-    "candidates_processed": 13,
+    "candidates_processed": 9,
     "routes": {
-      "archive_recovery": 1,
       "generate_new": 5,
-      "skip": 7
+      "skip": 4
     },
     "eligibility": {
-      "publishable": 13
+      "publishable": 9
     },
     "source_classes": {
-      "national_news": 4,
-      "sports_news": 1,
-      "unknown": 8
+      "international_news": 1,
+      "national_news": 2,
+      "technology_news": 1,
+      "unknown": 5
     },
     "rejected_count": 0,
     "rejected_examples": []
@@ -33,19 +33,27 @@
   "relationships": {
     "counts": {
       "new_story": 5,
-      "same_event": 7
+      "same_event": 4
     },
     "examples": [
       {
-        "story_id": "story_000756",
-        "title": "Power restoration advances after Thanksgiving storms, but flood risks remain",
-        "event_key": "fire-california-f6dfa690fe",
+        "story_id": "story_000762",
+        "title": "New storm puts 17 million under wind alerts from Montana to Texas",
+        "event_key": "war-or-military-action-colorado",
         "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "confidence": 0.2816,
+        "reason": "Created new story: conservative merge requirements were not met",
         "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
+          "Category: weather",
+          "Facts overlap: 0.00",
+          "Locations overlap: 1.00",
+          "Agencies overlap: 0.00",
+          "Event types overlap: 1.00",
+          "Entities overlap: 0.00",
+          "Title support: 0.00",
+          "Event-key support: 0.00",
+          "Identity anchors: 2",
+          "Threshold: 0.78"
         ]
       },
       {
@@ -63,21 +71,9 @@
         ]
       },
       {
-        "story_id": "story_000757",
-        "title": "Texas attorney general-elect says he will stop defending Ten Commandments classroom law",
-        "event_key": "legislation-texas",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000751",
-        "title": "Trump calls for Commerce Department investigation after GDP growth revised to 4.3%",
-        "event_key": "election-1d9247d422",
+        "story_id": "story_000246",
+        "title": "Virginia court ruling prompts sheriff to suspend ICE partnership",
+        "event_key": "election-california",
         "relationship": "same_event",
         "confidence": 1.0,
         "reason": "Exact event key already belongs to this story",
@@ -86,6 +82,30 @@
           "Exact event-key mapping: true",
           "No novel follow-up milestone: true",
           "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000763",
+        "title": "Saudi-led coalition reports more Houthi missile interceptions",
+        "event_key": "war-or-military-action-db1bd49f1f",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000764",
+        "title": "Regulators close United Fidelity in largest U.S. bank failure since 2024",
+        "event_key": "unknown-event-ba1969ac78",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
         ]
       },
       {
@@ -103,9 +123,9 @@
         ]
       },
       {
-        "story_id": "story_000750",
-        "title": "Argentina bars central bank from printing money to fund government as economy enters recession",
-        "event_key": "election-ab9b64497d",
+        "story_id": "story_000086",
+        "title": "Iran reportedly used Starlink for military operations against U.S.",
+        "event_key": "war-or-military-action-washington",
         "relationship": "same_event",
         "confidence": 1.0,
         "reason": "Exact event key already belongs to this story",
@@ -117,37 +137,9 @@
         ]
       },
       {
-        "story_id": "story_000749",
-        "title": "Allstate customers unable to file claims, seek roadside help during Thanksgiving week tech outage",
-        "event_key": "cybersecurity-incident-illinois",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000720",
-        "title": "OpenAI countersues Apple, alleging employment practices designed to trap departing staff in trade secret claims",
-        "event_key": "business-transaction-california",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000758",
-        "title": "Virginia Tech researchers turn hard-to-recycle PVC into lubricant ingredient",
-        "event_key": "unknown-event-a550d2c503",
+        "story_id": "story_000765",
+        "title": "Falcons release Tua Tagovailoa after one appearance",
+        "event_key": "unknown-event-d8332fcd62",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -157,47 +149,29 @@
         ]
       },
       {
-        "story_id": "story_000753",
-        "title": "U.S. women qualify for 2027 World Cup as Ashley Sanchez scores six-minute hat trick",
-        "event_key": "shooting-texas",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000759",
-        "title": "Police link substance release at Don Toliver’s Manchester concert to robbery attempts",
-        "event_key": "death-bad24768ed",
+        "story_id": "story_000766",
+        "title": "100th Macy’s Thanksgiving Day Parade held after first weather postponement",
+        "event_key": "named-person-death:paddington-bear",
         "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "confidence": 0.3116,
+        "reason": "Created new story: conservative merge requirements were not met",
         "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
+          "Category: crime_public_safety",
+          "Facts overlap: 0.00",
+          "Locations overlap: 1.00",
+          "Agencies overlap: 0.00",
+          "Event types overlap: 1.00",
+          "Entities overlap: 0.00",
+          "Title support: 0.00",
+          "Event-key support: 0.60",
+          "Identity anchors: 2",
+          "Threshold: 0.78"
         ]
       },
       {
-        "story_id": "story_000760",
-        "title": "BET announces Chaka Khan Humanitarian Award for 2027",
-        "event_key": "unknown-event-a5314e490f",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000746",
-        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
-        "event_key": "election-maine",
+        "story_id": "story_000744",
+        "title": "Republicans rethink tariffs, giving Democrats an opening to challenge Trump",
+        "event_key": "election-arkansas",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: conservative merge requirements were not met",
@@ -207,21 +181,9 @@
         ]
       },
       {
-        "story_id": "story_000722",
-        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
-        "event_key": "natural-disaster-c0a1c10b48",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000744",
-        "title": "Republicans rethink tariffs, giving Democrats an opening to challenge Trump",
-        "event_key": "election-arkansas",
+        "story_id": "story_000746",
+        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
+        "event_key": "election-maine",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: conservative merge requirements were not met",
@@ -243,9 +205,9 @@
         ]
       },
       {
-        "story_id": "story_000741",
-        "title": "U.S. Air Force cloud platform breached by hackers, report says",
-        "event_key": "war-or-military-action-78b0cddbcf",
+        "story_id": "story_000722",
+        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
+        "event_key": "natural-disaster-c0a1c10b48",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -255,9 +217,9 @@
         ]
       },
       {
-        "story_id": "story_000727",
-        "title": "Should You Buy Nvidia Stock Before CEO Jensen Huang Testifies in Front of Congress on Dec. 1 and Dec. 3? - The Motley Fool",
-        "event_key": "unknown-event-8acd2b5840",
+        "story_id": "story_000741",
+        "title": "U.S. Air Force cloud platform breached by hackers, report says",
+        "event_key": "war-or-military-action-78b0cddbcf",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -279,38 +241,86 @@
         ]
       },
       {
-        "story_id": "story_000735",
-        "title": "Gayle King’s Son-in-Law Virgil Miller Dies at 45",
-        "event_key": "shooting-florida",
+        "story_id": "story_000727",
+        "title": "Should You Buy Nvidia Stock Before CEO Jensen Huang Testifies in Front of Congress on Dec. 1 and Dec. 3? - The Motley Fool",
+        "event_key": "unknown-event-8acd2b5840",
         "relationship": "new_story",
-        "confidence": 0.151276,
-        "reason": "Created new story: conservative merge requirements were not met",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
         "decision_trace": [
-          "Category: crime_public_safety",
-          "Facts overlap: 0.00",
-          "Locations overlap: 0.50",
-          "Agencies overlap: 0.00",
-          "Event types overlap: 0.50",
-          "Entities overlap: 0.05",
-          "Title support: 0.00",
-          "Event-key support: 0.00",
-          "Identity anchors: 3",
-          "Threshold: 0.78"
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000763",
+        "title": "Saudi and Houthi forces continue to trade strikes",
+        "event_key": "war-or-military-action-db1bd49f1f",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000751",
+        "title": "Trump calls GDP figures 'fake' and demands an investigation of Commerce Department",
+        "event_key": "election-1d9247d422",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000284",
+        "title": "Vance leads behind-the-scenes push for new Iran deal",
+        "event_key": "election-11f8312a0a",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000396",
+        "title": "House poised to impeach Pete Hegseth after GOP midterm defeat",
+        "event_key": "election-a7229c0929",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
         ]
       }
     ],
     "decision_trace_examples": [
       {
-        "story_id": "story_000756",
-        "title": "Power restoration advances after Thanksgiving storms, but flood risks remain",
-        "event_key": "fire-california-f6dfa690fe",
+        "story_id": "story_000762",
+        "title": "New storm puts 17 million under wind alerts from Montana to Texas",
+        "event_key": "war-or-military-action-colorado",
         "relationship": "new_story",
-        "confidence": 0.0,
+        "confidence": 0.2816,
         "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "reason": "Created new story: conservative merge requirements were not met",
         "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
+          "Category: weather",
+          "Facts overlap: 0.00",
+          "Locations overlap: 1.00",
+          "Agencies overlap: 0.00",
+          "Event types overlap: 1.00",
+          "Entities overlap: 0.00",
+          "Title support: 0.00",
+          "Event-key support: 0.00",
+          "Identity anchors: 2",
+          "Threshold: 0.78"
         ]
       },
       {
@@ -329,22 +339,9 @@
         ]
       },
       {
-        "story_id": "story_000757",
-        "title": "Texas attorney general-elect says he will stop defending Ten Commandments classroom law",
-        "event_key": "legislation-texas",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000751",
-        "title": "Trump calls for Commerce Department investigation after GDP growth revised to 4.3%",
-        "event_key": "election-1d9247d422",
+        "story_id": "story_000246",
+        "title": "Virginia court ruling prompts sheriff to suspend ICE partnership",
+        "event_key": "election-california",
         "relationship": "same_event",
         "confidence": 1.0,
         "matched_existing": true,
@@ -354,6 +351,32 @@
           "Exact event-key mapping: true",
           "No novel follow-up milestone: true",
           "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000763",
+        "title": "Saudi-led coalition reports more Houthi missile interceptions",
+        "event_key": "war-or-military-action-db1bd49f1f",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000764",
+        "title": "Regulators close United Fidelity in largest U.S. bank failure since 2024",
+        "event_key": "unknown-event-ba1969ac78",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
         ]
       },
       {
@@ -372,9 +395,9 @@
         ]
       },
       {
-        "story_id": "story_000750",
-        "title": "Argentina bars central bank from printing money to fund government as economy enters recession",
-        "event_key": "election-ab9b64497d",
+        "story_id": "story_000086",
+        "title": "Iran reportedly used Starlink for military operations against U.S.",
+        "event_key": "war-or-military-action-washington",
         "relationship": "same_event",
         "confidence": 1.0,
         "matched_existing": true,
@@ -387,39 +410,9 @@
         ]
       },
       {
-        "story_id": "story_000749",
-        "title": "Allstate customers unable to file claims, seek roadside help during Thanksgiving week tech outage",
-        "event_key": "cybersecurity-incident-illinois",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "matched_existing": true,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000720",
-        "title": "OpenAI countersues Apple, alleging employment practices designed to trap departing staff in trade secret claims",
-        "event_key": "business-transaction-california",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "matched_existing": true,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000758",
-        "title": "Virginia Tech researchers turn hard-to-recycle PVC into lubricant ingredient",
-        "event_key": "unknown-event-a550d2c503",
+        "story_id": "story_000765",
+        "title": "Falcons release Tua Tagovailoa after one appearance",
+        "event_key": "unknown-event-d8332fcd62",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -430,100 +423,24 @@
         ]
       },
       {
-        "story_id": "story_000753",
-        "title": "U.S. women qualify for 2027 World Cup as Ashley Sanchez scores six-minute hat trick",
-        "event_key": "shooting-texas",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "matched_existing": true,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000759",
-        "title": "Police link substance release at Don Toliver’s Manchester concert to robbery attempts",
-        "event_key": "death-bad24768ed",
+        "story_id": "story_000766",
+        "title": "100th Macy’s Thanksgiving Day Parade held after first weather postponement",
+        "event_key": "named-person-death:paddington-bear",
         "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000760",
-        "title": "BET announces Chaka Khan Humanitarian Award for 2027",
-        "event_key": "unknown-event-a5314e490f",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000746",
-        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
-        "event_key": "election-maine",
-        "relationship": "new_story",
-        "confidence": 0.0,
+        "confidence": 0.3116,
         "matched_existing": false,
         "reason": "Created new story: conservative merge requirements were not met",
         "decision_trace": [
-          "No sufficiently supported match",
+          "Category: crime_public_safety",
+          "Facts overlap: 0.00",
+          "Locations overlap: 1.00",
+          "Agencies overlap: 0.00",
+          "Event types overlap: 1.00",
+          "Entities overlap: 0.00",
+          "Title support: 0.00",
+          "Event-key support: 0.60",
+          "Identity anchors: 2",
           "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000746",
-        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
-        "event_key": "election-maine",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "matched_existing": true,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000722",
-        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
-        "event_key": "natural-disaster-c0a1c10b48",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000722",
-        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
-        "event_key": "natural-disaster-c0a1c10b48",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "matched_existing": true,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
         ]
       },
       {
@@ -543,6 +460,34 @@
         "story_id": "story_000744",
         "title": "Republicans rethink tariffs, giving Democrats an opening to challenge Trump",
         "event_key": "election-arkansas",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000746",
+        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
+        "event_key": "election-maine",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_000746",
+        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
+        "event_key": "election-maine",
         "relationship": "same_event",
         "confidence": 1.0,
         "matched_existing": true,
@@ -568,6 +513,49 @@
         ]
       },
       {
+        "story_id": "story_000757",
+        "title": "Texas attorney general-elect refuses to defend Ten Commandments classroom law",
+        "event_key": "legislation-texas",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000722",
+        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
+        "event_key": "natural-disaster-c0a1c10b48",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000722",
+        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
+        "event_key": "natural-disaster-c0a1c10b48",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
         "story_id": "story_000741",
         "title": "U.S. Air Force cloud platform breached by hackers, report says",
         "event_key": "war-or-military-action-78b0cddbcf",
@@ -579,19 +567,89 @@
           "Sparse event-key resolver guard: true",
           "Resolver same-event merge bypassed: true"
         ]
+      },
+      {
+        "story_id": "story_000741",
+        "title": "U.S. Air Force cloud platform breached by hackers, report says",
+        "event_key": "war-or-military-action-78b0cddbcf",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000747",
+        "title": "China reserves right to take ‘necessary measures’ after Trump’s new tariff proposals",
+        "event_key": "war-or-military-action-oregon",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
       }
     ]
   },
   "follow_up_detection": {
     "mode": "observe_only",
     "publication_behavior_changed": false,
-    "candidate_count": 0,
+    "candidate_count": 1,
     "high_confidence_candidate_count": 0,
     "unanchored_candidate_suppressed_count": 0,
-    "current_relationships": {},
-    "milestones": {},
-    "reason_codes": {},
-    "examples": [],
+    "current_relationships": {
+      "new_story": 1
+    },
+    "milestones": {
+      "death": 1
+    },
+    "reason_codes": {
+      "entity_match": 1,
+      "identity_anchor_qualified": 1,
+      "location_match": 1,
+      "novel_milestone": 1
+    },
+    "examples": [
+      {
+        "headline": "100th Macy’s Thanksgiving Day Parade held after first weather postponement",
+        "event_key": "named-person-death:paddington-bear",
+        "current_story_id": "story_000766",
+        "current_relationship": "new_story",
+        "candidate_story_id": "story_000545",
+        "candidate_confidence": 0.6,
+        "candidate_milestones": [
+          "death"
+        ],
+        "candidate_reason_codes": [
+          "novel_milestone",
+          "location_match",
+          "entity_match",
+          "identity_anchor_qualified"
+        ],
+        "candidate_trace": [
+          "Follow-up candidate mode: observe_only",
+          "Candidate story: story_000545",
+          "Novel milestones: death",
+          "Exact event-key anchor: False",
+          "Facts overlap: 0.00",
+          "Title overlap: 0.00",
+          "Location match: True",
+          "Agency match: False",
+          "Event type match: False",
+          "Entity match: True",
+          "Agency conflict: False",
+          "Event type conflict: False",
+          "Candidate confidence: 0.60"
+        ]
+      }
+    ],
     "retrospective_candidate_count": 0,
     "retrospective_high_confidence_candidate_count": 0,
     "retrospective_activation_eligible_candidate_count": 0,
@@ -629,36 +687,35 @@
       "global_major": 58,
       "international": 43,
       "unknown": 159,
-      "us_multistate": 36,
-      "us_national": 142,
+      "us_multistate": 39,
+      "us_national": 144,
       "us_state_regional": 59
     },
-    "average_score": 80.65
+    "average_score": 80.81
   },
   "editorial_proximity": {
     "scopes": {
       "global_major": 58,
       "international": 43,
       "unknown": 159,
-      "us_multistate": 36,
-      "us_national": 142,
+      "us_multistate": 39,
+      "us_national": 144,
       "us_state_regional": 59
     },
-    "average_priority": 16.05
+    "average_priority": 16.07
   },
   "story_lifecycle": {
     "counts": {
-      "active": 492,
-      "breaking": 1,
-      "ongoing": 4
+      "active": 497,
+      "ongoing": 5
     }
   },
   "registry_health": {
     "repair_version": 16,
     "changed": false,
     "status": "clean",
-    "active_stories_before": 729,
-    "active_stories_after": 729,
+    "active_stories_before": 734,
+    "active_stories_after": 734,
     "quarantined_story_count": 0,
     "quarantined_story_ids": [],
     "quarantine_reasons": {},
@@ -687,158 +744,21 @@
     "unified_incident_groups_resolved": 0,
     "unified_incident_story_records_removed": 0,
     "remaining_unified_incident_groups": 0,
-    "generated_at": "2026-11-28T13:05:50Z",
-    "quarantined_story_records_retained": 23,
-    "active_story_count": 735
+    "generated_at": "2026-11-28T23:05:36Z",
+    "quarantined_story_records_retained": 24,
+    "active_story_count": 740
   },
   "stories": {
-    "total": 497,
+    "total": 502,
     "importance_levels": {
       "breaking": 23,
-      "high": 59,
-      "normal": 147,
-      "low": 268,
+      "high": 60,
+      "normal": 149,
+      "low": 270,
       "archived": 0
     },
-    "average_importance": 26.7,
+    "average_importance": 26.74,
     "top": [
-      {
-        "story_id": "story_000746",
-        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
-        "score": 100,
-        "editorial_priority": 100,
-        "editorial_score": 100,
-        "score_breakdown": {
-          "score": 100,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 15.7
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "Washington",
-            "Michigan",
-            "Maine"
-          ],
-          "places": [
-            "Washington",
-            "Michigan",
-            "Maine"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-11-27T21:24:10+00:00",
-          "hours_since_update": 15.7,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000722",
-        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
-        "score": 92,
-        "editorial_priority": 99,
-        "editorial_score": 99,
-        "score_breakdown": {
-          "score": 99,
-          "importance": 92,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.132,
-          "source_trust": 94,
-          "age_hours": 14.92
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "major_disaster",
-            "label": "Major disaster or emergency",
-            "points": 30
-          },
-          {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-11-27T22:10:46+00:00",
-          "hours_since_update": 14.92,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
       {
         "story_id": "story_000744",
         "title": "Republicans rethink tariffs, giving Democrats an opening to challenge Trump",
@@ -852,7 +772,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 25.24
+          "age_hours": 35.23
         },
         "level": "breaking",
         "importance_reasons": [
@@ -911,7 +831,82 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-11-27T11:51:50+00:00",
-          "hours_since_update": 25.24,
+          "hours_since_update": 35.23,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000746",
+        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
+        "score": 100,
+        "editorial_priority": 95,
+        "editorial_score": 95,
+        "score_breakdown": {
+          "score": 95,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 25.69
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "Washington",
+            "Michigan",
+            "Maine"
+          ],
+          "places": [
+            "Washington",
+            "Michigan",
+            "Maine"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-11-27T21:24:10+00:00",
+          "hours_since_update": 25.69,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -929,7 +924,7 @@
           "freshness_multiplier": 0.95,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 7.57
+          "age_hours": 17.56
         },
         "level": "breaking",
         "importance_reasons": [
@@ -979,10 +974,72 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
+          "state": "active",
+          "reason": "Single-event story is current",
           "last_updated": "2026-11-28T05:32:06+00:00",
-          "hours_since_update": 7.57,
+          "hours_since_update": 17.56,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000722",
+        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
+        "score": 92,
+        "editorial_priority": 89,
+        "editorial_score": 89,
+        "score_breakdown": {
+          "score": 89,
+          "importance": 92,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.132,
+          "source_trust": 94,
+          "age_hours": 24.92
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "major_disaster",
+            "label": "Major disaster or emergency",
+            "points": 30
+          },
+          {
+            "code": "court_action",
+            "label": "Significant court/criminal-justice action",
+            "points": 15
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-11-27T22:10:46+00:00",
+          "hours_since_update": 24.92,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -991,16 +1048,16 @@
         "story_id": "story_000741",
         "title": "U.S. Air Force cloud platform breached by hackers, report says",
         "score": 82,
-        "editorial_priority": 87,
-        "editorial_score": 87,
+        "editorial_priority": 78,
+        "editorial_score": 78,
         "score_breakdown": {
-          "score": 87,
+          "score": 78,
           "importance": 82,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
+          "freshness_multiplier": 0.85,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 15.35
+          "age_hours": 25.35
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1044,69 +1101,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-11-27T21:44:55+00:00",
-          "hours_since_update": 15.35,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000727",
-        "title": "Should You Buy Nvidia Stock Before CEO Jensen Huang Testifies in Front of Congress on Dec. 1 and Dec. 3? - The Motley Fool",
-        "score": 80,
-        "editorial_priority": 77,
-        "editorial_score": 77,
-        "score_breakdown": {
-          "score": 77,
-          "importance": 80,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.015,
-          "source_trust": 55,
-          "age_hours": 17.63
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "macroeconomy",
-            "label": "Broad economic consequence",
-            "points": 28
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-11-27T19:28:09+00:00",
-          "hours_since_update": 17.63,
+          "hours_since_update": 25.35,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1124,7 +1119,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 49.09
+          "age_hours": 59.09
         },
         "level": "high",
         "importance_reasons": [
@@ -1169,7 +1164,699 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-26T12:00:22+00:00",
-          "hours_since_update": 49.09,
+          "hours_since_update": 59.09,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000727",
+        "title": "Should You Buy Nvidia Stock Before CEO Jensen Huang Testifies in Front of Congress on Dec. 1 and Dec. 3? - The Motley Fool",
+        "score": 80,
+        "editorial_priority": 69,
+        "editorial_score": 69,
+        "score_breakdown": {
+          "score": 69,
+          "importance": 80,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 27.63
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "macroeconomy",
+            "label": "Broad economic consequence",
+            "points": 28
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-11-27T19:28:09+00:00",
+          "hours_since_update": 27.63,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000763",
+        "title": "Saudi and Houthi forces continue to trade strikes",
+        "score": 61,
+        "editorial_priority": 69,
+        "editorial_score": 69,
+        "score_breakdown": {
+          "score": 69,
+          "importance": 61,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 1.0,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 5.44
+        },
+        "level": "high",
+        "importance_reasons": [
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "public_safety",
+            "label": "Public-safety event",
+            "points": 10
+          },
+          {
+            "code": "single_death",
+            "label": "Death reported",
+            "points": 6
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-11-28T17:39:16+00:00",
+          "hours_since_update": 5.44,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000751",
+        "title": "Trump calls GDP figures 'fake' and demands an investigation of Commerce Department",
+        "score": 68,
+        "editorial_priority": 65,
+        "editorial_score": 65,
+        "score_breakdown": {
+          "score": 65,
+          "importance": 68,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.132,
+          "source_trust": 94,
+          "age_hours": 59.5
+        },
+        "level": "high",
+        "importance_reasons": [
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "macroeconomy",
+            "label": "Broad economic consequence",
+            "points": 28
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "ongoing",
+          "reason": "Story is older than 48 hours but remains within the active news window",
+          "last_updated": "2026-11-26T11:36:06+00:00",
+          "hours_since_update": 59.5,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000284",
+        "title": "Vance leads behind-the-scenes push for new Iran deal",
+        "score": 100,
+        "editorial_priority": 62,
+        "editorial_score": 62,
+        "score_breakdown": {
+          "score": 62,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.55,
+          "source_multiplier": 1.12,
+          "source_trust": 90,
+          "age_hours": 525.92
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Story remains open pending a resolution or archival threshold",
+          "last_updated": "2026-11-07T01:10:14+00:00",
+          "hours_since_update": 525.92,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000396",
+        "title": "House poised to impeach Pete Hegseth after GOP midterm defeat",
+        "score": 100,
+        "editorial_priority": 62,
+        "editorial_score": 62,
+        "score_breakdown": {
+          "score": 62,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.55,
+          "source_multiplier": 1.12,
+          "source_trust": 90,
+          "age_hours": 490.34
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Story remains open pending a resolution or archival threshold",
+          "last_updated": "2026-11-08T12:45:05+00:00",
+          "hours_since_update": 490.34,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000427",
+        "title": "Scoop: Trump asked Netanyahu to move on Gaza peace plan in post-election call",
+        "score": 100,
+        "editorial_priority": 62,
+        "editorial_score": 62,
+        "score_breakdown": {
+          "score": 62,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.55,
+          "source_multiplier": 1.12,
+          "source_trust": 90,
+          "age_hours": 485.1
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Story remains open pending a resolution or archival threshold",
+          "last_updated": "2026-11-08T17:59:28+00:00",
+          "hours_since_update": 485.1,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000547",
+        "title": "Gas prices fall below $4 per gallon for the first time since July - NBC News",
+        "score": 100,
+        "editorial_priority": 62,
+        "editorial_score": 62,
+        "score_breakdown": {
+          "score": 62,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.55,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 445.94
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Story remains open pending a resolution or archival threshold",
+          "last_updated": "2026-11-10T09:09:12+00:00",
+          "hours_since_update": 445.94,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000610",
+        "title": "Nvidia dismisses 'Bring Jensen Back' campaign as Trump backs effort to reinstate ex CEO",
+        "score": 100,
+        "editorial_priority": 62,
+        "editorial_score": 62,
+        "score_breakdown": {
+          "score": 62,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.55,
+          "source_multiplier": 1.132,
+          "source_trust": 94,
+          "age_hours": 288.74
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Story remains open pending a resolution or archival threshold",
+          "last_updated": "2026-11-16T22:21:27+00:00",
+          "hours_since_update": 288.74,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000654",
+        "title": "Who to watch in Spain's election race",
+        "score": 100,
+        "editorial_priority": 62,
+        "editorial_score": 62,
+        "score_breakdown": {
+          "score": 62,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.55,
+          "source_multiplier": 1.132,
+          "source_trust": 94,
+          "age_hours": 251.36
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "mass_casualty",
+            "label": "Mass-casualty event",
+            "points": 45
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Story remains open pending a resolution or archival threshold",
+          "last_updated": "2026-11-18T11:44:25+00:00",
+          "hours_since_update": 251.36,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000689",
+        "title": "Israeli military launches rare ground operation in Gaza beyond Yellow Line",
+        "score": 100,
+        "editorial_priority": 62,
+        "editorial_score": 62,
+        "score_breakdown": {
+          "score": 62,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.55,
+          "source_multiplier": 1.132,
+          "source_trust": 94,
+          "age_hours": 240.51
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "public_safety",
+            "label": "Public-safety event",
+            "points": 10
+          },
+          {
+            "code": "mass_casualty",
+            "label": "Mass-casualty event",
+            "points": 45
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Story remains open pending a resolution or archival threshold",
+          "last_updated": "2026-11-18T22:34:56+00:00",
+          "hours_since_update": 240.51,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000750",
+        "title": "Argentina bans its central bank from printing money for the government",
+        "score": 72,
+        "editorial_priority": 62,
+        "editorial_score": 62,
+        "score_breakdown": {
+          "score": 62,
+          "importance": 72,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 48.99
+        },
+        "level": "high",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "ongoing",
+          "reason": "Story is older than 48 hours but remains within the active news window",
+          "last_updated": "2026-11-26T22:06:36+00:00",
+          "hours_since_update": 48.99,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1178,16 +1865,16 @@
         "story_id": "story_000735",
         "title": "Gayle King’s Son-in-Law Virgil Miller Dies at 45",
         "score": 63,
-        "editorial_priority": 67,
-        "editorial_score": 67,
+        "editorial_priority": 60,
+        "editorial_score": 60,
         "score_breakdown": {
-          "score": 67,
+          "score": 60,
           "importance": 63,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
+          "freshness_multiplier": 0.85,
           "source_multiplier": 1.12,
           "source_trust": 90,
-          "age_hours": 14.64
+          "age_hours": 24.64
         },
         "level": "high",
         "importance_reasons": [
@@ -1237,632 +1924,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-11-27T22:27:18+00:00",
-          "hours_since_update": 14.64,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000751",
-        "title": "Trump calls GDP figures 'fake' and demands an investigation of Commerce Department",
-        "score": 68,
-        "editorial_priority": 65,
-        "editorial_score": 65,
-        "score_breakdown": {
-          "score": 65,
-          "importance": 68,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.85,
-          "source_multiplier": 1.132,
-          "source_trust": 94,
-          "age_hours": 49.5
-        },
-        "level": "high",
-        "importance_reasons": [
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "macroeconomy",
-            "label": "Broad economic consequence",
-            "points": 28
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-11-26T11:36:06+00:00",
-          "hours_since_update": 49.5,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000284",
-        "title": "Vance leads behind-the-scenes push for new Iran deal",
-        "score": 100,
-        "editorial_priority": 62,
-        "editorial_score": 62,
-        "score_breakdown": {
-          "score": 62,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.55,
-          "source_multiplier": 1.12,
-          "source_trust": 90,
-          "age_hours": 515.93
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Story remains open pending a resolution or archival threshold",
-          "last_updated": "2026-11-07T01:10:14+00:00",
-          "hours_since_update": 515.93,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000396",
-        "title": "House poised to impeach Pete Hegseth after GOP midterm defeat",
-        "score": 100,
-        "editorial_priority": 62,
-        "editorial_score": 62,
-        "score_breakdown": {
-          "score": 62,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.55,
-          "source_multiplier": 1.12,
-          "source_trust": 90,
-          "age_hours": 480.35
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Story remains open pending a resolution or archival threshold",
-          "last_updated": "2026-11-08T12:45:05+00:00",
-          "hours_since_update": 480.35,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000427",
-        "title": "Scoop: Trump asked Netanyahu to move on Gaza peace plan in post-election call",
-        "score": 100,
-        "editorial_priority": 62,
-        "editorial_score": 62,
-        "score_breakdown": {
-          "score": 62,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.55,
-          "source_multiplier": 1.12,
-          "source_trust": 90,
-          "age_hours": 475.11
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Story remains open pending a resolution or archival threshold",
-          "last_updated": "2026-11-08T17:59:28+00:00",
-          "hours_since_update": 475.11,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000547",
-        "title": "Gas prices fall below $4 per gallon for the first time since July - NBC News",
-        "score": 100,
-        "editorial_priority": 62,
-        "editorial_score": 62,
-        "score_breakdown": {
-          "score": 62,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.55,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 435.95
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Story remains open pending a resolution or archival threshold",
-          "last_updated": "2026-11-10T09:09:12+00:00",
-          "hours_since_update": 435.95,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000610",
-        "title": "Nvidia dismisses 'Bring Jensen Back' campaign as Trump backs effort to reinstate ex CEO",
-        "score": 100,
-        "editorial_priority": 62,
-        "editorial_score": 62,
-        "score_breakdown": {
-          "score": 62,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.55,
-          "source_multiplier": 1.132,
-          "source_trust": 94,
-          "age_hours": 278.74
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Story remains open pending a resolution or archival threshold",
-          "last_updated": "2026-11-16T22:21:27+00:00",
-          "hours_since_update": 278.74,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000654",
-        "title": "Who to watch in Spain's election race",
-        "score": 100,
-        "editorial_priority": 62,
-        "editorial_score": 62,
-        "score_breakdown": {
-          "score": 62,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.55,
-          "source_multiplier": 1.132,
-          "source_trust": 94,
-          "age_hours": 241.36
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "mass_casualty",
-            "label": "Mass-casualty event",
-            "points": 45
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Story remains open pending a resolution or archival threshold",
-          "last_updated": "2026-11-18T11:44:25+00:00",
-          "hours_since_update": 241.36,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000689",
-        "title": "Israeli military launches rare ground operation in Gaza beyond Yellow Line",
-        "score": 100,
-        "editorial_priority": 62,
-        "editorial_score": 62,
-        "score_breakdown": {
-          "score": 62,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.55,
-          "source_multiplier": 1.132,
-          "source_trust": 94,
-          "age_hours": 230.52
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "public_safety",
-            "label": "Public-safety event",
-            "points": 10
-          },
-          {
-            "code": "mass_casualty",
-            "label": "Mass-casualty event",
-            "points": 45
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Story remains open pending a resolution or archival threshold",
-          "last_updated": "2026-11-18T22:34:56+00:00",
-          "hours_since_update": 230.52,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000750",
-        "title": "Argentina bans its central bank from printing money for the government",
-        "score": 72,
-        "editorial_priority": 62,
-        "editorial_score": 62,
-        "score_breakdown": {
-          "score": 62,
-          "importance": 72,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.85,
-          "source_multiplier": 1.015,
-          "source_trust": 55,
-          "age_hours": 38.99
-        },
-        "level": "high",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-11-26T22:06:36+00:00",
-          "hours_since_update": 38.99,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000748",
-        "title": "Norwegian budget airline Norse Atlantic files for bankruptcy after halting flights",
-        "score": 63,
-        "editorial_priority": 61,
-        "editorial_score": 61,
-        "score_breakdown": {
-          "score": 61,
-          "importance": 63,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.015,
-          "source_trust": 55,
-          "age_hours": 20.06
-        },
-        "level": "high",
-        "importance_reasons": [
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "business_tech",
-            "label": "Major business/technology development",
-            "points": 18
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-11-27T17:02:27+00:00",
-          "hours_since_update": 20.06,
+          "hours_since_update": 24.64,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1880,7 +1942,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 280.28
+          "age_hours": 290.28
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1933,25 +1995,25 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-16T20:49:00+00:00",
-          "hours_since_update": 280.28,
+          "hours_since_update": 290.28,
           "event_count": 1,
           "timeline_entries": 1
         }
       },
       {
-        "story_id": "story_000759",
-        "title": "British police link substance release at Don Toliver's concert to robbery attempts",
-        "score": 70,
+        "story_id": "story_000726",
+        "title": "Hundreds of thousands still without power after severe Thanksgiving weather - NBC News",
+        "score": 55,
         "editorial_priority": 59,
         "editorial_score": 59,
         "score_breakdown": {
           "score": 59,
-          "importance": 70,
-          "proximity_multiplier": 0.88,
+          "importance": 55,
+          "proximity_multiplier": 1.0,
           "freshness_multiplier": 0.95,
-          "source_multiplier": 1.015,
-          "source_trust": 55,
-          "age_hours": 23.66
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 20.46
         },
         "level": "high",
         "importance_reasons": [
@@ -1961,26 +2023,60 @@
             "points": 30
           },
           {
-            "code": "multi_fatality",
-            "label": "Large multi-fatality event",
-            "points": 30
+            "code": "public_safety",
+            "label": "Public-safety event",
+            "points": 10
           },
           {
-            "code": "global_scope",
-            "label": "Major international consequence",
-            "points": 10
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
           }
         ],
         "audience_relevance": {
-          "scope": "global_major",
-          "score": 88,
-          "regions": [],
-          "places": []
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "North Carolina",
+            "Pennsylvania",
+            "Mississippi",
+            "Washington",
+            "New Jersey",
+            "California",
+            "Tennessee",
+            "Illinois",
+            "Missouri",
+            "New York",
+            "Maryland",
+            "Virginia",
+            "Florida",
+            "Oregon",
+            "Maine",
+            "Ohio"
+          ],
+          "places": [
+            "North Carolina",
+            "Pennsylvania",
+            "Mississippi",
+            "Washington",
+            "New Jersey",
+            "California",
+            "Tennessee",
+            "Illinois",
+            "Missouri",
+            "New York",
+            "Maryland",
+            "Virginia",
+            "Florida",
+            "Oregon",
+            "Maine",
+            "Ohio"
+          ]
         },
         "editorial_proximity": {
-          "score": 88,
-          "scope": "global_major",
-          "reason": "Major world development has broad consequence for a U.S. general-news audience"
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
         },
         "event_count": 1,
         "timeline_entries": 1,
@@ -1989,8 +2085,8 @@
         "lifecycle": {
           "state": "active",
           "reason": "Single-event story is current",
-          "last_updated": "2026-11-27T13:26:46+00:00",
-          "hours_since_update": 23.66,
+          "last_updated": "2026-11-28T02:38:00+00:00",
+          "hours_since_update": 20.46,
           "event_count": 1,
           "timeline_entries": 1
         }
