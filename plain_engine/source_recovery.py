@@ -2,7 +2,7 @@
 from __future__ import annotations
 import html as html_lib, json, re, threading
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import timezone
+from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from typing import Any, Iterable
 from urllib.parse import quote, urlsplit
@@ -204,13 +204,40 @@ def _pub_ts(v):
             from datetime import datetime
             return datetime.fromisoformat(str(v).replace('Z','+00:00')).timestamp()
         except Exception:return 0
-def fetch_headlines(feeds,*,cache,limit=18,feed_documents=None,image_extractor=None):
+def publisher_balanced_rows(rows, limit):
+    """Round-robin three at a time per publisher, preserving within-source rank."""
+    groups={}
+    for row in rows:
+        domain=get_domain(row.get("link")) or get_domain(row.get("feed_url")) or "unknown"
+        if domain=="news.google.com":
+            domain=str(row.get("publisher_name") or domain).casefold()
+        for parent in ("espn.com","bbc.co.uk","bbc.com","bbci.co.uk","abcnews.go.com","abcnews.com","cbsnews.com","theguardian.com","npr.org","yahoo.com"):
+            if domain==parent or domain.endswith("."+parent):
+                domain={"bbc.co.uk":"bbc","bbc.com":"bbc","bbci.co.uk":"bbc","abcnews.go.com":"abcnews.com"}.get(parent,parent)
+                break
+        groups.setdefault(domain,[]).append(row)
+    selected=[];queues=list(groups.values())
+    while queues and len(selected)<max(0,int(limit)):
+        for queue in queues:
+            for _ in range(min(3,len(queue))):
+                if len(selected)>=limit:break
+                selected.append(queue.pop(0))
+        queues=[queue for queue in queues if queue]
+    return selected
+
+
+def fetch_headlines(feeds,*,cache,limit=18,feed_documents=None,image_extractor=None,
+                    max_age_hours=None,balance_publishers=False):
     docs=feed_documents or {}; seen_titles=set(); seen_urls=set(); rows=[]
     for feed_url in feeds:
-        feed=docs.get(feed_url) or fetch_feed_document(feed_url)
+        feed=docs[feed_url] if feed_url in docs else fetch_feed_document(feed_url)
         for entry in list(getattr(feed,'entries',[]) or [])[:35]:
             title=sanitize_text(entry.get('title',''))
             if not title:continue
+            published=entry.get('published','') or entry.get('updated','')
+            if max_age_hours is not None:
+                age=(datetime.now(timezone.utc).timestamp()-_pub_ts(published))/3600
+                if not -1<=age<=max_age_hours:continue
             summary=extract_rss_text(entry)[:12000]; raw=extract_publisher_url(entry); norm=normalize_cache_url(raw); tk=re.sub(r'[^a-z0-9]+',' ',title.casefold()).strip()
             if tk in seen_titles or (norm and norm in seen_urls):continue
             seen_titles.add(tk); seen_urls.add(norm) if norm else None
@@ -218,7 +245,8 @@ def fetch_headlines(feeds,*,cache,limit=18,feed_documents=None,image_extractor=N
             try:image=str(image_extractor(entry) or '') if image_extractor else ''
             except Exception:pass
             rows.append({'title':title,'summary':summary,'link':raw,'source_url':raw,'aggregator_url':raw if 'news.google.com' in raw else '','publisher_name':pub,'publisher_domains':list(domains),'feed_url':feed_url,'source_type':classify_source(raw),'source_quality':'unclassified','image_url':image,'published':entry.get('published','') or entry.get('updated','')})
-    rows.sort(key=lambda r:_pub_ts(r.get('published')),reverse=True); result=rows[:max(1,limit)]
+    rows.sort(key=lambda r:_pub_ts(r.get('published')),reverse=True)
+    result=publisher_balanced_rows(rows,max(1,limit)) if balance_publishers else rows[:max(1,limit)]
     def enrich(row):
         link=row.get('link',''); sw=len(str(row.get('summary') or '').split())
         if row.get('source_type')=='aggregator':
@@ -226,6 +254,9 @@ def fetch_headlines(feeds,*,cache,limit=18,feed_documents=None,image_extractor=N
             if resolved:row['link']=row['source_url']=link=resolved;row['source_type']=classify_source(resolved);row['source_recovery_status']='resolved_google_news'
             else:row['source_quality']='brief' if sw>=40 else 'thin';return row
         if row.get('source_type')!='discovery_only' and link:
+            # Full RSS content is direct publisher evidence; no redundant fetch.
+            if sw>=FULL_SOURCE_WORDS:
+                row['article_text']=row.get('summary','');row['source_quality']='full';return row
             full=fetch_article_text(link,cache=cache,max_words=2500,content_hint=source_content_hint(row)); focused=focus_extracted_source_text(full,row)
             if focused!=full:row['source_focus_repaired']=True
             if len(focused.split())>=FULL_SOURCE_WORDS:row['article_text']=focused;row['source_quality']='full';return row

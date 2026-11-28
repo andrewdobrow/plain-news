@@ -33,7 +33,7 @@ from plain_engine.archive_identity import (
 )
 from plain_engine import write_homepage_ranking_recommendations
 from plain_engine.generation_cache import PersistentGenerationCache, CACHE_MISS, cache_hash
-from plain_engine.source_recovery import prefetch_feed_documents, fetch_headlines as recover_headlines, build_content_bank as build_recovered_content_bank, fetch_guardian_match
+from plain_engine.source_recovery import prefetch_feed_documents, fetch_headlines as recover_headlines, build_content_bank as build_recovered_content_bank, fetch_guardian_match, publisher_balanced_rows
 from plain_engine.image_authority import extract_image as authoritative_extract_image, build_image_bank as build_authoritative_image_bank, ensure_item_image, FallbackRotator, write_image_quality_report
 from plain_engine.assignment_pipeline import run_live_assignment_category, run_assignment_writer
 from plain_engine.front_page_hero import evaluate_front_page_candidates, candidate_audit_row, canonical_timestamp
@@ -53,45 +53,74 @@ CATEGORIES = {
         "label": "World",
         "front_page_hero": False,
         "feeds": [
-            "https://news.google.com/rss/headlines/section/topic/WORLD?hl=en-US&gl=US&ceid=US:en",
             "https://feeds.bbci.co.uk/news/world/rss.xml",
-            "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
+            "https://www.cbsnews.com/latest/rss/world",
+            "https://feeds.abcnews.com/abcnews/internationalheadlines",
+            "https://www.pbs.org/newshour/feeds/rss/world",
+            "https://www.theguardian.com/world/rss",
+            "https://feeds.npr.org/1004/rss.xml",
+            "https://www.aljazeera.com/xml/rss/all.xml",
+            "https://www.france24.com/en/rss",
         ],
     },
     "us": {
         "label": "U.S.",
         "feeds": [
-            "https://news.google.com/rss/headlines/section/topic/NATION?hl=en-US&gl=US&ceid=US:en",
-            "https://feeds.npr.org/1001/rss.xml",
-            "https://feeds.bbci.co.uk/news/rss.xml",
+            "https://www.cbsnews.com/latest/rss/us",
+            "https://feeds.abcnews.com/abcnews/usheadlines",
+            "https://feeds.nbcnews.com/nbcnews/public/news",
+            "https://feeds.npr.org/1003/rss.xml",
+            "https://www.pbs.org/newshour/feeds/rss/nation",
+            "https://moxie.foxnews.com/google-publisher/us.xml",
+            "https://www.theguardian.com/us-news/rss",
+            "https://feeds.bbci.co.uk/news/world/us_and_canada/rss.xml",
+            "https://www.newsfromthestates.com/api/v1/articles",
+            "https://stateline.org/feed/localFeed",
         ],
     },
     "business": {
         "label": "Business",
         "front_page_cap": 7,
         "feeds": [
-            "https://news.google.com/rss/headlines/section/topic/BUSINESS?hl=en-US&gl=US&ceid=US:en",
+            "https://www.cbsnews.com/latest/rss/moneywatch",
+            "https://feeds.abcnews.com/abcnews/moneyheadlines",
+            "https://www.pbs.org/newshour/feeds/rss/economy",
+            "https://feeds.npr.org/1006/rss.xml",
+            "https://www.theguardian.com/business/rss",
             "https://feeds.bbci.co.uk/news/business/rss.xml",
-            "https://rss.nytimes.com/services/xml/rss/nyt/Business.xml",
+            "https://www.cnbc.com/id/10001147/device/rss/rss.html",
+            "https://www.marketplace.org/feed/",
         ],
     },
     "tech": {
         "label": "Tech & Science",
         "feeds": [
-            "https://news.google.com/rss/headlines/section/topic/TECHNOLOGY?hl=en-US&gl=US&ceid=US:en",
-            "https://news.google.com/rss/headlines/section/topic/SCIENCE?hl=en-US&gl=US&ceid=US:en",
             "https://www.theverge.com/rss/index.xml",
-            "https://feeds.arstechnica.com/arstechnica/index",
+            "https://arstechnica.com/feed/",
             "https://techcrunch.com/feed/",
             "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+            "https://www.cbsnews.com/latest/rss/technology",
+            "https://www.cbsnews.com/latest/rss/science",
+            "https://feeds.abcnews.com/abcnews/technologyheadlines",
+            "https://www.theguardian.com/technology/rss",
+            "https://www.theguardian.com/science/rss",
+            "https://www.nasa.gov/news-release/feed/",
+            "https://www.sciencedaily.com/rss/all.xml",
         ],
     },
     "sports": {
         "label": "Sports",
         "front_page_cap": 7,
         "feeds": [
-            "https://news.google.com/rss/headlines/section/topic/SPORTS?hl=en-US&gl=US&ceid=US:en",
             "https://www.espn.com/espn/rss/news",
+            "https://www.cbssports.com/rss/headlines/",
+            "https://sports.yahoo.com/rss/",
+            "https://www.espn.com/espn/rss/nfl/news",
+            "https://www.espn.com/espn/rss/nba/news",
+            "https://www.espn.com/espn/rss/mlb/news",
+            "https://www.espn.com/espn/rss/ncf/news",
+            "https://www.espn.com/espn/rss/nhl/news",
+            "https://www.theguardian.com/us/sport/rss",
             "https://feeds.bbci.co.uk/sport/rss.xml",
         ],
     },
@@ -99,24 +128,28 @@ CATEGORIES = {
         "label": "Entertainment",
         "front_page_cap": 7,
         "feeds": [
-            "https://news.google.com/rss/headlines/section/topic/ENTERTAINMENT?hl=en-US&gl=US&ceid=US:en",
             "https://variety.com/feed/",
             "https://www.rollingstone.com/feed/",
             "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+            "https://deadline.com/feed/",
+            "https://www.hollywoodreporter.com/feed/",
+            "https://www.cbsnews.com/latest/rss/entertainment",
+            "https://feeds.abcnews.com/abcnews/entertainmentheadlines",
+            "https://www.theguardian.com/culture/rss",
+            "https://www.pbs.org/newshour/feeds/rss/arts",
         ],
     },
     "politics": {
         "label": "Politics",
         "feeds": [
-            "https://thehill.com/feed/",
-            "https://thehill.com/homenews/administration/feed/",
-            "https://thehill.com/homenews/senate/feed/",
-            "https://thehill.com/homenews/house/feed/",
+            "https://www.newsfromthestates.com/api/v2/article/category?article_category=565",
+            "https://www.pbs.org/newshour/feeds/rss/politics",
+            "https://www.cbsnews.com/latest/rss/politics",
+            "https://feeds.abcnews.com/abcnews/politicsheadlines",
+            "https://feeds.nbcnews.com/nbcnews/public/politics",
             "https://feeds.npr.org/1014/rss.xml",
-            "https://rss.politico.com/white-house.xml",
-            "https://rss.politico.com/congress.xml",
-            "https://feeds.washingtonpost.com/rss/politics",
-            "https://www.axios.com/feeds/feed.rss",
+            "https://moxie.foxnews.com/google-publisher/politics.xml",
+            "https://www.theguardian.com/us-news/us-politics/rss",
         ],
     },
 }
@@ -3479,7 +3512,49 @@ def _apply_category_classification(rows, cat_key, classifications, *, limit=18):
     # A classification explicitly assigning a story to ANOTHER section is not
     # suitable evidence for this section. Do not let cross-tagged World/Sports
     # feeds fill U.S. or Tech sections merely to meet a card quota.
-    return positive[:max(1,int(limit or 18))]
+    # Accessible exact-source evidence must survive the paid assignment cap.
+    ready = [row for row in positive if _source_candidate_publishable_for_generation(row)]
+    weak = [row for row in positive if not _source_candidate_publishable_for_generation(row)]
+    cap = max(1,int(limit or 18))
+    return publisher_balanced_rows(ready,cap) + publisher_balanced_rows(weak,max(0,cap-len(ready)))
+
+
+def discover_source_sets(feed_documents, cache, archive):
+    """Free source discovery shared by production and the source-only audit."""
+    source_sets={}
+    feed_health={}
+    for cat_key,cfg in CATEGORIES.items():
+        max_age=60 if cat_key in {"us","politics"} else 72
+        rows=recover_headlines(cfg["feeds"],cache=cache,limit=60,
+                               feed_documents=feed_documents,image_extractor=authoritative_extract_image,
+                               max_age_hours=max_age,balance_publishers=True)
+        rows=[r for r in rows if not _is_source_stale(r,max_age)]
+        counts={url:{"feed_entries":len(getattr(feed_documents.get(url),"entries",[]) or []),
+                     "examined":0,"publication_ready":0} for url in cfg["feeds"]}
+        for row in rows:
+            stats=counts.get(row.get("feed_url"))
+            if stats is not None:
+                stats["examined"]+=1
+                stats["publication_ready"]+=int(_source_candidate_publishable_for_generation(row))
+        feed_health[cat_key]=counts
+        ready=[r for r in rows if _source_candidate_publishable_for_generation(r)]
+        weak=[r for r in rows if not _source_candidate_publishable_for_generation(r)]
+        # Free discovery grows to 60; classifier input is limited to 30,
+        # with accessible text first and at most 18 candidates for writing.
+        cap=30
+        rows=publisher_balanced_rows(ready,cap)+publisher_balanced_rows(weak,max(0,cap-len(ready)))
+        _bind_canonical_context(rows,archive);source_sets[cat_key]=rows
+        print(f"  {cfg['label']}: {len(ready)} publication-ready of {len(ready)+len(weak)} retrieved; {len(rows)} classifier candidates")
+    (OUTPUT_DIR/"feed-health-report.json").write_text(json.dumps({"generated_at":datetime.utcnow().isoformat()+"Z","categories":feed_health},indent=2),encoding="utf-8")
+    return source_sets
+
+
+def source_only_audit():
+    """No model client, no AI API credentials, no publishing."""
+    urls={url for cfg in CATEGORIES.values() for url in cfg["feeds"]}
+    cache=get_generation_cache()
+    discover_source_sets(prefetch_feed_documents(urls),cache,[])
+    cache.save(force=True)
 
 
 def main():
@@ -3493,15 +3568,7 @@ def main():
     # Kept for source observability and future related-source recovery without a second feed fetch.
     _content_bank=build_recovered_content_bank(feed_documents,CONTENT_BANK_FEEDS)
 
-    source_sets={}
-    for cat_key,cfg in CATEGORIES.items():
-        rows=recover_headlines(cfg["feeds"],cache=cache,limit=24,feed_documents=feed_documents,image_extractor=authoritative_extract_image)
-        max_age=72 if cat_key in {"world","business","tech","sports","entertainment"} else 60
-        # No fallback to the oldest 12 RSS items. This previously resurrected
-        # stale reporting whenever the live feeds lacked usable fresh items.
-        rows=[r for r in rows if not _is_source_stale(r,max_age)]
-        _bind_canonical_context(rows,archive);source_sets[cat_key]=rows
-        print(f"  {cfg['label']}: {len(rows)} exact-source candidates")
+    source_sets=discover_source_sets(feed_documents,cache,archive)
 
     # TCT-style classifier separates section eligibility from the writer.
     unique=[];key_to_row={}
@@ -3543,6 +3610,8 @@ def main():
         encoding="utf-8",
     )
 
+    for cat_key, rows in source_sets.items():
+        source_sets[cat_key] = publisher_balanced_rows(rows,18)
     print("Running pre-generation duplicate/material-update authority...")
     materiality_report = apply_pre_generation_materiality(source_sets, archive, client, cache)
     print(
@@ -3719,7 +3788,10 @@ def main():
 
 if __name__ == "__main__":
     try:
-        main()
+        if "--source-audit" in sys.argv[1:]:
+            source_only_audit()
+        else:
+            main()
     finally:
         if _generation_cache is not None:
             _generation_cache.save(force=True)
