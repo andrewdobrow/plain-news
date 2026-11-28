@@ -7,24 +7,23 @@
     "resolver_version": "3.0",
     "relationship_engine_version": "1.5"
   },
-  "generated_at": "2026-11-28T04:32:23Z",
+  "generated_at": "2026-11-28T13:06:06Z",
   "mode": "enforce",
   "publication_behavior_changed": false,
   "activation": {},
   "registry_path": "/home/runner/work/plain-news/plain-news/story-registry.json",
   "audit": {
-    "candidates_processed": 19,
+    "candidates_processed": 13,
     "routes": {
       "archive_recovery": 1,
-      "generate_new": 14,
-      "skip": 4
+      "generate_new": 5,
+      "skip": 7
     },
     "eligibility": {
-      "publishable": 19
+      "publishable": 13
     },
     "source_classes": {
-      "international_news": 4,
-      "national_news": 6,
+      "national_news": 4,
       "sports_news": 1,
       "unknown": 8
     },
@@ -33,26 +32,14 @@
   },
   "relationships": {
     "counts": {
-      "new_story": 14,
-      "same_event": 4
+      "new_story": 5,
+      "same_event": 7
     },
     "examples": [
       {
-        "story_id": "story_000741",
-        "title": "Hackers breached Air Force’s Cloud One platform, Reuters reports",
-        "event_key": "war-or-military-action-78b0cddbcf",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000742",
-        "title": "EPA reports zero detectable airborne lead after Iowa ammunition plant detonation",
-        "event_key": "unknown-event-9d4a89e6d3",
+        "story_id": "story_000756",
+        "title": "Power restoration advances after Thanksgiving storms, but flood risks remain",
+        "event_key": "fire-california-f6dfa690fe",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -76,9 +63,9 @@
         ]
       },
       {
-        "story_id": "story_000743",
-        "title": "Judge blocks Trump’s second birthright citizenship order",
-        "event_key": "legislation-washington",
+        "story_id": "story_000757",
+        "title": "Texas attorney general-elect says he will stop defending Ten Commandments classroom law",
+        "event_key": "legislation-texas",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: conservative merge requirements were not met",
@@ -88,21 +75,9 @@
         ]
       },
       {
-        "story_id": "story_000744",
-        "title": "Republicans signal willingness to reconsider Trump’s tariffs",
-        "event_key": "election-arkansas",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000673",
-        "title": "Mexico protests DEA cartel tip lines as interference amid fentanyl probe scrutiny",
-        "event_key": "shooting-new-mexico",
+        "story_id": "story_000751",
+        "title": "Trump calls for Commerce Department investigation after GDP growth revised to 4.3%",
+        "event_key": "election-1d9247d422",
         "relationship": "same_event",
         "confidence": 1.0,
         "reason": "Exact event key already belongs to this story",
@@ -111,88 +86,48 @@
           "Exact event-key mapping: true",
           "No novel follow-up milestone: true",
           "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000724",
-        "title": "Spanish PM and rivals hold final rallies ahead of Sunday's national election",
-        "event_key": "election-2aed6250b3",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000745",
-        "title": "Taiwan holds nationwide local elections with closely watched Taipei mayoral race",
-        "event_key": "election-nevada",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000746",
-        "title": "Petition signed by 290,000 Canadians seeks expulsion of U.S. ambassador",
-        "event_key": "election-maine",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000747",
-        "title": "China reserves right to respond as proposed U.S. tariffs could reach 45%",
-        "event_key": "war-or-military-action-oregon",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
         ]
       },
       {
         "story_id": "story_000748",
         "title": "Norse Atlantic Airways files for bankruptcy after halting flights",
         "event_key": "war-or-military-action-476cda599f",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "reason": "Exact event key already belongs to this story",
         "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000750",
+        "title": "Argentina bars central bank from printing money to fund government as economy enters recession",
+        "event_key": "election-ab9b64497d",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
         ]
       },
       {
         "story_id": "story_000749",
         "title": "Allstate customers unable to file claims, seek roadside help during Thanksgiving week tech outage",
         "event_key": "cybersecurity-incident-illinois",
-        "relationship": "new_story",
-        "confidence": 0.093029,
-        "reason": "Created new story: conservative merge requirements were not met",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "reason": "Exact event key already belongs to this story",
         "decision_trace": [
-          "Category: crime_public_safety",
-          "Facts overlap: 0.00",
-          "Locations overlap: 0.00",
-          "Agencies overlap: 0.00",
-          "Event types overlap: 0.50",
-          "Entities overlap: 0.14",
-          "Title support: 0.00",
-          "Event-key support: 0.00",
-          "Identity anchors: 2",
-          "Threshold: 0.78"
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
         ]
       },
       {
@@ -210,33 +145,9 @@
         ]
       },
       {
-        "story_id": "story_000750",
-        "title": "Argentina bars central bank from printing money to fund government as economy enters recession",
-        "event_key": "election-ab9b64497d",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000751",
-        "title": "Trump seeks investigation after GDP growth estimate rises",
-        "event_key": "election-1d9247d422",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000752",
-        "title": "FCC approval of SpaceX license for up to 1 million orbital satellites draws pushback from astronomers",
-        "event_key": "traffic-crash-299a2f02d4-299a2f02d4",
+        "story_id": "story_000758",
+        "title": "Virginia Tech researchers turn hard-to-recycle PVC into lubricant ingredient",
+        "event_key": "unknown-event-a550d2c503",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -247,28 +158,58 @@
       },
       {
         "story_id": "story_000753",
-        "title": "U.S. women qualify for World Cup with 8-0 win over El Salvador",
+        "title": "U.S. women qualify for 2027 World Cup as Ashley Sanchez scores six-minute hat trick",
         "event_key": "shooting-texas",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000759",
+        "title": "Police link substance release at Don Toliver’s Manchester concert to robbery attempts",
+        "event_key": "death-bad24768ed",
         "relationship": "new_story",
-        "confidence": 0.194979,
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000760",
+        "title": "BET announces Chaka Khan Humanitarian Award for 2027",
+        "event_key": "unknown-event-a5314e490f",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000746",
+        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
+        "event_key": "election-maine",
+        "relationship": "new_story",
+        "confidence": 0.0,
         "reason": "Created new story: conservative merge requirements were not met",
         "decision_trace": [
-          "Category: crime_public_safety",
-          "Facts overlap: 0.00",
-          "Locations overlap: 1.00",
-          "Agencies overlap: 0.00",
-          "Event types overlap: 0.00",
-          "Entities overlap: 0.05",
-          "Title support: 0.00",
-          "Event-key support: 0.50",
-          "Identity anchors: 2",
+          "No sufficiently supported match",
           "Threshold: 0.78"
         ]
       },
       {
-        "story_id": "story_000754",
-        "title": "French appeals court orders Gérard Depardieu to face rape trial",
-        "event_key": "court-ruling-820cf7e875",
+        "story_id": "story_000722",
+        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
+        "event_key": "natural-disaster-c0a1c10b48",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -290,36 +231,79 @@
         ]
       },
       {
-        "story_id": "story_000746",
-        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
-        "event_key": "election-maine",
+        "story_id": "story_000757",
+        "title": "Texas attorney general-elect refuses to defend Ten Commandments classroom law",
+        "event_key": "legislation-texas",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: conservative merge requirements were not met",
         "decision_trace": [
           "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_000741",
+        "title": "U.S. Air Force cloud platform breached by hackers, report says",
+        "event_key": "war-or-military-action-78b0cddbcf",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000727",
+        "title": "Should You Buy Nvidia Stock Before CEO Jensen Huang Testifies in Front of Congress on Dec. 1 and Dec. 3? - The Motley Fool",
+        "event_key": "unknown-event-8acd2b5840",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000747",
+        "title": "China reserves right to take ‘necessary measures’ after Trump’s new tariff proposals",
+        "event_key": "war-or-military-action-oregon",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_000735",
+        "title": "Gayle King’s Son-in-Law Virgil Miller Dies at 45",
+        "event_key": "shooting-florida",
+        "relationship": "new_story",
+        "confidence": 0.151276,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "Category: crime_public_safety",
+          "Facts overlap: 0.00",
+          "Locations overlap: 0.50",
+          "Agencies overlap: 0.00",
+          "Event types overlap: 0.50",
+          "Entities overlap: 0.05",
+          "Title support: 0.00",
+          "Event-key support: 0.00",
+          "Identity anchors: 3",
           "Threshold: 0.78"
         ]
       }
     ],
     "decision_trace_examples": [
       {
-        "story_id": "story_000741",
-        "title": "Hackers breached Air Force’s Cloud One platform, Reuters reports",
-        "event_key": "war-or-military-action-78b0cddbcf",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000742",
-        "title": "EPA reports zero detectable airborne lead after Iowa ammunition plant detonation",
-        "event_key": "unknown-event-9d4a89e6d3",
+        "story_id": "story_000756",
+        "title": "Power restoration advances after Thanksgiving storms, but flood risks remain",
+        "event_key": "fire-california-f6dfa690fe",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -345,9 +329,9 @@
         ]
       },
       {
-        "story_id": "story_000743",
-        "title": "Judge blocks Trump’s second birthright citizenship order",
-        "event_key": "legislation-washington",
+        "story_id": "story_000757",
+        "title": "Texas attorney general-elect says he will stop defending Ten Commandments classroom law",
+        "event_key": "legislation-texas",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -358,22 +342,9 @@
         ]
       },
       {
-        "story_id": "story_000744",
-        "title": "Republicans signal willingness to reconsider Trump’s tariffs",
-        "event_key": "election-arkansas",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000673",
-        "title": "Mexico protests DEA cartel tip lines as interference amid fentanyl probe scrutiny",
-        "event_key": "shooting-new-mexico",
+        "story_id": "story_000751",
+        "title": "Trump calls for Commerce Department investigation after GDP growth revised to 4.3%",
+        "event_key": "election-1d9247d422",
         "relationship": "same_event",
         "confidence": 1.0,
         "matched_existing": true,
@@ -383,94 +354,51 @@
           "Exact event-key mapping: true",
           "No novel follow-up milestone: true",
           "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000724",
-        "title": "Spanish PM and rivals hold final rallies ahead of Sunday's national election",
-        "event_key": "election-2aed6250b3",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "matched_existing": true,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000745",
-        "title": "Taiwan holds nationwide local elections with closely watched Taipei mayoral race",
-        "event_key": "election-nevada",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000746",
-        "title": "Petition signed by 290,000 Canadians seeks expulsion of U.S. ambassador",
-        "event_key": "election-maine",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000747",
-        "title": "China reserves right to respond as proposed U.S. tariffs could reach 45%",
-        "event_key": "war-or-military-action-oregon",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
         ]
       },
       {
         "story_id": "story_000748",
         "title": "Norse Atlantic Airways files for bankruptcy after halting flights",
         "event_key": "war-or-military-action-476cda599f",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
         "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000750",
+        "title": "Argentina bars central bank from printing money to fund government as economy enters recession",
+        "event_key": "election-ab9b64497d",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
         ]
       },
       {
         "story_id": "story_000749",
         "title": "Allstate customers unable to file claims, seek roadside help during Thanksgiving week tech outage",
         "event_key": "cybersecurity-incident-illinois",
-        "relationship": "new_story",
-        "confidence": 0.093029,
-        "matched_existing": false,
-        "reason": "Created new story: conservative merge requirements were not met",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
         "decision_trace": [
-          "Category: crime_public_safety",
-          "Facts overlap: 0.00",
-          "Locations overlap: 0.00",
-          "Agencies overlap: 0.00",
-          "Event types overlap: 0.50",
-          "Entities overlap: 0.14",
-          "Title support: 0.00",
-          "Event-key support: 0.00",
-          "Identity anchors: 2",
-          "Threshold: 0.78"
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
         ]
       },
       {
@@ -489,35 +417,9 @@
         ]
       },
       {
-        "story_id": "story_000750",
-        "title": "Argentina bars central bank from printing money to fund government as economy enters recession",
-        "event_key": "election-ab9b64497d",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000751",
-        "title": "Trump seeks investigation after GDP growth estimate rises",
-        "event_key": "election-1d9247d422",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000752",
-        "title": "FCC approval of SpaceX license for up to 1 million orbital satellites draws pushback from astronomers",
-        "event_key": "traffic-crash-299a2f02d4-299a2f02d4",
+        "story_id": "story_000758",
+        "title": "Virginia Tech researchers turn hard-to-recycle PVC into lubricant ingredient",
+        "event_key": "unknown-event-a550d2c503",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -529,29 +431,23 @@
       },
       {
         "story_id": "story_000753",
-        "title": "U.S. women qualify for World Cup with 8-0 win over El Salvador",
+        "title": "U.S. women qualify for 2027 World Cup as Ashley Sanchez scores six-minute hat trick",
         "event_key": "shooting-texas",
-        "relationship": "new_story",
-        "confidence": 0.194979,
-        "matched_existing": false,
-        "reason": "Created new story: conservative merge requirements were not met",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
         "decision_trace": [
-          "Category: crime_public_safety",
-          "Facts overlap: 0.00",
-          "Locations overlap: 1.00",
-          "Agencies overlap: 0.00",
-          "Event types overlap: 0.00",
-          "Entities overlap: 0.05",
-          "Title support: 0.00",
-          "Event-key support: 0.50",
-          "Identity anchors: 2",
-          "Threshold: 0.78"
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
         ]
       },
       {
-        "story_id": "story_000754",
-        "title": "French appeals court orders Gérard Depardieu to face rape trial",
-        "event_key": "court-ruling-820cf7e875",
+        "story_id": "story_000759",
+        "title": "Police link substance release at Don Toliver’s Manchester concert to robbery attempts",
+        "event_key": "death-bad24768ed",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -559,6 +455,75 @@
         "decision_trace": [
           "Sparse event-key resolver guard: true",
           "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000760",
+        "title": "BET announces Chaka Khan Humanitarian Award for 2027",
+        "event_key": "unknown-event-a5314e490f",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000746",
+        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
+        "event_key": "election-maine",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_000746",
+        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
+        "event_key": "election-maine",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000722",
+        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
+        "event_key": "natural-disaster-c0a1c10b48",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000722",
+        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
+        "event_key": "natural-disaster-c0a1c10b48",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
         ]
       },
       {
@@ -575,9 +540,24 @@
         ]
       },
       {
-        "story_id": "story_000746",
-        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
-        "event_key": "election-maine",
+        "story_id": "story_000744",
+        "title": "Republicans rethink tariffs, giving Democrats an opening to challenge Trump",
+        "event_key": "election-arkansas",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000757",
+        "title": "Texas attorney general-elect refuses to defend Ten Commandments classroom law",
+        "event_key": "legislation-texas",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -585,6 +565,19 @@
         "decision_trace": [
           "No sufficiently supported match",
           "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_000741",
+        "title": "U.S. Air Force cloud platform breached by hackers, report says",
+        "event_key": "war-or-military-action-78b0cddbcf",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
         ]
       }
     ]
@@ -592,59 +585,13 @@
   "follow_up_detection": {
     "mode": "observe_only",
     "publication_behavior_changed": false,
-    "candidate_count": 1,
-    "high_confidence_candidate_count": 1,
+    "candidate_count": 0,
+    "high_confidence_candidate_count": 0,
     "unanchored_candidate_suppressed_count": 0,
-    "current_relationships": {
-      "same_event": 1
-    },
-    "milestones": {
-      "opening": 1
-    },
-    "reason_codes": {
-      "entity_match": 1,
-      "event_type_match": 1,
-      "exact_event_key": 1,
-      "identity_anchor_qualified": 1,
-      "location_match": 1,
-      "novel_milestone": 1
-    },
-    "examples": [
-      {
-        "headline": "Mexico protests DEA cartel tip lines as interference amid fentanyl probe scrutiny",
-        "event_key": "shooting-new-mexico",
-        "current_story_id": "story_000673",
-        "current_relationship": "same_event",
-        "candidate_story_id": "story_000673",
-        "candidate_confidence": 0.96,
-        "candidate_milestones": [
-          "opening"
-        ],
-        "candidate_reason_codes": [
-          "novel_milestone",
-          "exact_event_key",
-          "location_match",
-          "event_type_match",
-          "entity_match",
-          "identity_anchor_qualified"
-        ],
-        "candidate_trace": [
-          "Follow-up candidate mode: observe_only",
-          "Candidate story: story_000673",
-          "Novel milestones: opening",
-          "Exact event-key anchor: True",
-          "Facts overlap: 0.00",
-          "Title overlap: 0.00",
-          "Location match: True",
-          "Agency match: False",
-          "Event type match: True",
-          "Entity match: True",
-          "Agency conflict: False",
-          "Event type conflict: False",
-          "Candidate confidence: 0.96"
-        ]
-      }
-    ],
+    "current_relationships": {},
+    "milestones": {},
+    "reason_codes": {},
+    "examples": [],
     "retrospective_candidate_count": 0,
     "retrospective_high_confidence_candidate_count": 0,
     "retrospective_activation_eligible_candidate_count": 0,
@@ -679,39 +626,39 @@
   },
   "audience_relevance": {
     "scopes": {
-      "global_major": 56,
+      "global_major": 58,
       "international": 43,
       "unknown": 159,
-      "us_multistate": 34,
-      "us_national": 141,
+      "us_multistate": 36,
+      "us_national": 142,
       "us_state_regional": 59
     },
-    "average_score": 80.53
+    "average_score": 80.65
   },
   "editorial_proximity": {
     "scopes": {
-      "global_major": 56,
+      "global_major": 58,
       "international": 43,
       "unknown": 159,
-      "us_multistate": 34,
-      "us_national": 141,
+      "us_multistate": 36,
+      "us_national": 142,
       "us_state_regional": 59
     },
-    "average_priority": 15.75
+    "average_priority": 16.05
   },
   "story_lifecycle": {
     "counts": {
-      "active": 487,
-      "breaking": 4,
-      "ongoing": 1
+      "active": 492,
+      "breaking": 1,
+      "ongoing": 4
     }
   },
   "registry_health": {
     "repair_version": 16,
     "changed": false,
     "status": "clean",
-    "active_stories_before": 715,
-    "active_stories_after": 715,
+    "active_stories_before": 729,
+    "active_stories_after": 729,
     "quarantined_story_count": 0,
     "quarantined_story_ids": [],
     "quarantine_reasons": {},
@@ -740,24 +687,24 @@
     "unified_incident_groups_resolved": 0,
     "unified_incident_story_records_removed": 0,
     "remaining_unified_incident_groups": 0,
-    "generated_at": "2026-11-28T04:31:53Z",
-    "quarantined_story_records_retained": 22,
-    "active_story_count": 730
+    "generated_at": "2026-11-28T13:05:50Z",
+    "quarantined_story_records_retained": 23,
+    "active_story_count": 735
   },
   "stories": {
-    "total": 492,
+    "total": 497,
     "importance_levels": {
-      "breaking": 22,
-      "high": 58,
-      "normal": 145,
-      "low": 267,
+      "breaking": 23,
+      "high": 59,
+      "normal": 147,
+      "low": 268,
       "archived": 0
     },
-    "average_importance": 26.43,
+    "average_importance": 26.7,
     "top": [
       {
-        "story_id": "story_000744",
-        "title": "Republicans rethink tariffs, giving Democrats an opening to challenge Trump",
+        "story_id": "story_000746",
+        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
         "score": 100,
         "editorial_priority": 100,
         "editorial_score": 100,
@@ -766,9 +713,146 @@
           "importance": 100,
           "proximity_multiplier": 1.0,
           "freshness_multiplier": 0.95,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 15.7
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "Washington",
+            "Michigan",
+            "Maine"
+          ],
+          "places": [
+            "Washington",
+            "Michigan",
+            "Maine"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-11-27T21:24:10+00:00",
+          "hours_since_update": 15.7,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000722",
+        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
+        "score": 92,
+        "editorial_priority": 99,
+        "editorial_score": 99,
+        "score_breakdown": {
+          "score": 99,
+          "importance": 92,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 16.67
+          "age_hours": 14.92
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "major_disaster",
+            "label": "Major disaster or emergency",
+            "points": 30
+          },
+          {
+            "code": "court_action",
+            "label": "Significant court/criminal-justice action",
+            "points": 15
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-11-27T22:10:46+00:00",
+          "hours_since_update": 14.92,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000744",
+        "title": "Republicans rethink tariffs, giving Democrats an opening to challenge Trump",
+        "score": 100,
+        "editorial_priority": 96,
+        "editorial_score": 96,
+        "score_breakdown": {
+          "score": 96,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.132,
+          "source_trust": 94,
+          "age_hours": 25.24
         },
         "level": "breaking",
         "importance_reasons": [
@@ -827,100 +911,25 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-11-27T11:51:50+00:00",
-          "hours_since_update": 16.67,
+          "hours_since_update": 25.24,
           "event_count": 1,
           "timeline_entries": 1
         }
       },
       {
-        "story_id": "story_000746",
-        "title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
-        "score": 100,
-        "editorial_priority": 100,
-        "editorial_score": 100,
+        "story_id": "story_000757",
+        "title": "Texas attorney general-elect refuses to defend Ten Commandments classroom law",
+        "score": 97,
+        "editorial_priority": 94,
+        "editorial_score": 94,
         "score_breakdown": {
-          "score": 100,
-          "importance": 100,
+          "score": 94,
+          "importance": 97,
           "proximity_multiplier": 1.0,
           "freshness_multiplier": 0.95,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 7.13
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "Washington",
-            "Michigan",
-            "Maine"
-          ],
-          "places": [
-            "Washington",
-            "Michigan",
-            "Maine"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
-          "last_updated": "2026-11-27T21:24:10+00:00",
-          "hours_since_update": 7.13,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000722",
-        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
-        "score": 92,
-        "editorial_priority": 99,
-        "editorial_score": 99,
-        "score_breakdown": {
-          "score": 99,
-          "importance": 92,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.132,
-          "source_trust": 94,
-          "age_hours": 6.36
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 7.57
         },
         "level": "breaking",
         "importance_reasons": [
@@ -940,6 +949,11 @@
             "points": 15
           },
           {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
             "code": "national_scope",
             "label": "Nationwide U.S. scope",
             "points": 15
@@ -948,8 +962,12 @@
         "audience_relevance": {
           "scope": "us_national",
           "score": 100,
-          "regions": [],
-          "places": []
+          "regions": [
+            "Texas"
+          ],
+          "places": [
+            "Texas"
+          ]
         },
         "editorial_proximity": {
           "score": 100,
@@ -963,8 +981,8 @@
         "lifecycle": {
           "state": "breaking",
           "reason": "Breaking importance with a current or undated update",
-          "last_updated": "2026-11-27T22:10:46+00:00",
-          "hours_since_update": 6.36,
+          "last_updated": "2026-11-28T05:32:06+00:00",
+          "hours_since_update": 7.57,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -982,7 +1000,7 @@
           "freshness_multiplier": 0.95,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 6.79
+          "age_hours": 15.35
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1023,10 +1041,10 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
+          "state": "active",
+          "reason": "Single-event story is current",
           "last_updated": "2026-11-27T21:44:55+00:00",
-          "hours_since_update": 6.79,
+          "hours_since_update": 15.35,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1044,7 +1062,7 @@
           "freshness_multiplier": 0.95,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 9.07
+          "age_hours": 17.63
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1085,10 +1103,10 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
+          "state": "active",
+          "reason": "Single-event story is current",
           "last_updated": "2026-11-27T19:28:09+00:00",
-          "hours_since_update": 9.07,
+          "hours_since_update": 17.63,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1106,7 +1124,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 40.53
+          "age_hours": 49.09
         },
         "level": "high",
         "importance_reasons": [
@@ -1148,10 +1166,10 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
+          "state": "ongoing",
+          "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-26T12:00:22+00:00",
-          "hours_since_update": 40.53,
+          "hours_since_update": 49.09,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1169,7 +1187,7 @@
           "freshness_multiplier": 0.95,
           "source_multiplier": 1.12,
           "source_trust": 90,
-          "age_hours": 6.08
+          "age_hours": 14.64
         },
         "level": "high",
         "importance_reasons": [
@@ -1219,7 +1237,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-11-27T22:27:18+00:00",
-          "hours_since_update": 6.08,
+          "hours_since_update": 14.64,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1237,7 +1255,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 40.94
+          "age_hours": 49.5
         },
         "level": "high",
         "importance_reasons": [
@@ -1273,10 +1291,10 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
+          "state": "ongoing",
+          "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-26T11:36:06+00:00",
-          "hours_since_update": 40.94,
+          "hours_since_update": 49.5,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1294,7 +1312,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.12,
           "source_trust": 90,
-          "age_hours": 507.36
+          "age_hours": 515.93
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1338,7 +1356,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-07T01:10:14+00:00",
-          "hours_since_update": 507.36,
+          "hours_since_update": 515.93,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1356,7 +1374,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.12,
           "source_trust": 90,
-          "age_hours": 471.78
+          "age_hours": 480.35
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1405,7 +1423,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-08T12:45:05+00:00",
-          "hours_since_update": 471.78,
+          "hours_since_update": 480.35,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1423,7 +1441,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.12,
           "source_trust": 90,
-          "age_hours": 466.54
+          "age_hours": 475.11
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1467,7 +1485,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-08T17:59:28+00:00",
-          "hours_since_update": 466.54,
+          "hours_since_update": 475.11,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1485,7 +1503,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 427.38
+          "age_hours": 435.95
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1534,7 +1552,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-10T09:09:12+00:00",
-          "hours_since_update": 427.38,
+          "hours_since_update": 435.95,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1552,7 +1570,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 270.18
+          "age_hours": 278.74
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1601,7 +1619,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-16T22:21:27+00:00",
-          "hours_since_update": 270.18,
+          "hours_since_update": 278.74,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1619,7 +1637,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 232.79
+          "age_hours": 241.36
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1668,7 +1686,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-18T11:44:25+00:00",
-          "hours_since_update": 232.79,
+          "hours_since_update": 241.36,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1686,7 +1704,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 221.95
+          "age_hours": 230.52
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1730,7 +1748,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-18T22:34:56+00:00",
-          "hours_since_update": 221.95,
+          "hours_since_update": 230.52,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1748,7 +1766,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 30.43
+          "age_hours": 38.99
         },
         "level": "high",
         "importance_reasons": [
@@ -1787,98 +1805,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-11-26T22:06:36+00:00",
-          "hours_since_update": 30.43,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000726",
-        "title": "Hundreds of thousands still without power after severe Thanksgiving weather - NBC News",
-        "score": 55,
-        "editorial_priority": 62,
-        "editorial_score": 62,
-        "score_breakdown": {
-          "score": 62,
-          "importance": 55,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 1.0,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 1.9
-        },
-        "level": "high",
-        "importance_reasons": [
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "public_safety",
-            "label": "Public-safety event",
-            "points": 10
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "North Carolina",
-            "Pennsylvania",
-            "Mississippi",
-            "California",
-            "Washington",
-            "New Jersey",
-            "Tennessee",
-            "Illinois",
-            "Missouri",
-            "New York",
-            "Virginia",
-            "Maryland",
-            "Florida",
-            "Oregon",
-            "Maine",
-            "Ohio"
-          ],
-          "places": [
-            "North Carolina",
-            "Pennsylvania",
-            "Mississippi",
-            "California",
-            "Washington",
-            "New Jersey",
-            "Tennessee",
-            "Illinois",
-            "Missouri",
-            "New York",
-            "Virginia",
-            "Maryland",
-            "Florida",
-            "Oregon",
-            "Maine",
-            "Ohio"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-11-28T02:38:00+00:00",
-          "hours_since_update": 1.9,
+          "hours_since_update": 38.99,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1896,7 +1823,7 @@
           "freshness_multiplier": 0.95,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 11.5
+          "age_hours": 20.06
         },
         "level": "high",
         "importance_reasons": [
@@ -1935,7 +1862,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-11-27T17:02:27+00:00",
-          "hours_since_update": 11.5,
+          "hours_since_update": 20.06,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1953,7 +1880,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 271.72
+          "age_hours": 280.28
         },
         "level": "breaking",
         "importance_reasons": [
@@ -2006,75 +1933,64 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-16T20:49:00+00:00",
-          "hours_since_update": 271.72,
+          "hours_since_update": 280.28,
           "event_count": 1,
           "timeline_entries": 1
         }
       },
       {
-        "story_id": "story_000743",
-        "title": "Federal court blocks second Trump order on birthright citizenship",
-        "score": 67,
-        "editorial_priority": 58,
-        "editorial_score": 58,
+        "story_id": "story_000759",
+        "title": "British police link substance release at Don Toliver's concert to robbery attempts",
+        "score": 70,
+        "editorial_priority": 59,
+        "editorial_score": 59,
         "score_breakdown": {
-          "score": 58,
-          "importance": 67,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.85,
+          "score": 59,
+          "importance": 70,
+          "proximity_multiplier": 0.88,
+          "freshness_multiplier": 0.95,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 60.78
+          "age_hours": 23.66
         },
         "level": "high",
         "importance_reasons": [
           {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
           },
           {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
+            "code": "multi_fatality",
+            "label": "Large multi-fatality event",
+            "points": 30
           },
           {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
+            "code": "global_scope",
+            "label": "Major international consequence",
+            "points": 10
           }
         ],
         "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "District Of Columbia",
-            "Washington"
-          ],
-          "places": [
-            "District Of Columbia",
-            "Washington"
-          ]
+          "scope": "global_major",
+          "score": 88,
+          "regions": [],
+          "places": []
         },
         "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+          "score": 88,
+          "scope": "global_major",
+          "reason": "Major world development has broad consequence for a U.S. general-news audience"
         },
         "event_count": 1,
         "timeline_entries": 1,
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-11-25T15:45:04+00:00",
-          "hours_since_update": 60.78,
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-11-27T13:26:46+00:00",
+          "hours_since_update": 23.66,
           "event_count": 1,
           "timeline_entries": 1
         }
