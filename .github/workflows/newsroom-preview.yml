@@ -1,0 +1,25 @@
+name: Newsroom preview (no AI)
+on:
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/build_newsroom_preview.py'
+      - '.github/workflows/newsroom-preview.yml'
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/build_newsroom_preview.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: newsroom-preview
+          path: newsroom-preview.zip
+          retention-days: 3
+          if-no-files-found: error
