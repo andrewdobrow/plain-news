@@ -1,25 +1,37 @@
-name: Newsroom preview (no AI)
+name: Current edition report (no AI)
 on:
   workflow_dispatch: {}
   push:
     branches: [main]
     paths:
-      - 'scripts/build_newsroom_preview.py'
+      - 'scripts/build_edition_report.py'
       - '.github/workflows/newsroom-preview.yml'
 permissions:
   contents: read
 jobs:
-  preview:
+  report:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python scripts/build_newsroom_preview.py
+      - name: Restore last edition metadata (read only)
+        uses: actions/cache/restore@v4
+        with:
+          path: data/generation-cache.json
+          key: plain-generation-v4-source-focus-main-report-${{ github.run_id }}
+          restore-keys: |
+            plain-generation-v4-source-focus-main-
+      - name: Read current published edition
+        run: |
+          if [ ! -s data/current-edition-report.md ]; then
+            python scripts/build_edition_report.py
+          fi
+          cat data/current-edition-report.md >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
-          name: newsroom-preview
-          path: newsroom-preview.zip
-          retention-days: 3
+          name: current-edition-report
+          path: data/current-edition-report.md
+          retention-days: 14
           if-no-files-found: error
