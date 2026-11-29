@@ -1694,7 +1694,7 @@ def render_index(all_categories, market_data=None, market_live=False, top_cat=No
         img_credit = hero.get("image_credit", "")
         credit_html = f'<figcaption class="img-credit">Photo: {img_credit}</figcaption>' if img_url and img_credit else ""
         img_html   = f'<figure class="hero-image-wrap"><img class="hero-image" src="{img_url}" alt="{hero["headline"]}" loading="lazy">{credit_html}</figure>' if img_url else ""
-        pub_time   = hero.get("published") or f"Today, {timestamp}"
+        pub_time   = format_age(hero.get("source_published_raw") or "") or hero.get("published") or f"Today, {timestamp}"
         if hero.get("_rolling_earlier"):
             pub_time = "Earlier coverage · " + pub_time
         # Look up actual archived slug so share URL matches the real article page
@@ -3726,11 +3726,12 @@ def main():
     previous=cache.get("previous_edition","published")
     previous=[] if previous is CACHE_MISS or not isinstance(previous,list) else previous
     source_pool={key:list(rows) for key,rows in source_sets.items()}
+    previous_by_key={x.get("category_key"):x for x in previous if isinstance(x,dict)}
     source_sets={}
     for key in priority:
         with _usage_tracker.stage_budget(reserve=publication_reserve):
             try:
-                source_sets[key]=select_incremental_sources(client,cache,key,CATEGORIES[key]["label"],source_pool.get(key,[]))
+                source_sets[key]=select_incremental_sources(client,cache,key,CATEGORIES[key]["label"],source_pool.get(key,[]),previous=previous_by_key.get(key))
             except GenerationStageStop as exc:
                 print(f"  {key}: selection deferred ({exc})")
                 source_sets[key]=[]
@@ -3789,10 +3790,21 @@ def main():
         if cat_key not in generated:continue
         fill_incremental_cards(client,copy_cache,generated[cat_key],source_sets.get(cat_key,[]),
                                phase="reuse",tracker=_usage_tracker,reserve=publication_reserve,target=target_cost)
-    for cat_key in priority:
-        if cat_key not in generated:continue
-        fill_incremental_cards(client,copy_cache,generated[cat_key],source_sets.get(cat_key,[]),
-                               phase="new",tracker=_usage_tracker,reserve=publication_reserve,target=target_cost)
+    # Give every section a first chance at one new card, rather than using
+    # the remaining budget on two-card batches for the first few sections.
+    # Sections with the oldest retained inventory go first; tie-break by
+    # the domestic-first priority. A second pass is optional.
+    def refresh_priority(key):
+        prior=previous_by_key.get(key) or {}
+        items=[prior.get("hero") or {},*list(prior.get("cards") or [])]
+        ages=[v for v in (_rolling_item_age(x,archive) for x in items) if v is not None]
+        return (-sum(v>48 for v in ages), priority.index(key))
+    refresh_order=sorted(priority,key=refresh_priority)
+    for _round in range(2):
+        for cat_key in refresh_order:
+            if cat_key not in generated:continue
+            fill_incremental_cards(client,copy_cache,generated[cat_key],source_sets.get(cat_key,[]),
+                                   phase="new",tracker=_usage_tracker,reserve=publication_reserve,target=target_cost,max_new=1)
     for category in all_categories:
         _format_generated_times(category);enforce_category_quality(category)
     (OUTPUT_DIR/"incremental-edition-report.json").write_text(json.dumps({
@@ -3863,6 +3875,9 @@ def main():
         top_cat,all_categories,final_archive,
         audit_path=OUTPUT_DIR/"front-page-hero-selection-final.json",
     )
+    # Standalone promoted cards may still carry a raw RFC timestamp.
+    # Normalize only the display value, never the original source time.
+    _format_generated_times(top_cat)
     # Canonical recomposition can repair a protected hero after the earlier writer-stage
     # report was emitted. Rewrite the quality report from the final publishable state.
     write_quality_report(all_categories,OUTPUT_DIR/"article-quality-report.json")

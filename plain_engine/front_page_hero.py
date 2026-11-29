@@ -16,7 +16,8 @@ from .story_importance import StoryImportanceEngine
 
 BLOCKED_CATEGORIES = frozenset({"sports", "entertainment"})
 FRESH_HOURS = 48
-BREAKING_HOURS = 60
+BREAKING_HOURS = 48
+PREFERRED_HERO_HOURS = 24
 
 # These rules apply to concrete DEVELOPMENTS in the headline, not incidental
 # background mentions deep in the article. They intentionally do not use
@@ -189,15 +190,19 @@ def canonical_timestamp(item, archive_row=None):
                 stamp = parse_publication_timestamp(row.get(field))
                 if stamp:
                     return stamp, prefix + ":" + field
-    for field in ("first_published", "canonical_first_published_at", "date"):
-        stamp = parse_publication_timestamp(canonical.get(field))
-        if stamp:
-            return stamp, "archive:" + field
-    for field in ("first_published", "canonical_first_published_at", "source_published_raw", "published_raw", "date"):
-        stamp = parse_publication_timestamp(item.get(field))
-        if stamp:
-            return stamp, "item:" + field
-    return None, "missing_or_display_only"
+    # Plain's archive creation time can be much newer than its publisher's
+    # report. Neither late ingestion nor a refreshed RSS date can rejuvenate
+    # an unchanged event. Preserve the earliest independently dated evidence.
+    stamps = []
+    for row, prefix in ((canonical, "archive"), (item, "item")):
+        for fields in (("first_published", "canonical_first_published_at", "date"),
+                       ("source_published_raw", "published_raw")):
+            for field in fields:
+                stamp = parse_publication_timestamp(row.get(field))
+                if stamp:
+                    stamps.append((stamp, prefix + ":" + field))
+                    break
+    return min(stamps, key=lambda pair:pair[0]) if stamps else (None, "missing_or_display_only")
 
 
 def _major_event_tier(category_key, headline):
@@ -375,7 +380,11 @@ def evaluate_front_page_candidates(all_categories, archive=None, *, now=None, he
                 "age_hours": round(age, 2), "timestamp_basis": date_basis,
                 "source_timestamp": stamp.isoformat() if stamp else "",
             })
-    candidates.sort(key=lambda c: (-c["score"], -c["tier"], c["age_hours"], c["headline"].casefold()))
+    # Significance still controls ranking within the current news cycle.
+    # An older high-scoring card cannot beat a suitable <=24h candidate;
+    # keep the 24–48h candidates as a bounded fallback rather than fail a run.
+    candidates.sort(key=lambda c: (c["age_hours"] > PREFERRED_HERO_HOURS,
+                                  -c["score"], -c["tier"], c["age_hours"], c["headline"].casefold()))
     return candidates, rejected
 
 

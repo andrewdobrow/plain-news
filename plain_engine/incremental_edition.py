@@ -82,22 +82,53 @@ class StoryCopyCache:
         return item
 
 
-def select_incremental_sources(client,cache,key,label,rows):
+def _source_stamp(row):
+    from .front_page_hero import parse_publication_timestamp
+    stamp=parse_publication_timestamp(row.get("published") or row.get("source_published_raw"))
+    return stamp.timestamp() if stamp else 0
+
+
+def _unchanged_published_source(row,prior):
+    # Exact-source comparison only. A changed source, even at the same URL,
+    # must still be eligible for the existing material-update checks.
+    if not prior or prior.get("_archive_recovery") or prior.get("source_quality")=="canonical_archive":
+        return False
+    old=_source_from_item(prior)
+    return bool(normalize_cache_url(row.get("link")) and
+        normalize_cache_url(row.get("link"))==normalize_cache_url(old.get("link"))
+        and row.get("title")==old.get("title") and row.get("published")==old.get("published")
+        and _evidence(row)==_evidence(old))
+
+
+def select_incremental_sources(client,cache,key,label,rows,*,previous=None):
     if not rows:return []
+    prior=previous or {}
+    published=[prior.get("hero") or {},*list(prior.get("cards") or [])]
+    # Previously published, unchanged articles are carried by rolling inventory.
+    # Do not pay the assignment editor to select them again.
+    rows=[r for r in rows if not any(_unchanged_published_source(r,p) for p in published)]
     unique=[];seen=set()
-    for row in rows:
+    from .source_recovery import publisher_balanced_rows
+    # First select the latest usable evidence; keep publisher balance within
+    # the fresh cohort, not at the expense of a new story.
+    from datetime import datetime,timezone
+    cutoff=datetime.now(timezone.utc).timestamp()-24*3600
+    recent=sorted((r for r in rows if _source_stamp(r)>=cutoff),key=_source_stamp,reverse=True)
+    older=sorted((r for r in rows if _source_stamp(r)<cutoff),key=_source_stamp,reverse=True)
+    ordered=publisher_balanced_rows(recent,8)+publisher_balanced_rows(older,max(0,8-len(recent)))
+    for row in ordered:
         url=normalize_cache_url(row.get("link"))
         title=" ".join(str(row.get("title") or "").casefold().split())
         if not url or ("url",url) in seen or ("title",title) in seen:continue
         seen.update({("url",url),("title",title)})
         unique.append(row)
-        if len(unique)>=12:break
+        if len(unique)>=8:break
     if not unique:return []
-    fingerprint=cache_hash({"v":"incremental-plan-v1","category":key,
+    fingerprint=cache_hash({"v":"incremental-plan-v2-fresh","category":key,
         "sources":[_copy_key(key,s,False) for s in unique]})
     plan=cache.get("assignment_plans",fingerprint)
     if plan is CACHE_MISS:
-        plan=run_assignment_editor(client,key,label,unique,card_count=5)
+        plan=run_assignment_editor(client,key,label,unique,card_count=3)
         cache.put("assignment_plans",fingerprint,plan,ttl_seconds=6*3600)
     rejected=_hard_rejected_indexes(plan)
     selected=[];used=set()
@@ -110,7 +141,7 @@ def select_incremental_sources(client,cache,key,label,rows):
         if any(_same_source_story(source,x) for x in selected):continue
         source=dict(source);source["_plain_assignment"]=dict(assignment)
         selected.append(source);used.add(index)
-        if len(selected)>=6:break
+        if len(selected)>=4:break
     return selected
 
 
@@ -124,7 +155,7 @@ def plan_for_selected_sources(sources):
     return {"hero":choices[0],"cards":choices[1:],"rejected":[]} if choices else None
 
 
-def fill_incremental_cards(client,copy_cache,category,sources,*,phase,tracker,reserve,target):
+def fill_incremental_cards(client,copy_cache,category,sources,*,phase,tracker,reserve,target,max_new=2):
     key=category["category_key"];label=category["category_label"]
     cards=category.setdefault("cards",[])
     hidden=category.setdefault("protected_material_update_commits",[])
@@ -157,7 +188,7 @@ def fill_incremental_cards(client,copy_cache,category,sources,*,phase,tracker,re
             pending.append((source,assignment))
     if phase!="new" or not pending:return
     # No quota chasing. At most two new ordinary blurbs per section per run.
-    pending=pending[:max(0,min(2,5-len(cards)))]
+    pending=pending[:max(0,min(max_new,2,5-len(cards)))]
     if not pending:return
     try:
         with tracker.stage_budget(reserve=reserve,target=target):

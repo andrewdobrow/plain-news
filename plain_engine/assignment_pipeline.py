@@ -44,12 +44,12 @@ def _record(i,s):
   # still receives the unabridged canonical context separately.
   canonical = dict(canonical)
   if canonical.get('body'):
-   canonical['body'] = _editor_source_excerpt(canonical['body'],head=750,tail=150)
+   canonical['body'] = _editor_source_excerpt(canonical['body'],head=350,tail=100)
  return {
   'source_index':i,'title':s.get('title',''),'published':s.get('published',''),'publisher':s.get('publisher_name',''),
   'source_quality':q,'source_word_count':words,'hero_eligible':q in {'full','summary'} and words>=80 and (age is None or age<=72),
-  'summary':str(s.get('summary') or '')[:400],
-  'article_text':_editor_source_excerpt(s.get('article_text') or '',head=900,tail=220),
+  'summary':str(s.get('summary') or '')[:250],
+  'article_text':_editor_source_excerpt(s.get('article_text') or '',head=550,tail=180),
   'classified_categories':list(s.get('classified_categories') or []),'category_fit_hint':str(s.get('category_fit_hint') or ''),
   'canonical_context':canonical,
   'material_update_candidate':bool(s.get('pre_generation_material_update')),
@@ -140,10 +140,10 @@ def run_assignment_editor(client,category_key,category_label,sources,*,card_coun
  prompt=f'''You are Plain's assignment editor. SELECT exact source indices and angles; DO NOT write article copy.
 Plain is a nationwide U.S. general-news product. Category rule: {category_rule(category_key)}
 The source packet includes classified_categories/category_fit_hint. Treat these as advisory routing signals, not automatic authority: prefer positive matches, and use a cross-tagged source only when its actual source text clearly belongs in this section.
-Reject routine local incidents without national significance, promotions/listicles, opinion-only items, thin/discovery-only sources, stale reprints and category misfits. Choose one hero only from hero_eligible=true and up to {card_count} distinct supporting assignments, in descending newsworthiness. Do not fill a quota with marginal stories. Favor meaningful national developments, and prefer a genuinely new development over another version of an existing event. A source with material_update_candidate=true has already passed a bounded semantic same-event/material-new-facts gate against an existing Plain canonical; treat it as a protected current development and strongly prefer selecting it unless it is unsafe or outside this category. Do not assign two reports of the same event. For every omitted source you consider unsafe, stale, duplicate, off-category, promotional/opinion, or too thin, include it in rejected with a concise reason.
+Reject routine local incidents without national significance, promotions/listicles, opinion-only items, thin/discovery-only sources, stale reprints and category misfits. Choose one hero only from hero_eligible=true and up to {card_count} distinct supporting assignments, in descending newsworthiness. Do not fill a quota with marginal stories. Favor meaningful national developments, and prefer a genuinely new development over another version of an existing event. When there are substantial stories from the past 24 hours, select a lead from that window; do not choose an older story merely because it has a higher headline urgency. Rank cards by significance and recency. Keep angles and rejection reasons short. A source with material_update_candidate=true has already passed a bounded semantic same-event/material-new-facts gate against an existing Plain canonical; treat it as a protected current development and strongly prefer selecting it unless it is unsafe or outside this category. Do not assign two reports of the same event. For every omitted source you consider unsafe, stale, duplicate, off-category, promotional/opinion, or too thin, include it in rejected with a concise reason.
 Return ONLY JSON: {{"hero":{{"source_index":1,"angle":"specific factual angle","urgency_score":8}},"cards":[{{"source_index":2,"angle":"...","urgency_score":6}}],"rejected":[{{"source_index":3,"reason":"..."}}]}}
 SOURCE PACKET:\n{build_assignment_editor_packet(category_key,category_label,sources)}'''
- r=client.with_options(timeout=max(1,float(timeout_seconds)),max_retries=0).messages.create(model=ASSIGNMENT_EDITOR_MODEL,max_tokens=1800,thinking=ASSIGNMENT_EDITOR_THINKING,system=[{'type':'text','text':SYSTEM_PROMPT,'cache_control':{'type':'ephemeral'}}],messages=[{'role':'user','content':prompt}],extra_headers={'anthropic-beta':'prompt-caching-2024-07-31'});data=_parse(extract_model_text(r));valid=set(range(1,len(sources)+1));hero=data.get('hero') if isinstance(data,dict) and isinstance(data.get('hero'),dict) else None
+ r=client.with_options(timeout=max(1,float(timeout_seconds)),max_retries=0).messages.create(model=ASSIGNMENT_EDITOR_MODEL,max_tokens=1000 if card_count==3 else 1800,thinking=ASSIGNMENT_EDITOR_THINKING,system=[{'type':'text','text':SYSTEM_PROMPT,'cache_control':{'type':'ephemeral'}}],messages=[{'role':'user','content':prompt}],extra_headers={'anthropic-beta':'prompt-caching-2024-07-31'});data=_parse(extract_model_text(r));valid=set(range(1,len(sources)+1));hero=data.get('hero') if isinstance(data,dict) and isinstance(data.get('hero'),dict) else None
  try:hi=int(hero.get('source_index')) if hero else 0
  except Exception:hi=0
  if hi not in valid or not _record(hi,sources[hi-1])['hero_eligible']:hero=None

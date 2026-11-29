@@ -564,3 +564,29 @@ def test_senate_rules_out_a_candidate_is_not_a_federal_court_decision():
     )
     assert not rejected
     assert ranked[0]["tier"] < 5
+
+
+def test_late_ingestion_does_not_make_two_day_old_card_fresh():
+    now=datetime(2026,11,29,13,tzinfo=timezone.utc)
+    old=story("Federal Reserve announces national interest rate decision",now,hours=49,urgency=9,category="business")
+    old["story_id"]="retained"
+    archive=[{"story_id":"retained","slug":"retained","headline":old["headline"],
+              "first_published":(now-timedelta(hours=32)).isoformat(),
+              "source_published_raw":old["source_published_raw"]}]
+    new=story("Federal officials announce nationwide transportation measures",now,hours=14,category="us")
+    ranked,rejected=evaluate_front_page_candidates([section("business",old),section("us",new)],archive=archive,now=now)
+    assert ranked[0]["headline"]==new["headline"]
+    assert rejected[0]["timestamp_basis"] in {"archive:source_published_raw","item:source_published_raw"}
+    assert rejected[0]["age_hours"]==49
+
+
+def test_previous_cycle_high_score_cannot_displace_current_cycle_lead():
+    now=datetime(2026,11,29,13,tzinfo=timezone.utc)
+    old=story("Supreme Court rules on nationwide federal policy",now,hours=35,urgency=10)
+    new=story("Federal officials announce nationwide transportation measures",now,hours=13,category="us")
+    ranked,_=evaluate_front_page_candidates([section("politics",old),section("us",new)],now=now)
+    assert ranked[0]["headline"]==new["headline"]
+    assert ranked[1]["headline"]==old["headline"]
+    # Retain a bounded fallback if there really is no more recent lead.
+    ranked,_=evaluate_front_page_candidates([section("politics",old)],now=now)
+    assert ranked[0]["headline"]==old["headline"]

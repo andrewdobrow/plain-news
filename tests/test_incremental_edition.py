@@ -89,3 +89,30 @@ def test_optional_blurbs_defer_without_discarding_lead(tmp_path,monkeypatch):
     assert section["hero"]["headline"]=="Lead"
     assert section["cards"]==[]
     assert copies.stats["optional_batches_deferred"]==1
+
+
+def test_unchanged_published_story_is_not_selected_again(tmp_path,monkeypatch):
+    from plain_engine import incremental_edition as inc
+    from plain_engine.generation_cache import PersistentGenerationCache
+    source={"title":"Existing event","link":"https://example.com/existing","published":"date","article_text":"Original evidence","source_quality":"full"}
+    prior={"hero":{"source_title":"Existing event","link":source["link"],"source_published_raw":"date","article_text":"Original evidence","source_quality":"full"},"cards":[]}
+    assert inc._unchanged_published_source(source,prior["hero"])
+    assert not inc._unchanged_published_source(dict(source,article_text="New fact"),prior["hero"])
+    monkeypatch.setattr(inc,"run_assignment_editor",lambda *a,**k:pytest.fail("should not pay to select unchanged copy"))
+    assert inc.select_incremental_sources(None,PersistentGenerationCache(tmp_path/"cache.json"),"us","U.S.",[source],previous=prior)==[]
+
+
+def test_new_candidates_precede_yesterdays_reports(tmp_path,monkeypatch):
+    from datetime import datetime,timedelta,timezone
+    from email.utils import format_datetime
+    from plain_engine import incremental_edition as inc
+    from plain_engine.generation_cache import PersistentGenerationCache
+    now=datetime.now(timezone.utc)
+    rows=[{"title":f"Distinct source {i}","link":f"https://publisher{i}.example/story","published":format_datetime(now-timedelta(hours=40 if i<10 else 2)), "article_text":"evidence","source_quality":"full"} for i in range(12)]
+    def editor(client,key,label,sources,**kwargs):
+        assert sources[0]["title"] in {"Distinct source 10","Distinct source 11"}
+        assert len(sources)<=8
+        return {"hero":{"source_index":1},"cards":[],"rejected":[]}
+    monkeypatch.setattr(inc,"run_assignment_editor",editor)
+    selected=inc.select_incremental_sources(None,PersistentGenerationCache(tmp_path/"cache.json"),"us","U.S.",rows)
+    assert selected[0]["title"] in {"Distinct source 10","Distinct source 11"}
