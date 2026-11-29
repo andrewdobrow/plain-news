@@ -3908,6 +3908,15 @@ def main():
     def card_to_dict(c):return {k:c.get(k,"" if k!="urgency_score" else 0) for k in ("headline","teaser","body","published","cat_label","urgency_score","story_id","event_key")}
     app_data={"updated":now_et(),"market":{"live":market_live,"sp500":market_data.get("sp500") if market_data else None,"dow":market_data.get("dow") if market_data else None,"nasdaq":market_data.get("nasdaq") if market_data else None,"oil":market_data.get("oil") if market_data else None},"front_page":{"hero":{"headline":top_cat["hero"].get("headline",""),"teaser":top_cat["hero"].get("teaser",""),"body":top_cat["hero"].get("body",""),"image_url":top_cat["hero"].get("image_url",""),"image_credit":top_cat["hero"].get("image_credit",""),"published":top_cat["hero"].get("published",""),"cat_label":top_cat["category_label"],"urgency_score":top_cat["hero"].get("urgency_score",0),"story_id":top_cat["hero"].get("story_id",""),"event_key":top_cat["hero"].get("event_key","")},"cards":[card_to_dict(c) for c in all_cards[:6]]},"categories":[{"key":cat["category_key"],"label":cat["category_label"],"hero":{"headline":cat["hero"].get("headline",""),"teaser":cat["hero"].get("teaser",""),"body":cat["hero"].get("body",""),"image_url":cat["hero"].get("image_url",""),"image_credit":cat["hero"].get("image_credit",""),"published":("Earlier coverage · " if cat["hero"].get("_rolling_earlier") else "")+cat["hero"].get("published",""),"urgency_score":cat["hero"].get("urgency_score",0),"story_id":cat["hero"].get("story_id",""),"event_key":cat["hero"].get("event_key","")},"cards":[{"headline":c.get("headline",""),"teaser":c.get("teaser",""),"body":c.get("body",""),"published":("Earlier coverage · " if c.get("_rolling_earlier") else "")+c.get("published",""),"urgency_score":c.get("urgency_score",0),"story_id":c.get("story_id",""),"event_key":c.get("event_key","")} for c in cat.get("cards",[])[:CARDS_PER_CATEGORY]]} for cat in all_categories]}
     (OUTPUT_DIR/"data.json").write_text(json.dumps(app_data,ensure_ascii=False,indent=2),encoding="utf-8")
+    # Capture the final app-facing placement, not preliminary assignments.
+    # Reporting is observational; never cause paid generation to be discarded.
+    try:
+        from scripts.build_edition_report import write_edition_report
+        write_edition_report(app_data, categories=all_categories, top_cat=top_cat,
+            archive=final_archive, generated_at=datetime.now(timezone.utc),
+            destination=OUTPUT_DIR/"data/current-edition-report.md")
+    except Exception as exc:
+        print(f"  Edition report warning: {exc}")
     # Retain the last published inventory until successfully replaced, not
     # until an arbitrary cache TTL elapses. No newly written copy is required.
     cache.put("previous_edition","published",all_categories)

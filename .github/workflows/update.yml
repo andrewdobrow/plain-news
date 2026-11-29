@@ -118,21 +118,6 @@ jobs:
             section-availability-report.json
             archive.json
 
-      - name: Build newsroom review snapshot
-        if: success()
-        continue-on-error: true
-        run: python scripts/build_newsroom_preview.py
-
-      - name: Upload newsroom review snapshot
-        if: success()
-        continue-on-error: true
-        uses: actions/upload-artifact@v4
-        with:
-          name: newsroom-preview
-          path: newsroom-preview.zip
-          retention-days: 3
-          if-no-files-found: error
-
       - name: Remove transient Python artifacts
         if: always()
         run: |
@@ -157,3 +142,13 @@ jobs:
           git diff --staged --quiet || git commit -m "Update: $(date -u '+%b %d %Y %H:%M UTC')"
           git pull --rebase
           git push
+
+      - name: Upload published edition report
+        if: success()
+        continue-on-error: true
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-edition-report
+          path: data/current-edition-report.md
+          retention-days: 14
+          if-no-files-found: warn
