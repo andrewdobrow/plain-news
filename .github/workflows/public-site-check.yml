@@ -1,0 +1,31 @@
+name: Public app site verification
+on:
+  pull_request:
+    paths:
+      - '_config.yml'
+      - 'index.html'
+      - 'about.html'
+      - 'privacy.html'
+      - 'terms.html'
+      - 'public-*.html'
+      - 'public-*.xml'
+      - '404.html'
+      - 'robots.txt'
+      - 'scripts/check_public_site.py'
+      - '.github/workflows/public-site-check.yml'
+  workflow_dispatch: {}
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python scripts/check_public_site.py _site
