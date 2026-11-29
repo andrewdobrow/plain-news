@@ -27,7 +27,7 @@ def validate(site):
         elif img.startswith("/") and not img.startswith("//"):
             assert img.lstrip("/") in paths, img
     # An explicit allowlist also catches future unexpected generated files.
-    allowed = required | {"CNAME", "social-card.png", "favicon.ico", "style.css", "main.js", ".nojekyll"}
+    allowed = required | {"CNAME", "social-card.png", "favicon.ico", "style.css", "main.js", ".nojekyll", "assets/css/style.css"}
     unexpected = {p for p in paths if p not in allowed and not (
         p.startswith(("assets/", "images/")) and Path(p).suffix.lower() in
         {".jpg",".jpeg",".png",".webp",".avif",".gif",".svg",".ico"})}

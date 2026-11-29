@@ -1,3 +1,5 @@
+include:
+  - data.json
 # GitHub Pages publishes only the public app-facing surface.
 # The original newsroom files remain in the repository for the editorial engine.
 # DO NOT publish the repository root via a no-Jekyll build.
@@ -16,7 +18,7 @@ exclude:
   - "plain_engine"
   - "scripts"
   - "tests"
-  - "data"
+  - "data/*"
   - "cleanup_archive.py"
   - "*.py"
   - "*.md"

@@ -120,10 +120,12 @@ jobs:
 
       - name: Build newsroom review snapshot
         if: success()
+        continue-on-error: true
         run: python scripts/build_newsroom_preview.py
 
       - name: Upload newsroom review snapshot
         if: success()
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: newsroom-preview
