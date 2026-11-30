@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T13:08:11.212556+00:00",
+  "generated_at": "2026-11-30T23:06:48.348875+00:00",
   "mode": "enforce",
   "items": [
     {
@@ -8,8 +8,8 @@
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000802",
-      "event_key": "unknown-event-ac867e2dc1",
+      "story_id": "story_000816",
+      "event_key": "death-alaska",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -17,244 +17,125 @@
       ],
       "relationship": "new_story",
       "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "unknown",
-      "source_trust": 55,
-      "new_facts": [],
-      "canonical_title": "Fired women's basketball coach takes Title IX case to the Supreme Court",
-      "canonical_source": "abcnews.com",
-      "canonical_url": "https://abcnews.com/US/wireStory/womens-basketball-coach-fired-georgia-tech-takes-title-138527880",
-      "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "us",
-      "headline": "Supreme Court to hear former Georgia Tech coach’s Title IX firing case",
-      "link": "https://abcnews.com/US/wireStory/womens-basketball-coach-fired-georgia-tech-takes-title-138527880"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:0",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000803",
-      "event_key": "war-or-military-action-kansas",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.2399,
       "relationship_reason": "Created new story: conservative merge requirements were not met",
-      "source_class": "unknown",
-      "source_trust": 55,
-      "new_facts": [
-        "13 people killed"
-      ],
-      "canonical_title": "Fort Hood gunman goes to court in a last-minute bid to stop execution",
-      "canonical_source": "abcnews.com",
-      "canonical_url": "https://abcnews.com/US/wireStory/fort-hood-gunman-court-minute-bid-stop-us-138524725",
+      "source_class": "national_news",
+      "source_trust": 91,
+      "new_facts": [],
+      "canonical_title": "Flu is rising fast across the country, CDC reports",
+      "canonical_source": "nbcnews.com",
+      "canonical_url": "https://www.nbcnews.com/health/health-news/flu-cases-rising-2026-explained-rcna612041",
       "decision_trace": [
-        "Category: crime_public_safety",
-        "Facts overlap: 0.00",
-        "Locations overlap: 0.50",
-        "Agencies overlap: 0.00",
-        "Event types overlap: 1.00",
-        "Entities overlap: 0.00",
-        "Title support: 0.00",
-        "Event-key support: 0.75",
-        "Identity anchors: 2",
+        "No sufficiently supported match",
         "Threshold: 0.78"
       ],
-      "follow_up_candidate_story_id": "story_000246",
-      "follow_up_candidate_confidence": 0.61,
+      "follow_up_candidate_story_id": "story_000254",
+      "follow_up_candidate_confidence": 0.6,
       "follow_up_candidate_milestones": [
         "death"
       ],
       "follow_up_candidate_reason_codes": [
         "novel_milestone",
         "location_match",
-        "event_type_match",
         "entity_match",
-        "identity_anchor_qualified",
-        "agency_conflict"
+        "identity_anchor_qualified"
       ],
       "follow_up_candidate_trace": [
         "Follow-up candidate mode: observe_only",
-        "Candidate story: story_000246",
+        "Candidate story: story_000254",
         "Novel milestones: death",
         "Exact event-key anchor: False",
         "Facts overlap: 0.00",
-        "Title overlap: 0.10",
+        "Title overlap: 0.00",
         "Location match: True",
         "Agency match: False",
-        "Event type match: True",
+        "Event type match: False",
         "Entity match: True",
-        "Agency conflict: True",
+        "Agency conflict: False",
         "Event type conflict: False",
-        "Candidate confidence: 0.61"
+        "Candidate confidence: 0.60"
       ],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "us",
-      "headline": "Fort Hood gunman seeks to halt military’s first execution since 1961",
-      "link": "https://abcnews.com/US/wireStory/fort-hood-gunman-court-minute-bid-stop-us-138524725"
+      "headline": "Flu activity reaches high or very high levels in 16 states as hospitalizations rise",
+      "link": "https://www.nbcnews.com/health/health-news/flu-cases-rising-2026-explained-rcna612041"
     },
     {
       "mode": "enforce",
       "slot": "hero",
-      "action": "ignore",
-      "route": "skip",
-      "story_id": "story_000141",
-      "event_key": "election-florida",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "same_event",
-      "relationship_confidence": 1.0,
-      "relationship_reason": "Exact event key already belongs to this story",
-      "source_class": "international_news",
-      "source_trust": 91,
-      "new_facts": [],
-      "canonical_title": "Scoop: Republican midterms convention speakers revealed",
-      "canonical_source": "axios.com",
-      "canonical_url": "https://www.axios.com/2026/09/05/republican-convention-dallas-trump-midterms",
-      "decision_trace": [
-        "Relationship: same_event",
-        "Exact event-key mapping: true",
-        "No novel follow-up milestone: true",
-        "Confidence: 1.00"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "politics",
-      "headline": "Van Hollen says he has more than 15 votes, short of 28 needed to defeat Schumer",
-      "link": "https://www.theguardian.com/us-news/live/2026/nov/30/donald-trump-nvidia-jensen-huang-republicans-democrats-senate-majority-leader-latest-news-updates"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:0",
-      "action": "ignore",
-      "route": "skip",
-      "story_id": "story_000735",
-      "event_key": "shooting-florida",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "same_event",
-      "relationship_confidence": 1.0,
-      "relationship_reason": "Exact event key already belongs to this story",
-      "source_class": "international_news",
-      "source_trust": 91,
-      "new_facts": [],
-      "canonical_title": "Gayle King’s Son-in-Law Virgil Miller Dies at 45",
-      "canonical_source": "variety.com",
-      "canonical_url": "https://variety.com/2026/tv/news/gayle-king-son-in-law-virgil-miller-dead-1236959774/",
-      "decision_trace": [
-        "Relationship: same_event",
-        "Exact event-key mapping: true",
-        "No novel follow-up milestone: true",
-        "Confidence: 1.00"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "politics",
-      "headline": "House report alleges CIA concealed intelligence on Lee Harvey Oswald",
-      "link": "https://www.theguardian.com/us-news/2026/nov/30/jfk-cia-lee-harvey-oswald-cover-up-report"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:1",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000804",
-      "event_key": "election-virginia",
+      "story_id": "story_000817",
+      "event_key": "election-kansas",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
         "Candidate passed deterministic editorial eligibility rules"
       ],
       "relationship": "new_story",
-      "relationship_confidence": 0.281539,
+      "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: conservative merge requirements were not met",
-      "source_class": "unknown",
-      "source_trust": 55,
-      "new_facts": [
-        "21-year-old"
-      ],
-      "canonical_title": "EXCLUSIVE: Trump’s DC crime crackdown tops 20,000 arrests as more Americans say capital is safe",
-      "canonical_source": "foxnews.com",
-      "canonical_url": "https://www.foxnews.com/politics/trumps-dc-crime-crackdown-tops-20000-arrests-more-americans-say-capital-safe",
+      "source_class": "international_news",
+      "source_trust": 91,
+      "new_facts": [],
+      "canonical_title": "Van Hollen says he wants to reform ‘anti-democratic’ filibuster as Senate Democrats prepare to elect majority leader – live",
+      "canonical_source": "theguardian.com",
+      "canonical_url": "https://www.theguardian.com/us-news/live/2026/nov/30/donald-trump-nvidia-jensen-huang-republicans-democrats-senate-majority-leader-latest-news-updates",
       "decision_trace": [
-        "Category: crime_public_safety",
-        "Facts overlap: 0.00",
-        "Locations overlap: 0.25",
-        "Agencies overlap: 0.50",
-        "Event types overlap: 1.00",
-        "Entities overlap: 0.03",
-        "Title support: 0.12",
-        "Event-key support: 0.50",
-        "Identity anchors: 4",
+        "No sufficiently supported match",
         "Threshold: 0.78"
       ],
-      "follow_up_candidate_story_id": "story_000744",
-      "follow_up_candidate_confidence": 0.7925,
-      "follow_up_candidate_milestones": [
-        "arrest"
-      ],
-      "follow_up_candidate_reason_codes": [
-        "novel_milestone",
-        "location_match",
-        "agency_match",
-        "event_type_match",
-        "entity_match",
-        "identity_anchor_qualified"
-      ],
-      "follow_up_candidate_trace": [
-        "Follow-up candidate mode: observe_only",
-        "Candidate story: story_000744",
-        "Novel milestones: arrest",
-        "Exact event-key anchor: False",
-        "Facts overlap: 0.00",
-        "Title overlap: 0.12",
-        "Location match: True",
-        "Agency match: True",
-        "Event type match: True",
-        "Entity match: True",
-        "Agency conflict: False",
-        "Event type conflict: False",
-        "Candidate confidence: 0.79"
-      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "politics",
-      "headline": "White House says Trump’s Washington operation surpassed 20,000 arrests",
-      "link": "https://www.foxnews.com/politics/trumps-dc-crime-crackdown-tops-20000-arrests-more-americans-say-capital-safe"
+      "headline": "Van Hollen backs filibuster changes ahead of Senate Democratic leadership vote",
+      "link": "https://www.theguardian.com/us-news/live/2026/nov/30/donald-trump-nvidia-jensen-huang-republicans-democrats-senate-majority-leader-latest-news-updates"
     },
     {
       "mode": "enforce",
       "slot": "hero",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000818",
+      "event_key": "named-person-death:the-ebola",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: conservative merge requirements were not met",
+      "source_class": "national_news",
+      "source_trust": 94,
+      "new_facts": [],
+      "canonical_title": "Ebola death toll in Congo exceeds 6,000 as attacks disrupt health response",
+      "canonical_source": "pbs.org",
+      "canonical_url": "https://www.pbs.org/newshour/world/ebola-death-toll-in-congo-exceeds-6000-as-attacks-disrupt-health-response",
+      "decision_trace": [
+        "No sufficiently supported match",
+        "Threshold: 0.78"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "world",
+      "headline": "Congo reports more than 6,000 Ebola deaths as attacks disrupt health response",
+      "link": "https://www.pbs.org/newshour/world/ebola-death-toll-in-congo-exceeds-6000-as-attacks-disrupt-health-response"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:0",
       "action": "ignore",
       "route": "skip",
-      "story_id": "story_000800",
-      "event_key": "war-or-military-action-washington",
+      "story_id": "story_000064",
+      "event_key": "election-washington",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -264,11 +145,11 @@
       "relationship_confidence": 1.0,
       "relationship_reason": "Exact event key already belongs to this story",
       "source_class": "national_news",
-      "source_trust": 91,
+      "source_trust": 94,
       "new_facts": [],
-      "canonical_title": "US envoys meet Putin in Moscow for Ukraine talks",
-      "canonical_source": "bbc.co.uk",
-      "canonical_url": "https://www.bbc.co.uk/news/articles/cx2zqp46g8eo?at_medium=RSS&at_campaign=rss",
+      "canonical_title": "Trump brushes off accusations of Russian sabotage against NATO allies",
+      "canonical_source": "politico.com",
+      "canonical_url": "https://www.politico.com/news/2026/09/04/trump-russia-nato-espionage-allegations-01066120",
       "decision_trace": [
         "Relationship: same_event",
         "Exact event-key mapping: true",
@@ -282,16 +163,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "world",
-      "headline": "Israel approves limited multinational force for Gaza under U.S.-backed plan",
-      "link": "https://www.cbsnews.com/news/israel-gaza-trump-peace-deal-initial-pilot-international-peacekeeping-force/"
+      "headline": "Spain’s election brings Vox close to government",
+      "link": "https://www.pbs.org/newshour/world/far-right-leaders-across-europe-cheer-results-of-spains-election-and-look-ahead-to-2027-elections"
     },
     {
       "mode": "enforce",
-      "slot": "card:0",
+      "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000805",
-      "event_key": "election-384101ca9d",
+      "story_id": "story_000819",
+      "event_key": "unknown-event-245e02828f",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -300,49 +181,12 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "international_news",
+      "source_class": "national_news",
       "source_trust": 91,
-      "new_facts": [
-        "65-year-old"
-      ],
-      "canonical_title": "Pedro Sánchez resigns as leader of Spain’s Socialist party after election defeat – Europe live",
-      "canonical_source": "theguardian.com",
-      "canonical_url": "https://www.theguardian.com/world/live/2026/nov/30/spain-conservative-far-right-alberto-nunez-feijoo-vox-pedro-sanchez-europe-latest-news",
-      "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "world",
-      "headline": "Pedro Sánchez resigns as party leader after Spain election defeat",
-      "link": "https://www.theguardian.com/world/live/2026/nov/30/spain-conservative-far-right-alberto-nunez-feijoo-vox-pedro-sanchez-europe-latest-news"
-    },
-    {
-      "mode": "enforce",
-      "slot": "hero",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000806",
-      "event_key": "unknown-event-16ec6fd049",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "unknown",
-      "source_trust": 55,
       "new_facts": [],
-      "canonical_title": "World's biggest producer Congo suspends export of cobalt critical for batteries",
-      "canonical_source": "abcnews.com",
-      "canonical_url": "https://abcnews.com/Business/wireStory/worlds-biggest-producer-congo-suspends-export-cobalt-critical-138526418",
+      "canonical_title": "Nvidia expands chip export controls to curb smuggling",
+      "canonical_source": "cbsnews.com",
+      "canonical_url": "https://www.cbsnews.com/news/nvidia-expands-chip-export-controls-tracking/",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -354,16 +198,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "business",
-      "headline": "Congo suspends cobalt exports from all mining operations to support global prices",
-      "link": "https://abcnews.com/Business/wireStory/worlds-biggest-producer-congo-suspends-export-cobalt-critical-138526418"
+      "headline": "Nvidia tightens chip export safeguards ahead of congressional questions on China",
+      "link": "https://www.cbsnews.com/news/nvidia-expands-chip-export-controls-tracking/"
     },
     {
       "mode": "enforce",
       "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000807",
-      "event_key": "unknown-event-812e72561a",
+      "story_id": "story_000820",
+      "event_key": "unknown-event-8d19820d42",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -375,9 +219,9 @@
       "source_class": "unknown",
       "source_trust": 55,
       "new_facts": [],
-      "canonical_title": "China manufacturing contracts as weak domestic spending offsets export demand",
+      "canonical_title": "Trump administration issues new warning to US companies about risks in China",
       "canonical_source": "abcnews.com",
-      "canonical_url": "https://abcnews.com/Business/wireStory/china-manufacturing-contracts-weak-domestic-spending-offsets-export-138525654",
+      "canonical_url": "https://abcnews.com/Business/wireStory/trump-administration-issues-new-warning-us-companies-risks-138542759",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -389,16 +233,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "business",
-      "headline": "China’s factory activity shrinks for second straight month",
-      "link": "https://abcnews.com/Business/wireStory/china-manufacturing-contracts-weak-domestic-spending-offsets-export-138525654"
+      "headline": "U.S. warns companies of growing legal risks in China",
+      "link": "https://abcnews.com/Business/wireStory/trump-administration-issues-new-warning-us-companies-risks-138542759"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000808",
-      "event_key": "traffic-crash-north-carolina-a835e31dea",
+      "story_id": "story_000821",
+      "event_key": "unknown-event-7e7336dd5a",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -407,12 +251,12 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "unknown",
-      "source_trust": 55,
+      "source_class": "technology_news",
+      "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "This bullet-stopping metal foam could make cars dramatically safer",
-      "canonical_source": "sciencedaily.com",
-      "canonical_url": "https://www.sciencedaily.com/releases/2026/11/261130004225.htm",
+      "canonical_title": "China’s new export rules may block US access to robotics hardware",
+      "canonical_source": "arstechnica.com",
+      "canonical_url": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -424,16 +268,53 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "tech",
-      "headline": "Metal foam could improve car crash protection, simulations suggest",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261130004225.htm"
+      "headline": "China announces robotics export limits that could affect U.S. companies",
+      "link": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/"
     },
     {
       "mode": "enforce",
-      "slot": "hero",
+      "slot": "card:0",
+      "action": "ignore",
+      "route": "skip",
+      "story_id": "story_000819",
+      "event_key": "unknown-event-245e02828f",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "same_event",
+      "relationship_confidence": 1.0,
+      "relationship_reason": "Exact event key already belongs to this story",
+      "source_class": "national_news",
+      "source_trust": 91,
+      "new_facts": [],
+      "canonical_title": "Nvidia expands chip export controls to curb smuggling",
+      "canonical_source": "cbsnews.com",
+      "canonical_url": "https://www.cbsnews.com/news/nvidia-expands-chip-export-controls-tracking/",
+      "decision_trace": [
+        "Relationship: same_event",
+        "Exact event-key mapping: true",
+        "No novel follow-up milestone: true",
+        "Confidence: 1.00"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "tech",
+      "headline": "Nvidia tightens chip export safeguards and tracking",
+      "link": "https://www.cbsnews.com/news/nvidia-expands-chip-export-controls-tracking/"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:1",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000809",
-      "event_key": "unknown-event-ca8229e67a",
+      "story_id": "story_000822",
+      "event_key": "unknown-event-d1fa14c4b3",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -442,12 +323,49 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "sports_news",
-      "source_trust": 89,
+      "source_class": "national_news",
+      "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "Deshaun Watson injury: Browns quarterback suffered 'significant' knee injury",
-      "canonical_source": "cbssports.com",
-      "canonical_url": "https://www.cbssports.com/nfl/news/deshaun-watson-injury-browns-quarterback-carted-off-leg-raiders/",
+      "canonical_title": "Amazon is adding AI-agent docs, sheets and slides tools",
+      "canonical_source": "cbsnews.com",
+      "canonical_url": "https://www.cbsnews.com/news/aws-quick-docs-sheets-slides-tools/",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "tech",
+      "headline": "Amazon unveils AI document, spreadsheet and presentation tools",
+      "link": "https://www.cbsnews.com/news/aws-quick-docs-sheets-slides-tools/"
+    },
+    {
+      "mode": "enforce",
+      "slot": "hero",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000823",
+      "event_key": "unknown-event-a1257ab325",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "international_news",
+      "source_trust": 94,
+      "new_facts": [
+        "31-year-old"
+      ],
+      "canonical_title": "Browns quarterback Watson's season ended by injury",
+      "canonical_source": "bbc.co.uk",
+      "canonical_url": "https://www.bbc.co.uk/sport/american-football/articles/c5gm3xepg2x2o?at_medium=RSS&at_campaign=rss",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -459,16 +377,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "sports",
-      "headline": "Deshaun Watson suffered significant knee injury in Browns’ loss to Raiders",
-      "link": "https://www.cbssports.com/nfl/news/deshaun-watson-injury-browns-quarterback-carted-off-leg-raiders/"
+      "headline": "Browns quarterback Deshaun Watson out for season with knee fracture and ligament damage",
+      "link": "https://www.bbc.co.uk/sport/american-football/articles/c5gm3xepg2x2o?at_medium=RSS&at_campaign=rss"
     },
     {
       "mode": "enforce",
       "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000810",
-      "event_key": "election-da1ea44bce",
+      "story_id": "story_000824",
+      "event_key": "unknown-event-2960205cbb",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -480,9 +398,9 @@
       "source_class": "sports_news",
       "source_trust": 89,
       "new_facts": [],
-      "canonical_title": "Fantasy Baseball Offseason Tracker: Padres go big with Seiya Suzuki, Michael King, Ty France and two others",
+      "canonical_title": "Oklahoma names Jason Witten full-time OC after Sooners' late-season turnaround",
       "canonical_source": "cbssports.com",
-      "canonical_url": "https://www.cbssports.com/fantasy/baseball/news/fantasy-baseball-offseason-tracker-padres-go-big-with-seiya-suzuki-michael-king-ty-france-and-two-others/",
+      "canonical_url": "https://www.cbssports.com/college-football/news/oklahoma-jason-witten-offensive-coordinator-full-time/",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -494,16 +412,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "sports",
-      "headline": "Michael King signs four-year, $108 million deal with Padres",
-      "link": "https://www.cbssports.com/fantasy/baseball/news/fantasy-baseball-offseason-tracker-padres-go-big-with-seiya-suzuki-michael-king-ty-france-and-two-others/"
+      "headline": "Oklahoma names Jason Witten permanent offensive coordinator",
+      "link": "https://www.cbssports.com/college-football/news/oklahoma-jason-witten-offensive-coordinator-full-time/"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000811",
-      "event_key": "unknown-event-6ed5f2ea98",
+      "story_id": "story_000825",
+      "event_key": "named-person-death:paul-mcguinness",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -511,16 +429,16 @@
       ],
       "relationship": "new_story",
       "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "unknown",
-      "source_trust": 55,
+      "relationship_reason": "Created new story: conservative merge requirements were not met",
+      "source_class": "international_news",
+      "source_trust": 94,
       "new_facts": [],
-      "canonical_title": "Trump Posts That He’s “Working On Legislation To Bring Back Film & TV To United States”",
-      "canonical_source": "deadline.com",
-      "canonical_url": "https://deadline.com/2026/11/trump-says-working-on-legislation-bring-back-film-tv-us-1237235220/",
+      "canonical_title": "Death of former manager Paul McGuinness an 'incalculable loss' - U2",
+      "canonical_source": "bbc.co.uk",
+      "canonical_url": "https://www.bbc.co.uk/news/articles/cjn50165p149o?at_medium=RSS&at_campaign=rss",
       "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
+        "No sufficiently supported match",
+        "Threshold: 0.78"
       ],
       "follow_up_candidate_story_id": "",
       "follow_up_candidate_confidence": 0.0,
@@ -529,16 +447,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "entertainment",
-      "headline": "Trump says he is working on legislation to bring film and TV production back to U.S.",
-      "link": "https://deadline.com/2026/11/trump-says-working-on-legislation-bring-back-film-tv-us-1237235220/"
+      "headline": "Paul McGuinness, who managed U2 for 35 years, dies at 75",
+      "link": "https://www.bbc.co.uk/news/articles/cjn50165p149o?at_medium=RSS&at_campaign=rss"
     },
     {
       "mode": "enforce",
       "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000812",
-      "event_key": "unknown-event-499b39fa42",
+      "story_id": "story_000826",
+      "event_key": "unknown-event-8df84fcd97",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -550,9 +468,9 @@
       "source_class": "unknown",
       "source_trust": 55,
       "new_facts": [],
-      "canonical_title": "Ian McKellen, Kate Winslet, Brian Cox & Other Stars Press UK Government To Stop “Industrial-Scale Theft Of Artistic Works” By AI Firms",
-      "canonical_source": "deadline.com",
-      "canonical_url": "https://deadline.com/2026/11/mckellen-winslet-cox-open-letter-ai-deepfakes-1237235219/",
+      "canonical_title": "Netflix Doubles Down on Anime With a Dedicated Hub on Home Screens Worldwide",
+      "canonical_source": "hollywoodreporter.com",
+      "canonical_url": "https://www.hollywoodreporter.com/tv/tv-news/netflix-anime-hub-worldwide-home-screens-1236764697/",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -564,12 +482,12 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "entertainment",
-      "headline": "Actors urge UK government to protect performers from AI replicas",
-      "link": "https://deadline.com/2026/11/mckellen-winslet-cox-open-letter-ai-deepfakes-1237235219/"
+      "headline": "Netflix launches worldwide anime hub as viewing triples",
+      "link": "https://www.hollywoodreporter.com/tv/tv-news/netflix-anime-hub-worldwide-home-screens-1236764697/"
     }
   ],
   "counts": {
-    "processed": 14,
+    "processed": 13,
     "rejected": 0,
     "same_category_duplicates": 0,
     "errors": 0
@@ -578,8 +496,8 @@
     "repair_version": 16,
     "changed": false,
     "status": "clean",
-    "active_stories_before": 763,
-    "active_stories_after": 763,
+    "active_stories_before": 774,
+    "active_stories_after": 774,
     "quarantined_story_count": 0,
     "quarantined_story_ids": [],
     "quarantine_reasons": {},
@@ -608,9 +526,9 @@
     "unified_incident_groups_resolved": 0,
     "unified_incident_story_records_removed": 0,
     "remaining_unified_incident_groups": 0,
-    "generated_at": "2026-11-30T13:08:14Z",
-    "quarantined_story_records_retained": 33,
-    "active_story_count": 777
+    "generated_at": "2026-11-30T23:06:51Z",
+    "quarantined_story_records_retained": 36,
+    "active_story_count": 788
   },
   "observability": {
     "engine": {
