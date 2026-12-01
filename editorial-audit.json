@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T23:06:48.348875+00:00",
+  "generated_at": "2026-12-01T13:07:44.240267+00:00",
   "mode": "enforce",
   "items": [
     {
@@ -8,8 +8,8 @@
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000816",
-      "event_key": "death-alaska",
+      "story_id": "story_000830",
+      "event_key": "unknown-event-19a81e2819",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -17,72 +17,90 @@
       ],
       "relationship": "new_story",
       "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: conservative merge requirements were not met",
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
       "source_class": "national_news",
       "source_trust": 91,
-      "new_facts": [],
-      "canonical_title": "Flu is rising fast across the country, CDC reports",
+      "new_facts": [
+        "83-year-old"
+      ],
+      "canonical_title": "Dispute over plane seized by Alaska for illicit beer shipment lands at Supreme Court",
       "canonical_source": "nbcnews.com",
-      "canonical_url": "https://www.nbcnews.com/health/health-news/flu-cases-rising-2026-explained-rcna612041",
+      "canonical_url": "https://www.nbcnews.com/politics/supreme-court/supreme-court-plane-seizure-alaska-beer-eighth-amendment-rcna610035",
       "decision_trace": [
-        "No sufficiently supported match",
-        "Threshold: 0.78"
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
       ],
-      "follow_up_candidate_story_id": "story_000254",
-      "follow_up_candidate_confidence": 0.6,
-      "follow_up_candidate_milestones": [
-        "death"
-      ],
-      "follow_up_candidate_reason_codes": [
-        "novel_milestone",
-        "location_match",
-        "entity_match",
-        "identity_anchor_qualified"
-      ],
-      "follow_up_candidate_trace": [
-        "Follow-up candidate mode: observe_only",
-        "Candidate story: story_000254",
-        "Novel milestones: death",
-        "Exact event-key anchor: False",
-        "Facts overlap: 0.00",
-        "Title overlap: 0.00",
-        "Location match: True",
-        "Agency match: False",
-        "Event type match: False",
-        "Entity match: True",
-        "Agency conflict: False",
-        "Event type conflict: False",
-        "Candidate confidence: 0.60"
-      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "us",
-      "headline": "Flu activity reaches high or very high levels in 16 states as hospitalizations rise",
-      "link": "https://www.nbcnews.com/health/health-news/flu-cases-rising-2026-explained-rcna612041"
+      "headline": "Supreme Court to consider Alaska’s seizure of $95,000 plane over beer shipment",
+      "link": "https://www.nbcnews.com/politics/supreme-court/supreme-court-plane-seizure-alaska-beer-eighth-amendment-rcna610035"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:0",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000831",
+      "event_key": "fire-arizona-81bdfcba5b",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "international_news",
+      "source_trust": 94,
+      "new_facts": [],
+      "canonical_title": "Los Angeles braces for 'life-threatening' storms and flash floods",
+      "canonical_source": "bbc.co.uk",
+      "canonical_url": "https://www.bbc.co.uk/news/articles/cvze760e47ddo?at_medium=RSS&at_campaign=rss",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "us",
+      "headline": "Southern California storm prompts evacuations amid flash-flood threat",
+      "link": "https://www.bbc.co.uk/news/articles/cvze760e47ddo?at_medium=RSS&at_campaign=rss"
     },
     {
       "mode": "enforce",
       "slot": "hero",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000817",
-      "event_key": "election-kansas",
+      "action": "ignore",
+      "route": "skip",
+      "story_id": "story_000746",
+      "event_key": "election-maine",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
         "Candidate passed deterministic editorial eligibility rules"
       ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: conservative merge requirements were not met",
-      "source_class": "international_news",
+      "relationship": "same_event",
+      "relationship_confidence": 1.0,
+      "relationship_reason": "Exact event key already belongs to this story",
+      "source_class": "national_news",
       "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "Van Hollen says he wants to reform ‘anti-democratic’ filibuster as Senate Democrats prepare to elect majority leader – live",
+      "canonical_title": "‘Abusive and insulting to Canadians’: campaign to oust US ambassador presented to parliament",
       "canonical_source": "theguardian.com",
-      "canonical_url": "https://www.theguardian.com/us-news/live/2026/nov/30/donald-trump-nvidia-jensen-huang-republicans-democrats-senate-majority-leader-latest-news-updates",
+      "canonical_url": "https://www.theguardian.com/world/2026/nov/27/pete-hoekstra-canada-us-ambassador-petition",
       "decision_trace": [
-        "No sufficiently supported match",
-        "Threshold: 0.78"
+        "Relationship: same_event",
+        "Exact event-key mapping: true",
+        "No novel follow-up milestone: true",
+        "Confidence: 1.00"
       ],
       "follow_up_candidate_story_id": "",
       "follow_up_candidate_confidence": 0.0,
@@ -91,16 +109,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "politics",
-      "headline": "Van Hollen backs filibuster changes ahead of Senate Democratic leadership vote",
-      "link": "https://www.theguardian.com/us-news/live/2026/nov/30/donald-trump-nvidia-jensen-huang-republicans-democrats-senate-majority-leader-latest-news-updates"
+      "headline": "Senate Democrats to choose leader as Van Hollen challenges Schumer",
+      "link": "https://www.cbsnews.com/news/senate-democrats-schumer-van-hollen-leadership-election/"
     },
     {
       "mode": "enforce",
-      "slot": "hero",
+      "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000818",
-      "event_key": "named-person-death:the-ebola",
+      "story_id": "story_000832",
+      "event_key": "war-or-military-action-baa39ff401",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -108,16 +126,16 @@
       ],
       "relationship": "new_story",
       "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: conservative merge requirements were not met",
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
       "source_class": "national_news",
-      "source_trust": 94,
+      "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "Ebola death toll in Congo exceeds 6,000 as attacks disrupt health response",
-      "canonical_source": "pbs.org",
-      "canonical_url": "https://www.pbs.org/newshour/world/ebola-death-toll-in-congo-exceeds-6000-as-attacks-disrupt-health-response",
+      "canonical_title": "U.S. military blows up alleged drug-smuggling boat, killing 6 people",
+      "canonical_source": "cbsnews.com",
+      "canonical_url": "https://www.cbsnews.com/news/us-military-blows-up-alleged-drug-boat-caribbean-6-killed/",
       "decision_trace": [
-        "No sufficiently supported match",
-        "Threshold: 0.78"
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
       ],
       "follow_up_candidate_story_id": "",
       "follow_up_candidate_confidence": 0.0,
@@ -125,15 +143,50 @@
       "follow_up_candidate_reason_codes": [],
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
-      "category_key": "world",
-      "headline": "Congo reports more than 6,000 Ebola deaths as attacks disrupt health response",
-      "link": "https://www.pbs.org/newshour/world/ebola-death-toll-in-congo-exceeds-6000-as-attacks-disrupt-health-response"
+      "category_key": "politics",
+      "headline": "U.S. military says Caribbean boat strike killed six",
+      "link": "https://www.cbsnews.com/news/us-military-blows-up-alleged-drug-boat-caribbean-6-killed/"
     },
     {
       "mode": "enforce",
-      "slot": "card:0",
-      "action": "ignore",
-      "route": "skip",
+      "slot": "card:1",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000833",
+      "event_key": "unknown-event-dfbf76d4e0",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "international_news",
+      "source_trust": 91,
+      "new_facts": [],
+      "canonical_title": "Jensen Huang faces questioning by House leaders over affair with alleged Chinese spy",
+      "canonical_source": "theguardian.com",
+      "canonical_url": "https://www.theguardian.com/technology/2026/dec/01/jensen-huang-house-questioning-over-chinese-spy-affair",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "politics",
+      "headline": "House panels to question Nvidia CEO over China chip access",
+      "link": "https://www.theguardian.com/technology/2026/dec/01/jensen-huang-house-questioning-over-chinese-spy-affair"
+    },
+    {
+      "mode": "enforce",
+      "slot": "hero",
+      "action": "update_existing",
+      "route": "update_existing",
       "story_id": "story_000064",
       "event_key": "election-washington",
       "eligible": true,
@@ -145,8 +198,10 @@
       "relationship_confidence": 1.0,
       "relationship_reason": "Exact event key already belongs to this story",
       "source_class": "national_news",
-      "source_trust": 94,
-      "new_facts": [],
+      "source_trust": 91,
+      "new_facts": [
+        "no injuries reported"
+      ],
       "canonical_title": "Trump brushes off accusations of Russian sabotage against NATO allies",
       "canonical_source": "politico.com",
       "canonical_url": "https://www.politico.com/news/2026/09/04/trump-russia-nato-espionage-allegations-01066120",
@@ -163,16 +218,86 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "world",
-      "headline": "Spain’s election brings Vox close to government",
-      "link": "https://www.pbs.org/newshour/world/far-right-leaders-across-europe-cheer-results-of-spains-election-and-look-ahead-to-2027-elections"
+      "headline": "U.N. alleges war crimes by Israel and Hezbollah, possible crimes against humanity by Israel",
+      "link": "https://www.cbsnews.com/live-updates/iran-war-us-trump-strikes-economy/"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:0",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000834",
+      "event_key": "war-or-military-action-abb4f66062",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "international_news",
+      "source_trust": 91,
+      "new_facts": [],
+      "canonical_title": "Houthi strike on Saudi Arabia reportedly kills 60 Yemeni soldiers",
+      "canonical_source": "theguardian.com",
+      "canonical_url": "https://www.theguardian.com/world/2026/dec/01/houthi-strike-saudi-arabia-reportedly-kills-yemeni-soldiers",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "world",
+      "headline": "Houthi missile strike reportedly kills 60 Yemeni soldiers in Saudi Arabia",
+      "link": "https://www.theguardian.com/world/2026/dec/01/houthi-strike-saudi-arabia-reportedly-kills-yemeni-soldiers"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000819",
-      "event_key": "unknown-event-245e02828f",
+      "story_id": "story_000835",
+      "event_key": "unknown-event-b7d085ad29",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "international_news",
+      "source_trust": 91,
+      "new_facts": [],
+      "canonical_title": "California opens inquiry into private equity’s multibillion-dollar investment in youth sports",
+      "canonical_source": "theguardian.com",
+      "canonical_url": "https://www.theguardian.com/us-news/2026/nov/30/california-private-equity-youth-sports-investigation",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "business",
+      "headline": "California investigates whether private equity is raising youth sports costs",
+      "link": "https://www.theguardian.com/us-news/2026/nov/30/california-private-equity-youth-sports-investigation"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:0",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000836",
+      "event_key": "unknown-event-e17b1e1354",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -184,9 +309,9 @@
       "source_class": "national_news",
       "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "Nvidia expands chip export controls to curb smuggling",
+      "canonical_title": "WLFI drops over 50% as World Liberty Financial sells holdings",
       "canonical_source": "cbsnews.com",
-      "canonical_url": "https://www.cbsnews.com/news/nvidia-expands-chip-export-controls-tracking/",
+      "canonical_url": "https://www.cbsnews.com/news/wlfi-world-liberty-financial-usd1-crypto-downturn/",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -198,51 +323,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "business",
-      "headline": "Nvidia tightens chip export safeguards ahead of congressional questions on China",
-      "link": "https://www.cbsnews.com/news/nvidia-expands-chip-export-controls-tracking/"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:0",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000820",
-      "event_key": "unknown-event-8d19820d42",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "unknown",
-      "source_trust": 55,
-      "new_facts": [],
-      "canonical_title": "Trump administration issues new warning to US companies about risks in China",
-      "canonical_source": "abcnews.com",
-      "canonical_url": "https://abcnews.com/Business/wireStory/trump-administration-issues-new-warning-us-companies-risks-138542759",
-      "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "business",
-      "headline": "U.S. warns companies of growing legal risks in China",
-      "link": "https://abcnews.com/Business/wireStory/trump-administration-issues-new-warning-us-companies-risks-138542759"
+      "headline": "World Liberty Financial sells crypto to repay debt as WLFI slides",
+      "link": "https://www.cbsnews.com/news/wlfi-world-liberty-financial-usd1-crypto-downturn/"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000821",
-      "event_key": "unknown-event-7e7336dd5a",
+      "story_id": "story_000837",
+      "event_key": "unknown-event-0e72159a7e",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -252,11 +342,11 @@
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
       "source_class": "technology_news",
-      "source_trust": 91,
+      "source_trust": 89,
       "new_facts": [],
-      "canonical_title": "China’s new export rules may block US access to robotics hardware",
-      "canonical_source": "arstechnica.com",
-      "canonical_url": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/",
+      "canonical_title": "Valve cancels indie game showcase amid a deluge of AI slop",
+      "canonical_source": "theverge.com",
+      "canonical_url": "https://www.theverge.com/games/1047879/steam-next-fest-february-2027-canceled-ai-slop",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -268,53 +358,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "tech",
-      "headline": "China announces robotics export limits that could affect U.S. companies",
-      "link": "https://arstechnica.com/gadgets/2026/11/chinas-new-export-rules-may-block-us-access-to-robotics-hardware/"
+      "headline": "Valve cancels February 2027 Steam Next Fest as game submissions surge",
+      "link": "https://www.theverge.com/games/1047879/steam-next-fest-february-2027-canceled-ai-slop"
     },
     {
       "mode": "enforce",
-      "slot": "card:0",
-      "action": "ignore",
-      "route": "skip",
-      "story_id": "story_000819",
-      "event_key": "unknown-event-245e02828f",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "same_event",
-      "relationship_confidence": 1.0,
-      "relationship_reason": "Exact event key already belongs to this story",
-      "source_class": "national_news",
-      "source_trust": 91,
-      "new_facts": [],
-      "canonical_title": "Nvidia expands chip export controls to curb smuggling",
-      "canonical_source": "cbsnews.com",
-      "canonical_url": "https://www.cbsnews.com/news/nvidia-expands-chip-export-controls-tracking/",
-      "decision_trace": [
-        "Relationship: same_event",
-        "Exact event-key mapping: true",
-        "No novel follow-up milestone: true",
-        "Confidence: 1.00"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "tech",
-      "headline": "Nvidia tightens chip export safeguards and tracking",
-      "link": "https://www.cbsnews.com/news/nvidia-expands-chip-export-controls-tracking/"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:1",
+      "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000822",
-      "event_key": "unknown-event-d1fa14c4b3",
+      "story_id": "story_000838",
+      "event_key": "unknown-event-a4d4d3166c",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -323,12 +376,12 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "national_news",
+      "source_class": "international_news",
       "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "Amazon is adding AI-agent docs, sheets and slides tools",
-      "canonical_source": "cbsnews.com",
-      "canonical_url": "https://www.cbsnews.com/news/aws-quick-docs-sheets-slides-tools/",
+      "canonical_title": "Jason Wilcox leaves Manchester United after heavy criticism from fans",
+      "canonical_source": "theguardian.com",
+      "canonical_url": "https://www.theguardian.com/football/2026/dec/01/jason-wilcox-leaves-manchester-united-director-of-football-criticism",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -339,17 +392,17 @@
       "follow_up_candidate_reason_codes": [],
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
-      "category_key": "tech",
-      "headline": "Amazon unveils AI document, spreadsheet and presentation tools",
-      "link": "https://www.cbsnews.com/news/aws-quick-docs-sheets-slides-tools/"
+      "category_key": "sports",
+      "headline": "Jason Wilcox leaves Manchester United with club 19th in Premier League",
+      "link": "https://www.theguardian.com/football/2026/dec/01/jason-wilcox-leaves-manchester-united-director-of-football-criticism"
     },
     {
       "mode": "enforce",
-      "slot": "hero",
+      "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000823",
-      "event_key": "unknown-event-a1257ab325",
+      "story_id": "story_000839",
+      "event_key": "unknown-event-61eea51322",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -360,47 +413,10 @@
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
       "source_class": "international_news",
       "source_trust": 94,
-      "new_facts": [
-        "31-year-old"
-      ],
-      "canonical_title": "Browns quarterback Watson's season ended by injury",
-      "canonical_source": "bbc.co.uk",
-      "canonical_url": "https://www.bbc.co.uk/sport/american-football/articles/c5gm3xepg2x2o?at_medium=RSS&at_campaign=rss",
-      "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "sports",
-      "headline": "Browns quarterback Deshaun Watson out for season with knee fracture and ligament damage",
-      "link": "https://www.bbc.co.uk/sport/american-football/articles/c5gm3xepg2x2o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:0",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000824",
-      "event_key": "unknown-event-2960205cbb",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "sports_news",
-      "source_trust": 89,
       "new_facts": [],
-      "canonical_title": "Oklahoma names Jason Witten full-time OC after Sooners' late-season turnaround",
-      "canonical_source": "cbssports.com",
-      "canonical_url": "https://www.cbssports.com/college-football/news/oklahoma-jason-witten-offensive-coordinator-full-time/",
+      "canonical_title": "Injury replacements to remain in County Championship",
+      "canonical_source": "bbc.co.uk",
+      "canonical_url": "https://www.bbc.co.uk/sport/cricket/articles/c893rny7pxr9o?at_medium=RSS&at_campaign=rss",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -412,16 +428,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "sports",
-      "headline": "Oklahoma names Jason Witten permanent offensive coordinator",
-      "link": "https://www.cbssports.com/college-football/news/oklahoma-jason-witten-offensive-coordinator-full-time/"
+      "headline": "County Championship keeps expanded injury replacement rules",
+      "link": "https://www.bbc.co.uk/sport/cricket/articles/c893rny7pxr9o?at_medium=RSS&at_campaign=rss"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000825",
-      "event_key": "named-person-death:paul-mcguinness",
+      "story_id": "story_000840",
+      "event_key": "war-or-military-action-florida",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -430,12 +446,12 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: conservative merge requirements were not met",
-      "source_class": "international_news",
-      "source_trust": 94,
+      "source_class": "unknown",
+      "source_trust": 55,
       "new_facts": [],
-      "canonical_title": "Death of former manager Paul McGuinness an 'incalculable loss' - U2",
-      "canonical_source": "bbc.co.uk",
-      "canonical_url": "https://www.bbc.co.uk/news/articles/cjn50165p149o?at_medium=RSS&at_campaign=rss",
+      "canonical_title": "Willem Dafoe Named President of 2027 Berlin Film Festival Jury",
+      "canonical_source": "hollywoodreporter.com",
+      "canonical_url": "https://www.hollywoodreporter.com/movies/movie-news/willem-dafoe-president-2027-berlin-film-festival-jury-1236764700/",
       "decision_trace": [
         "No sufficiently supported match",
         "Threshold: 0.78"
@@ -447,16 +463,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "entertainment",
-      "headline": "Paul McGuinness, who managed U2 for 35 years, dies at 75",
-      "link": "https://www.bbc.co.uk/news/articles/cjn50165p149o?at_medium=RSS&at_campaign=rss"
+      "headline": "Willem Dafoe to lead 2027 Berlin Film Festival awards jury",
+      "link": "https://www.hollywoodreporter.com/movies/movie-news/willem-dafoe-president-2027-berlin-film-festival-jury-1236764700/"
     },
     {
       "mode": "enforce",
       "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000826",
-      "event_key": "unknown-event-8df84fcd97",
+      "story_id": "story_000841",
+      "event_key": "business-transaction-ebc2de3362",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -465,12 +481,12 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "unknown",
-      "source_trust": 55,
+      "source_class": "entertainment_news",
+      "source_trust": 90,
       "new_facts": [],
-      "canonical_title": "Netflix Doubles Down on Anime With a Dedicated Hub on Home Screens Worldwide",
-      "canonical_source": "hollywoodreporter.com",
-      "canonical_url": "https://www.hollywoodreporter.com/tv/tv-news/netflix-anime-hub-worldwide-home-screens-1236764697/",
+      "canonical_title": "Banijay Rights CEO Cathy Payne Talks U.S. Scripted Growth, Expanding ‘The Traitors’ and More Industry Consolidation Following All3Media Merger",
+      "canonical_source": "variety.com",
+      "canonical_url": "https://variety.com/2026/tv/global/banijay-rights-ceo-cathy-payne-u-s-scripted-growth-traitors-1236961787/",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -482,12 +498,12 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "entertainment",
-      "headline": "Netflix launches worldwide anime hub as viewing triples",
-      "link": "https://www.hollywoodreporter.com/tv/tv-news/netflix-anime-hub-worldwide-home-screens-1236764697/"
+      "headline": "Banijay targets U.S. scripted growth after All3Media merger",
+      "link": "https://variety.com/2026/tv/global/banijay-rights-ceo-cathy-payne-u-s-scripted-growth-traitors-1236961787/"
     }
   ],
   "counts": {
-    "processed": 13,
+    "processed": 14,
     "rejected": 0,
     "same_category_duplicates": 0,
     "errors": 0
@@ -496,8 +512,8 @@
     "repair_version": 16,
     "changed": false,
     "status": "clean",
-    "active_stories_before": 774,
-    "active_stories_after": 774,
+    "active_stories_before": 785,
+    "active_stories_after": 785,
     "quarantined_story_count": 0,
     "quarantined_story_ids": [],
     "quarantine_reasons": {},
@@ -522,13 +538,13 @@
     "timeline_coherence_new_story_ids": [],
     "remaining_timeline_coherence_violations": 0,
     "timeline_coherence_violation_story_ids": [],
-    "incident_anchor_to_story_count": 24,
+    "incident_anchor_to_story_count": 26,
     "unified_incident_groups_resolved": 0,
     "unified_incident_story_records_removed": 0,
     "remaining_unified_incident_groups": 0,
-    "generated_at": "2026-11-30T23:06:51Z",
-    "quarantined_story_records_retained": 36,
-    "active_story_count": 788
+    "generated_at": "2026-12-01T13:07:49Z",
+    "quarantined_story_records_retained": 39,
+    "active_story_count": 800
   },
   "observability": {
     "engine": {
