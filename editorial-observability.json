@@ -7,65 +7,40 @@
     "resolver_version": "3.0",
     "relationship_engine_version": "1.5"
   },
-  "generated_at": "2026-12-01T13:08:20Z",
+  "generated_at": "2026-12-01T23:07:29Z",
   "mode": "enforce",
   "publication_behavior_changed": false,
   "activation": {},
   "registry_path": "/home/runner/work/plain-news/plain-news/story-registry.json",
   "audit": {
-    "candidates_processed": 14,
+    "candidates_processed": 12,
     "routes": {
-      "generate_new": 12,
-      "skip": 1,
+      "generate_new": 9,
+      "skip": 2,
       "update_existing": 1
     },
     "eligibility": {
-      "publishable": 14
+      "publishable": 12
     },
     "source_classes": {
-      "entertainment_news": 1,
-      "international_news": 6,
-      "national_news": 5,
+      "national_news": 4,
+      "sports_news": 1,
       "technology_news": 1,
-      "unknown": 1
+      "unknown": 6
     },
     "rejected_count": 0,
     "rejected_examples": []
   },
   "relationships": {
     "counts": {
-      "new_story": 12,
-      "same_event": 2
+      "new_story": 9,
+      "same_event": 3
     },
     "examples": [
       {
-        "story_id": "story_000830",
-        "title": "Supreme Court to consider Alaska’s seizure of $95,000 plane over beer shipment",
-        "event_key": "unknown-event-19a81e2819",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000831",
-        "title": "Southern California storm prompts evacuations amid flash-flood threat",
-        "event_key": "fire-arizona-81bdfcba5b",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000746",
-        "title": "Senate Democrats to choose leader as Van Hollen challenges Schumer",
-        "event_key": "election-maine",
+        "story_id": "story_000582",
+        "title": "Chinese citizen indicted in U.S. case alleging intelligence gathering under think-tank cover",
+        "event_key": "arrest-california",
         "relationship": "same_event",
         "confidence": 1.0,
         "reason": "Exact event key already belongs to this story",
@@ -77,9 +52,9 @@
         ]
       },
       {
-        "story_id": "story_000832",
-        "title": "U.S. military says Caribbean boat strike killed six",
-        "event_key": "war-or-military-action-baa39ff401",
+        "story_id": "story_000847",
+        "title": "U.S. population could shrink in 2026 as immigration falls",
+        "event_key": "unknown-event-124dcbea8b",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -89,9 +64,9 @@
         ]
       },
       {
-        "story_id": "story_000833",
-        "title": "House panels to question Nvidia CEO over China chip access",
-        "event_key": "unknown-event-dfbf76d4e0",
+        "story_id": "story_000848",
+        "title": "House sends bipartisan energy-permitting overhaul to Trump in 249-176 vote",
+        "event_key": "unknown-event-ac639d6f90",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -101,9 +76,9 @@
         ]
       },
       {
-        "story_id": "story_000064",
-        "title": "U.N. alleges war crimes by Israel and Hezbollah, possible crimes against humanity by Israel",
-        "event_key": "election-washington",
+        "story_id": "story_000243",
+        "title": "Schumer defeats Van Hollen to lead incoming 56-seat Democratic Senate majority",
+        "event_key": "election-arizona",
         "relationship": "same_event",
         "confidence": 1.0,
         "reason": "Exact event key already belongs to this story",
@@ -115,81 +90,9 @@
         ]
       },
       {
-        "story_id": "story_000834",
-        "title": "Houthi missile strike reportedly kills 60 Yemeni soldiers in Saudi Arabia",
-        "event_key": "war-or-military-action-abb4f66062",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000835",
-        "title": "California investigates whether private equity is raising youth sports costs",
-        "event_key": "unknown-event-b7d085ad29",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000836",
-        "title": "World Liberty Financial sells crypto to repay debt as WLFI slides",
-        "event_key": "unknown-event-e17b1e1354",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000837",
-        "title": "Valve cancels February 2027 Steam Next Fest as game submissions surge",
-        "event_key": "unknown-event-0e72159a7e",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000838",
-        "title": "Jason Wilcox leaves Manchester United with club 19th in Premier League",
-        "event_key": "unknown-event-a4d4d3166c",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000839",
-        "title": "County Championship keeps expanded injury replacement rules",
-        "event_key": "unknown-event-61eea51322",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000840",
-        "title": "Willem Dafoe to lead 2027 Berlin Film Festival awards jury",
-        "event_key": "war-or-military-action-florida",
+        "story_id": "story_000849",
+        "title": "Senate Democrats weigh limits on Iran war spending",
+        "event_key": "war-or-military-action-illinois",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: conservative merge requirements were not met",
@@ -199,9 +102,95 @@
         ]
       },
       {
-        "story_id": "story_000841",
-        "title": "Banijay targets U.S. scripted growth after All3Media merger",
-        "event_key": "business-transaction-ebc2de3362",
+        "story_id": "story_000845",
+        "title": "Russian strikes kill six in Ukraine and damage British ambassador’s residence",
+        "event_key": "war-or-military-action-washington",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000850",
+        "title": "UN agency to end assistance for U.S. deportees in Cameroon",
+        "event_key": "unknown-event-848886e5f8",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000851",
+        "title": "U.S. job openings rose to 7.7 million in October, but hiring slowed",
+        "event_key": "fire-washington-9f9574f3e2",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000852",
+        "title": "Google to let users block AI training while keeping search history",
+        "event_key": "unknown-event-0da47853bf",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000853",
+        "title": "November technology outages caused $6.1 billion in U.S. losses, analysis estimates",
+        "event_key": "unknown-event-5b478d7cfe",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000854",
+        "title": "MLB owners expected to lock out players as labor deal nears expiration",
+        "event_key": "labor-action-e0bbd82288",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000855",
+        "title": "‘South Park’ returns to HBO Max, sharing streaming home with Paramount+",
+        "event_key": "business-transaction-16168ee816",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000851",
+        "title": "US job openings rose to 7.7M in October, most since 2024, but hiring remains subdued",
+        "event_key": "fire-washington-9f9574f3e2",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -287,9 +276,21 @@
         ]
       },
       {
-        "story_id": "story_000820",
-        "title": "Trump administration issues new warning to US companies about risks in China",
-        "event_key": "unknown-event-8d19820d42",
+        "story_id": "story_000849",
+        "title": "US Senate Dems in discussions over how to curb spending for Trump’s war in Iran",
+        "event_key": "war-or-military-action-illinois",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_000722",
+        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
+        "event_key": "natural-disaster-c0a1c10b48",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -301,35 +302,9 @@
     ],
     "decision_trace_examples": [
       {
-        "story_id": "story_000830",
-        "title": "Supreme Court to consider Alaska’s seizure of $95,000 plane over beer shipment",
-        "event_key": "unknown-event-19a81e2819",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000831",
-        "title": "Southern California storm prompts evacuations amid flash-flood threat",
-        "event_key": "fire-arizona-81bdfcba5b",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000746",
-        "title": "Senate Democrats to choose leader as Van Hollen challenges Schumer",
-        "event_key": "election-maine",
+        "story_id": "story_000582",
+        "title": "Chinese citizen indicted in U.S. case alleging intelligence gathering under think-tank cover",
+        "event_key": "arrest-california",
         "relationship": "same_event",
         "confidence": 1.0,
         "matched_existing": true,
@@ -342,9 +317,9 @@
         ]
       },
       {
-        "story_id": "story_000832",
-        "title": "U.S. military says Caribbean boat strike killed six",
-        "event_key": "war-or-military-action-baa39ff401",
+        "story_id": "story_000847",
+        "title": "U.S. population could shrink in 2026 as immigration falls",
+        "event_key": "unknown-event-124dcbea8b",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -355,9 +330,9 @@
         ]
       },
       {
-        "story_id": "story_000833",
-        "title": "House panels to question Nvidia CEO over China chip access",
-        "event_key": "unknown-event-dfbf76d4e0",
+        "story_id": "story_000848",
+        "title": "House sends bipartisan energy-permitting overhaul to Trump in 249-176 vote",
+        "event_key": "unknown-event-ac639d6f90",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -368,9 +343,9 @@
         ]
       },
       {
-        "story_id": "story_000064",
-        "title": "U.N. alleges war crimes by Israel and Hezbollah, possible crimes against humanity by Israel",
-        "event_key": "election-washington",
+        "story_id": "story_000243",
+        "title": "Schumer defeats Van Hollen to lead incoming 56-seat Democratic Senate majority",
+        "event_key": "election-arizona",
         "relationship": "same_event",
         "confidence": 1.0,
         "matched_existing": true,
@@ -383,87 +358,9 @@
         ]
       },
       {
-        "story_id": "story_000834",
-        "title": "Houthi missile strike reportedly kills 60 Yemeni soldiers in Saudi Arabia",
-        "event_key": "war-or-military-action-abb4f66062",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000835",
-        "title": "California investigates whether private equity is raising youth sports costs",
-        "event_key": "unknown-event-b7d085ad29",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000836",
-        "title": "World Liberty Financial sells crypto to repay debt as WLFI slides",
-        "event_key": "unknown-event-e17b1e1354",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000837",
-        "title": "Valve cancels February 2027 Steam Next Fest as game submissions surge",
-        "event_key": "unknown-event-0e72159a7e",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000838",
-        "title": "Jason Wilcox leaves Manchester United with club 19th in Premier League",
-        "event_key": "unknown-event-a4d4d3166c",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000839",
-        "title": "County Championship keeps expanded injury replacement rules",
-        "event_key": "unknown-event-61eea51322",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000840",
-        "title": "Willem Dafoe to lead 2027 Berlin Film Festival awards jury",
-        "event_key": "war-or-military-action-florida",
+        "story_id": "story_000849",
+        "title": "Senate Democrats weigh limits on Iran war spending",
+        "event_key": "war-or-military-action-illinois",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -474,9 +371,102 @@
         ]
       },
       {
-        "story_id": "story_000841",
-        "title": "Banijay targets U.S. scripted growth after All3Media merger",
-        "event_key": "business-transaction-ebc2de3362",
+        "story_id": "story_000845",
+        "title": "Russian strikes kill six in Ukraine and damage British ambassador’s residence",
+        "event_key": "war-or-military-action-washington",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000850",
+        "title": "UN agency to end assistance for U.S. deportees in Cameroon",
+        "event_key": "unknown-event-848886e5f8",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000851",
+        "title": "U.S. job openings rose to 7.7 million in October, but hiring slowed",
+        "event_key": "fire-washington-9f9574f3e2",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000852",
+        "title": "Google to let users block AI training while keeping search history",
+        "event_key": "unknown-event-0da47853bf",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000853",
+        "title": "November technology outages caused $6.1 billion in U.S. losses, analysis estimates",
+        "event_key": "unknown-event-5b478d7cfe",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000854",
+        "title": "MLB owners expected to lock out players as labor deal nears expiration",
+        "event_key": "labor-action-e0bbd82288",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000855",
+        "title": "‘South Park’ returns to HBO Max, sharing streaming home with Paramount+",
+        "event_key": "business-transaction-16168ee816",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000851",
+        "title": "US job openings rose to 7.7M in October, most since 2024, but hiring remains subdued",
+        "event_key": "fire-washington-9f9574f3e2",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -585,6 +575,19 @@
           "No novel follow-up milestone: true",
           "Confidence: 1.00"
         ]
+      },
+      {
+        "story_id": "story_000744",
+        "title": "Republicans rethink tariffs, giving Democrats an opening to challenge Trump",
+        "event_key": "election-arkansas",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
       }
     ]
   },
@@ -632,38 +635,40 @@
   },
   "audience_relevance": {
     "scopes": {
-      "global_major": 61,
+      "global_major": 62,
       "international": 50,
-      "unknown": 175,
+      "unknown": 177,
       "us_multistate": 41,
-      "us_national": 174,
+      "us_national": 181,
       "us_state_regional": 61
     },
-    "average_score": 81.23
+    "average_score": 81.39
   },
   "editorial_proximity": {
     "scopes": {
-      "global_major": 61,
+      "global_major": 62,
       "international": 50,
-      "unknown": 175,
+      "unknown": 177,
       "us_multistate": 41,
-      "us_national": 174,
+      "us_national": 181,
       "us_state_regional": 61
     },
-    "average_priority": 17.15
+    "average_priority": 17.39
   },
   "story_lifecycle": {
     "counts": {
-      "active": 505,
-      "ongoing": 57
+      "active": 501,
+      "archived": 1,
+      "breaking": 2,
+      "ongoing": 68
     }
   },
   "registry_health": {
     "repair_version": 16,
     "changed": false,
     "status": "clean",
-    "active_stories_before": 785,
-    "active_stories_after": 785,
+    "active_stories_before": 796,
+    "active_stories_after": 796,
     "quarantined_story_count": 0,
     "quarantined_story_ids": [],
     "quarantine_reasons": {},
@@ -692,35 +697,106 @@
     "unified_incident_groups_resolved": 0,
     "unified_incident_story_records_removed": 0,
     "remaining_unified_incident_groups": 0,
-    "generated_at": "2026-12-01T13:07:49Z",
-    "quarantined_story_records_retained": 39,
-    "active_story_count": 800
+    "generated_at": "2026-12-01T23:07:08Z",
+    "quarantined_story_records_retained": 43,
+    "active_story_count": 810
   },
   "stories": {
-    "total": 562,
+    "total": 572,
     "importance_levels": {
-      "breaking": 28,
+      "breaking": 30,
       "high": 66,
-      "normal": 174,
-      "low": 294,
+      "normal": 179,
+      "low": 297,
       "archived": 0
     },
-    "average_importance": 27.52,
+    "average_importance": 27.76,
     "top": [
+      {
+        "story_id": "story_000851",
+        "title": "US job openings rose to 7.7M in October, most since 2024, but hiring remains subdued",
+        "score": 100,
+        "editorial_priority": 96,
+        "editorial_score": 96,
+        "score_breakdown": {
+          "score": 96,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 8.55
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "macroeconomy",
+            "label": "Broad economic consequence",
+            "points": 28
+          },
+          {
+            "code": "business_tech",
+            "label": "Major business/technology development",
+            "points": 18
+          },
+          {
+            "code": "public_safety",
+            "label": "Public-safety event",
+            "points": 10
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "Washington"
+          ],
+          "places": [
+            "Washington"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "breaking",
+          "reason": "Breaking importance with a current or undated update",
+          "last_updated": "2026-12-01T14:34:09+00:00",
+          "hours_since_update": 8.55,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
       {
         "story_id": "story_000817",
         "title": "Van Hollen says he wants to reform ‘anti-democratic’ filibuster as Senate Democrats prepare to elect majority leader – live",
         "score": 100,
-        "editorial_priority": 100,
-        "editorial_score": 100,
+        "editorial_priority": 95,
+        "editorial_score": 95,
         "score_breakdown": {
-          "score": 100,
+          "score": 95,
           "importance": 100,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
+          "freshness_multiplier": 0.85,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 14.37
+          "age_hours": 24.36
         },
         "level": "breaking",
         "importance_reasons": [
@@ -788,7 +864,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-11-30T22:45:39+00:00",
-          "hours_since_update": 14.37,
+          "hours_since_update": 24.36,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -806,7 +882,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 34.02
+          "age_hours": 44.0
         },
         "level": "breaking",
         "importance_reasons": [
@@ -863,7 +939,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-11-30T03:07:05+00:00",
-          "hours_since_update": 34.02,
+          "hours_since_update": 44.0,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -881,7 +957,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 31.12
+          "age_hours": 41.11
         },
         "level": "breaking",
         "importance_reasons": [
@@ -943,7 +1019,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-11-30T06:00:47+00:00",
-          "hours_since_update": 31.12,
+          "hours_since_update": 41.11,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -961,7 +1037,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 97.27
+          "age_hours": 107.26
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1020,7 +1096,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-27T11:51:50+00:00",
-          "hours_since_update": 97.27,
+          "hours_since_update": 107.26,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1038,7 +1114,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 87.73
+          "age_hours": 97.72
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1105,14 +1181,14 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-27T21:24:10+00:00",
-          "hours_since_update": 87.73,
+          "hours_since_update": 97.72,
           "event_count": 1,
           "timeline_entries": 1
         }
       },
       {
-        "story_id": "story_000820",
-        "title": "Trump administration issues new warning to US companies about risks in China",
+        "story_id": "story_000849",
+        "title": "US Senate Dems in discussions over how to curb spending for Trump’s war in Iran",
         "score": 82,
         "editorial_priority": 79,
         "editorial_score": 79,
@@ -1123,7 +1199,143 @@
           "freshness_multiplier": 0.95,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 21.03
+          "age_hours": 6.4
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "South Dakota",
+            "Washington",
+            "Illinois",
+            "Virginia",
+            "Maine"
+          ],
+          "places": [
+            "South Dakota",
+            "Washington",
+            "Illinois",
+            "Virginia",
+            "Maine"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "breaking",
+          "reason": "Breaking importance with a current or undated update",
+          "last_updated": "2026-12-01T16:43:14+00:00",
+          "hours_since_update": 6.4,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000722",
+        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
+        "score": 92,
+        "editorial_priority": 73,
+        "editorial_score": 73,
+        "score_breakdown": {
+          "score": 73,
+          "importance": 92,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.7,
+          "source_multiplier": 1.132,
+          "source_trust": 94,
+          "age_hours": 96.94
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "major_disaster",
+            "label": "Major disaster or emergency",
+            "points": 30
+          },
+          {
+            "code": "court_action",
+            "label": "Significant court/criminal-justice action",
+            "points": 15
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "ongoing",
+          "reason": "Story is older than 48 hours but remains within the active news window",
+          "last_updated": "2026-11-27T22:10:46+00:00",
+          "hours_since_update": 96.94,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000820",
+        "title": "Trump administration issues new warning to US companies about risks in China",
+        "score": 82,
+        "editorial_priority": 71,
+        "editorial_score": 71,
+        "score_breakdown": {
+          "score": 71,
+          "importance": 82,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 31.01
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1171,200 +1383,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-11-30T16:06:25+00:00",
-          "hours_since_update": 21.03,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000722",
-        "title": "Protesters take to the streets in Puerto Rico's capital as standard of living deteriorates - PBS",
-        "score": 92,
-        "editorial_priority": 73,
-        "editorial_score": 73,
-        "score_breakdown": {
-          "score": 73,
-          "importance": 92,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.7,
-          "source_multiplier": 1.132,
-          "source_trust": 94,
-          "age_hours": 86.95
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "major_disaster",
-            "label": "Major disaster or emergency",
-            "points": 30
-          },
-          {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-11-27T22:10:46+00:00",
-          "hours_since_update": 86.95,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000769",
-        "title": "The Supreme Court will decide whether assault weapons bans violate the Second Amendment",
-        "score": 74,
-        "editorial_priority": 71,
-        "editorial_score": 71,
-        "score_breakdown": {
-          "score": 71,
-          "importance": 74,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.85,
-          "source_multiplier": 1.132,
-          "source_trust": 94,
-          "age_hours": 67.17
-        },
-        "level": "high",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
-          },
-          {
-            "code": "cultural_sports",
-            "label": "Major sports/cultural event",
-            "points": 12
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "Washington",
-            "New York"
-          ],
-          "places": [
-            "Washington",
-            "New York"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-11-28T17:57:54+00:00",
-          "hours_since_update": 67.17,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000830",
-        "title": "Dispute over plane seized by Alaska for illicit beer shipment lands at Supreme Court",
-        "score": 62,
-        "editorial_priority": 70,
-        "editorial_score": 70,
-        "score_breakdown": {
-          "score": 70,
-          "importance": 62,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 1.0,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 2.13
-        },
-        "level": "high",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "Washington",
-            "Alaska"
-          ],
-          "places": [
-            "Washington",
-            "Alaska"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-12-01T11:00:00+00:00",
-          "hours_since_update": 2.13,
+          "hours_since_update": 31.01,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1382,7 +1401,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 79.6
+          "age_hours": 89.59
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1435,7 +1454,127 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-28T05:32:06+00:00",
-          "hours_since_update": 79.6,
+          "hours_since_update": 89.59,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000793",
+        "title": "Israel's Netanyahu meets opposition leader to discuss unity government",
+        "score": 70,
+        "editorial_priority": 67,
+        "editorial_score": 67,
+        "score_breakdown": {
+          "score": 67,
+          "importance": 70,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 61.43
+        },
+        "level": "high",
+        "importance_reasons": [
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "ongoing",
+          "reason": "Story is older than 48 hours but remains within the active news window",
+          "last_updated": "2026-11-29T09:41:48+00:00",
+          "hours_since_update": 61.43,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000830",
+        "title": "Dispute over plane seized by Alaska for illicit beer shipment lands at Supreme Court",
+        "score": 62,
+        "editorial_priority": 66,
+        "editorial_score": 66,
+        "score_breakdown": {
+          "score": 66,
+          "importance": 62,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 12.12
+        },
+        "level": "high",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "court_action",
+            "label": "Significant court/criminal-justice action",
+            "points": 15
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "Washington",
+            "Alaska"
+          ],
+          "places": [
+            "Washington",
+            "Alaska"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-12-01T11:00:00+00:00",
+          "hours_since_update": 12.12,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1444,16 +1583,16 @@
         "story_id": "story_000831",
         "title": "Los Angeles braces for 'life-threatening' storms and flash floods",
         "score": 61,
-        "editorial_priority": 69,
-        "editorial_score": 69,
+        "editorial_priority": 66,
+        "editorial_score": 66,
         "score_breakdown": {
-          "score": 69,
+          "score": 66,
           "importance": 61,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 1.82
+          "age_hours": 11.8
         },
         "level": "high",
         "importance_reasons": [
@@ -1505,64 +1644,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-12-01T11:19:10+00:00",
-          "hours_since_update": 1.82,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000793",
-        "title": "Israel's Netanyahu meets opposition leader to discuss unity government",
-        "score": 70,
-        "editorial_priority": 67,
-        "editorial_score": 67,
-        "score_breakdown": {
-          "score": 67,
-          "importance": 70,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.85,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 51.44
-        },
-        "level": "high",
-        "importance_reasons": [
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-11-29T09:41:48+00:00",
-          "hours_since_update": 51.44,
+          "hours_since_update": 11.8,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1580,7 +1662,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 87.39
+          "age_hours": 97.37
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1624,7 +1706,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-27T21:44:55+00:00",
-          "hours_since_update": 87.39,
+          "hours_since_update": 97.37,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1642,7 +1724,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.12,
           "source_trust": 90,
-          "age_hours": 587.96
+          "age_hours": 597.95
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1686,7 +1768,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-07T01:10:14+00:00",
-          "hours_since_update": 587.96,
+          "hours_since_update": 597.95,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1704,7 +1786,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.12,
           "source_trust": 90,
-          "age_hours": 552.38
+          "age_hours": 562.37
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1753,7 +1835,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-08T12:45:05+00:00",
-          "hours_since_update": 552.38,
+          "hours_since_update": 562.37,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1771,7 +1853,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.12,
           "source_trust": 90,
-          "age_hours": 547.14
+          "age_hours": 557.13
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1815,7 +1897,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-08T17:59:28+00:00",
-          "hours_since_update": 547.14,
+          "hours_since_update": 557.13,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1833,7 +1915,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 507.98
+          "age_hours": 517.97
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1882,7 +1964,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-10T09:09:12+00:00",
-          "hours_since_update": 507.98,
+          "hours_since_update": 517.97,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1900,7 +1982,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 350.78
+          "age_hours": 360.76
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1949,7 +2031,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-16T22:21:27+00:00",
-          "hours_since_update": 350.78,
+          "hours_since_update": 360.76,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1967,7 +2049,7 @@
           "freshness_multiplier": 0.55,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 313.39
+          "age_hours": 323.38
         },
         "level": "breaking",
         "importance_reasons": [
@@ -2016,69 +2098,7 @@
           "state": "active",
           "reason": "Story remains open pending a resolution or archival threshold",
           "last_updated": "2026-11-18T11:44:25+00:00",
-          "hours_since_update": 313.39,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000689",
-        "title": "Israeli military launches rare ground operation in Gaza beyond Yellow Line",
-        "score": 100,
-        "editorial_priority": 62,
-        "editorial_score": 62,
-        "score_breakdown": {
-          "score": 62,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.55,
-          "source_multiplier": 1.132,
-          "source_trust": 94,
-          "age_hours": 302.55
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "public_safety",
-            "label": "Public-safety event",
-            "points": 10
-          },
-          {
-            "code": "mass_casualty",
-            "label": "Mass-casualty event",
-            "points": 45
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Story remains open pending a resolution or archival threshold",
-          "last_updated": "2026-11-18T22:34:56+00:00",
-          "hours_since_update": 302.55,
+          "hours_since_update": 323.38,
           "event_count": 1,
           "timeline_entries": 1
         }
