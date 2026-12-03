@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T00:58:13.074874+00:00",
+  "generated_at": "2026-12-03T13:07:41.936153+00:00",
   "mode": "enforce",
   "items": [
     {
       "mode": "enforce",
       "slot": "hero",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000889",
-      "event_key": "court-ruling-2568e11700",
+      "action": "ignore",
+      "route": "skip",
+      "story_id": "story_000861",
+      "event_key": "court-ruling-connecticut",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
         "Candidate passed deterministic editorial eligibility rules"
       ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "unknown",
-      "source_trust": 55,
-      "new_facts": [
-        "56-year-old"
-      ],
-      "canonical_title": "Appeals court rules on Fort Hood terrorist Nidal Hasan's stay of execution",
-      "canonical_source": "foxnews.com",
-      "canonical_url": "https://www.foxnews.com/us/appeals-court-rules-fort-hood-terrorist-nidal-hasan-stay-execution",
+      "relationship": "same_event",
+      "relationship_confidence": 1.0,
+      "relationship_reason": "Exact event key already belongs to this story",
+      "source_class": "international_news",
+      "source_trust": 94,
+      "new_facts": [],
+      "canonical_title": "Supreme Court to hear arguments today on banning AR-15s",
+      "canonical_source": "cbsnews.com",
+      "canonical_url": "https://www.cbsnews.com/news/supreme-court-to-weigh-ban-ar-15-rifles-guns/",
       "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
+        "Relationship: same_event",
+        "Exact event-key mapping: true",
+        "No novel follow-up milestone: true",
+        "Confidence: 1.00"
       ],
       "follow_up_candidate_story_id": "",
       "follow_up_candidate_confidence": 0.0,
@@ -37,16 +37,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "us",
-      "headline": "Appeals court lifts stay on Hasan execution, clearing way for first U.S. military execution since 1961",
-      "link": "https://www.foxnews.com/us/appeals-court-rules-fort-hood-terrorist-nidal-hasan-stay-execution"
+      "headline": "Supreme Court hears challenge to state and local bans on AR-15-style rifles",
+      "link": "https://www.bbc.co.uk/news/articles/c3174x15x75wo?at_medium=RSS&at_campaign=rss"
     },
     {
       "mode": "enforce",
       "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000890",
-      "event_key": "traffic-crash-california-a892b8507a",
+      "story_id": "story_000908",
+      "event_key": "legislation-f864375ceb",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -57,73 +57,13 @@
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
       "source_class": "national_news",
       "source_trust": 91,
-      "new_facts": [
-        "18-year-old",
-        "40-year-old"
-      ],
-      "canonical_title": "How many Americans have died of measles? Why the CDC and states disagree on the toll",
-      "canonical_source": "nbcnews.com",
-      "canonical_url": "https://www.nbcnews.com/health/health-news/measles-deaths-us-states-cdc-national-standard-rcna612372",
+      "new_facts": [],
+      "canonical_title": "ICE weakened training protocols as it ramped up hiring, report finds",
+      "canonical_source": "cbsnews.com",
+      "canonical_url": "https://www.cbsnews.com/news/ice-weakened-training-requirements-new-recruits/",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
-      ],
-      "follow_up_candidate_story_id": "story_000372",
-      "follow_up_candidate_confidence": 0.68,
-      "follow_up_candidate_milestones": [
-        "death"
-      ],
-      "follow_up_candidate_reason_codes": [
-        "novel_milestone",
-        "location_match",
-        "event_type_match",
-        "entity_match",
-        "identity_anchor_qualified"
-      ],
-      "follow_up_candidate_trace": [
-        "Follow-up candidate mode: observe_only",
-        "Candidate story: story_000372",
-        "Novel milestones: death",
-        "Exact event-key anchor: False",
-        "Facts overlap: 0.00",
-        "Title overlap: 0.00",
-        "Location match: True",
-        "Agency match: False",
-        "Event type match: True",
-        "Entity match: True",
-        "Agency conflict: False",
-        "Event type conflict: False",
-        "Candidate confidence: 0.68"
-      ],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "us",
-      "headline": "States report 15 deaths among people with measles; CDC counts 12",
-      "link": "https://www.nbcnews.com/health/health-news/measles-deaths-us-states-cdc-national-standard-rcna612372"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:1",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000891",
-      "event_key": "named-person-death:an-army",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: conservative merge requirements were not met",
-      "source_class": "unknown",
-      "source_trust": 55,
-      "new_facts": [],
-      "canonical_title": "Army review says 'every effort' was made to prevent casualties in fatal Iranian drone strike; troops cite gaps",
-      "canonical_source": "foxnews.com",
-      "canonical_url": "https://www.foxnews.com/us/army-review-says-every-effort-made-prevent-casualties-fatal-iranian-drone-strike-troops-cite-gaps",
-      "decision_trace": [
-        "No sufficiently supported match",
-        "Threshold: 0.78"
       ],
       "follow_up_candidate_story_id": "",
       "follow_up_candidate_confidence": 0.0,
@@ -132,16 +72,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "us",
-      "headline": "Army review and soldiers differ over protection before fatal Kuwait strike",
-      "link": "https://www.foxnews.com/us/army-review-says-every-effort-made-prevent-casualties-fatal-iranian-drone-strike-troops-cite-gaps"
+      "headline": "ICE reduced recruit training without documented analysis, watchdog finds",
+      "link": "https://www.cbsnews.com/news/ice-weakened-training-requirements-new-recruits/"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "ignore",
       "route": "skip",
-      "story_id": "story_000189",
-      "event_key": "legislation-california",
+      "story_id": "story_000908",
+      "event_key": "legislation-f864375ceb",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -153,9 +93,9 @@
       "source_class": "national_news",
       "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "OpenAI, Anthropic face new oversight as New York’s AI safety law takes effect",
-      "canonical_source": "techcrunch.com",
-      "canonical_url": "https://techcrunch.com/2026/11/10/openai-anthropic-face-new-oversight-as-new-yorks-ai-safety-law-takes-effect/",
+      "canonical_title": "ICE weakened training protocols as it ramped up hiring, report finds",
+      "canonical_source": "cbsnews.com",
+      "canonical_url": "https://www.cbsnews.com/news/ice-weakened-training-requirements-new-recruits/",
       "decision_trace": [
         "Relationship: same_event",
         "Exact event-key mapping: true",
@@ -169,16 +109,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "politics",
-      "headline": "Proposed federal school meal rules would cut sugar and increase protein",
-      "link": "https://www.cbsnews.com/news/school-lunch-rules-ultraprocessed-food-definition/"
+      "headline": "Federal watchdog finds ICE cut key training as it expanded deportation workforce",
+      "link": "https://www.cbsnews.com/news/ice-weakened-training-requirements-new-recruits/"
     },
     {
       "mode": "enforce",
       "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000892",
-      "event_key": "unknown-event-a7a8cd51b0",
+      "story_id": "story_000909",
+      "event_key": "natural-disaster-83412021c6",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -187,12 +127,12 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "national_news",
+      "source_class": "international_news",
       "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "Lutnick to testify about Nvidia before Senate panel, official says",
-      "canonical_source": "cbsnews.com",
-      "canonical_url": "https://www.cbsnews.com/news/howard-lutnick-testify-senate-banking-nvidia-jensen-huang/",
+      "canonical_title": "The big Baaja permit reform is coming, speeding up all sorts of projects – for climate good or ill",
+      "canonical_source": "theguardian.com",
+      "canonical_url": "https://www.theguardian.com/environment/2026/dec/03/baaja-environment-permitting-bill-congress",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -204,136 +144,15 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "politics",
-      "headline": "Lutnick scheduled for Dec. 17 Senate interview on Nvidia",
-      "link": "https://www.cbsnews.com/news/howard-lutnick-testify-senate-banking-nvidia-jensen-huang/"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:1",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000893",
-      "event_key": "election-illinois",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.316123,
-      "relationship_reason": "Created new story: conservative merge requirements were not met",
-      "source_class": "national_news",
-      "source_trust": 91,
-      "new_facts": [],
-      "canonical_title": "Judge grills DOJ official over misconduct claims in failed case against ICE protesters",
-      "canonical_source": "nbcnews.com",
-      "canonical_url": "https://www.nbcnews.com/politics/justice-department/judge-grills-doj-official-misconduct-claims-failed-caseagainst-ice-pro-rcna612401",
-      "decision_trace": [
-        "Category: crime_public_safety",
-        "Facts overlap: 0.00",
-        "Locations overlap: 0.50",
-        "Agencies overlap: 1.00",
-        "Event types overlap: 0.50",
-        "Entities overlap: 0.08",
-        "Title support: 0.00",
-        "Event-key support: 0.00",
-        "Identity anchors: 4",
-        "Threshold: 0.78"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "politics",
-      "headline": "Judge questions prosecutor as she weighs outside counsel for contempt case",
-      "link": "https://www.nbcnews.com/politics/justice-department/judge-grills-doj-official-misconduct-claims-failed-caseagainst-ice-pro-rcna612401"
+      "headline": "Congress passes Baaja permitting overhaul",
+      "link": "https://www.theguardian.com/environment/2026/dec/03/baaja-environment-permitting-bill-congress"
     },
     {
       "mode": "enforce",
       "slot": "hero",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000876",
-      "event_key": "war-or-military-action-71e717fc53",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "same_event",
-      "relationship_confidence": 1.0,
-      "relationship_reason": "Exact normalized title already belongs to this story",
-      "source_class": "international_news",
-      "source_trust": 94,
-      "new_facts": [
-        "10 people killed",
-        "25 people killed",
-        "34 people injured",
-        "6 people killed",
-        "80-year-old",
-        "90 people injured"
-      ],
-      "canonical_title": "German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine, officials say",
-      "canonical_source": "bbc.co.uk",
-      "canonical_url": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss",
-      "decision_trace": [
-        "Relationship: same_event",
-        "Exact normalized title match: true",
-        "Confidence: 1.00"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "world",
-      "headline": "Russian attack toll reaches at least 25 across Ukraine; German embassy damaged",
-      "link": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:0",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000894",
-      "event_key": "war-or-military-action-c3b247feb7",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "national_news",
-      "source_trust": 94,
-      "new_facts": [],
-      "canonical_title": "Xi and Kim agree to deepen cooperation between China and North Korea",
-      "canonical_source": "pbs.org",
-      "canonical_url": "https://www.pbs.org/newshour/world/xi-and-kim-agree-to-deepen-cooperation-between-china-and-north-korea",
-      "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "world",
-      "headline": "Xi and Kim pledge closer China-North Korea cooperation",
-      "link": "https://www.pbs.org/newshour/world/xi-and-kim-agree-to-deepen-cooperation-between-china-and-north-korea"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:1",
-      "action": "ignore",
-      "route": "skip",
-      "story_id": "story_000151",
+      "action": "update_existing",
+      "route": "update_existing",
+      "story_id": "story_000906",
       "event_key": "war-or-military-action-new-york",
       "eligible": true,
       "eligibility_status": "publishable",
@@ -343,9 +162,13 @@
       "relationship": "same_event",
       "relationship_confidence": 1.0,
       "relationship_reason": "Exact event key already belongs to this story",
-      "source_class": "unknown",
-      "source_trust": 55,
-      "new_facts": [],
+      "source_class": "national_news",
+      "source_trust": 91,
+      "new_facts": [
+        "000 people killed",
+        "2 people arrested",
+        "4 people injured"
+      ],
       "canonical_title": "Tears, blood & triumph - Taylor's iconic career in pictures",
       "canonical_source": "bbc.co.uk",
       "canonical_url": "https://www.bbc.co.uk/sport/boxing/articles/c5ykl9wd7zko?at_medium=RSS&at_campaign=rss",
@@ -362,16 +185,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "world",
-      "headline": "UN chief urges action to avert famine in Somalia, South Sudan and Sudan",
-      "link": "https://www.aljazeera.com/news/2026/12/3/famine-signs-flashing-red-in-somalia-south-sudan-and-sudan-un-says?traffic_source=rss"
+      "headline": "Iran claims another tanker hit a mine in Strait of Hormuz despite U.S. protection",
+      "link": "https://www.cbsnews.com/live-updates/iran-war-trump-no-need-peace-deal-strait-of-hormuz-attacks-continue/"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000895",
-      "event_key": "unknown-event-7eb105d304",
+      "story_id": "story_000910",
+      "event_key": "unknown-event-1f8f079f9b",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -380,12 +203,12 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "national_news",
-      "source_trust": 91,
+      "source_class": "unknown",
+      "source_trust": 55,
       "new_facts": [],
-      "canonical_title": "U.S. rents expected to rise in 2027, after easing for several years",
-      "canonical_source": "cbsnews.com",
-      "canonical_url": "https://www.cbsnews.com/news/rent-housing-costs-2027-realtor/",
+      "canonical_title": "Trump will sign a bill to speed up permitting for energy projects, promising $1.5T in investment",
+      "canonical_source": "abcnews.com",
+      "canonical_url": "https://abcnews.com/Business/wireStory/trump-sign-bill-speed-permitting-energy-projects-promising-138627679",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -397,51 +220,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "business",
-      "headline": "Realtor.com forecasts U.S. asking rents will rise 1.9% in 2027",
-      "link": "https://www.cbsnews.com/news/rent-housing-costs-2027-realtor/"
+      "headline": "Trump plans to sign permitting overhaul with rules on data-center power costs",
+      "link": "https://abcnews.com/Business/wireStory/trump-sign-bill-speed-permitting-energy-projects-promising-138627679"
     },
     {
       "mode": "enforce",
       "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000896",
-      "event_key": "unknown-event-1e48f0a89f",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "national_news",
-      "source_trust": 91,
-      "new_facts": [],
-      "canonical_title": "Huang's testimony contrasts with past remarks on China and chips",
-      "canonical_source": "cbsnews.com",
-      "canonical_url": "https://www.cbsnews.com/news/jensen-huang-house-testimony-china-megaspeed-chips/",
-      "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "business",
-      "headline": "Nvidia chief faces questions on chip diversion to China",
-      "link": "https://www.cbsnews.com/news/jensen-huang-house-testimony-china-megaspeed-chips/"
-    },
-    {
-      "mode": "enforce",
-      "slot": "hero",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000897",
-      "event_key": "labor-action-michigan",
+      "story_id": "story_000911",
+      "event_key": "election-new-jersey",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -450,12 +238,12 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: conservative merge requirements were not met",
-      "source_class": "unknown",
-      "source_trust": 55,
+      "source_class": "national_news",
+      "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "Jensen Huang has argued chip sales to China will help the US. Not everyone agrees",
-      "canonical_source": "abcnews.com",
-      "canonical_url": "https://abcnews.com/Technology/wireStory/jensen-huang-argued-chip-sales-china-us-agrees-138590035",
+      "canonical_title": "Russian diesel tankers blocked from entering New Jersey port",
+      "canonical_source": "cbsnews.com",
+      "canonical_url": "https://www.cbsnews.com/news/russian-diesel-trump-putin-deal-tankers-blocked-new-jersey-sherrill/",
       "decision_trace": [
         "No sufficiently supported match",
         "Threshold: 0.78"
@@ -466,17 +254,52 @@
       "follow_up_candidate_reason_codes": [],
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
+      "category_key": "business",
+      "headline": "Russian diesel tankers denied docking in New Jersey",
+      "link": "https://www.cbsnews.com/news/russian-diesel-trump-putin-deal-tankers-blocked-new-jersey-sherrill/"
+    },
+    {
+      "mode": "enforce",
+      "slot": "hero",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000912",
+      "event_key": "unknown-event-b9c9b72c5b",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "unknown",
+      "source_trust": 55,
+      "new_facts": [],
+      "canonical_title": "Tech firms back US call to upgrade encryption systems as cybersecurity fears mount",
+      "canonical_source": "abcnews.com",
+      "canonical_url": "https://abcnews.com/Technology/wireStory/tech-companies-back-us-call-upgrade-encryption-systems-138627025",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
       "category_key": "tech",
-      "headline": "Nvidia’s Jensen Huang defends China chip sales ahead of congressional questioning",
-      "link": "https://abcnews.com/Technology/wireStory/jensen-huang-argued-chip-sales-china-us-agrees-138590035"
+      "headline": "Major tech companies back U.S. call to upgrade encryption as AI risks grow",
+      "link": "https://abcnews.com/Technology/wireStory/tech-companies-back-us-call-upgrade-encryption-systems-138627025"
     },
     {
       "mode": "enforce",
       "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000898",
-      "event_key": "unknown-event-ee043b97d9",
+      "story_id": "story_000913",
+      "event_key": "unknown-event-391d337145",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -486,11 +309,11 @@
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
       "source_class": "technology_news",
-      "source_trust": 89,
+      "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "The iPhone Duo might have more hinge issues",
-      "canonical_source": "theverge.com",
-      "canonical_url": "https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs",
+      "canonical_title": "Here's what we know about China's recent test of a space weapon",
+      "canonical_source": "arstechnica.com",
+      "canonical_url": "https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -502,51 +325,28 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "tech",
-      "headline": "Apple acknowledges iPhone Duo display issue as buyers report hinge problems",
-      "link": "https://www.theverge.com/tech/1049165/iphone-duo-hinge-issues-repairs"
+      "headline": "Pentagon confirms China tested a space-based weapon",
+      "link": "https://arstechnica.com/space/2026/12/pentagon-official-confirms-report-of-chinese-space-weapon-demo/"
     },
     {
       "mode": "enforce",
       "slot": "hero",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000899",
-      "event_key": "unknown-event-36d739880d",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "international_news",
-      "source_trust": 94,
-      "new_facts": [],
-      "canonical_title": "Pochettino makes worst Man Utd start for 105 years - next, a 'must-win' game",
-      "canonical_source": "bbc.co.uk",
-      "canonical_url": "https://www.bbc.co.uk/sport/football/articles/cwvg2r0jyx1po?at_medium=RSS&at_campaign=rss",
-      "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
       "category_key": "sports",
       "headline": "Manchester United loss gives Pochettino worst start in 105 years",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cwvg2r0jyx1po?at_medium=RSS&at_campaign=rss"
+      "link": "https://www.bbc.co.uk/sport/football/articles/cwvg2r0jyx1po?at_medium=RSS&at_campaign=rss",
+      "action": "ignore",
+      "route": "archive_recovery",
+      "story_id": "story_000899",
+      "event_key": "unknown-event-36d739880d",
+      "eligible": true
     },
     {
       "mode": "enforce",
-      "slot": "card:0",
+      "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000900",
-      "event_key": "labor-action-de0d33f714",
+      "story_id": "story_000914",
+      "event_key": "unknown-event-1b1d1ae877",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -555,52 +355,15 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "international_news",
-      "source_trust": 94,
-      "new_facts": [
-        "24-year-old"
-      ],
-      "canonical_title": "Barcola finally 'arrives' for Liverpool - but Sunderland fury at opener",
-      "canonical_source": "bbc.co.uk",
-      "canonical_url": "https://www.bbc.co.uk/sport/football/articles/cm36gzl6g5p1o?at_medium=RSS&at_campaign=rss",
-      "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "sports",
-      "headline": "Barcola’s first Premier League goal gives Liverpool late win",
-      "link": "https://www.bbc.co.uk/sport/football/articles/cm36gzl6g5p1o?at_medium=RSS&at_campaign=rss"
-    },
-    {
-      "mode": "enforce",
-      "slot": "hero",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000901",
-      "event_key": "named-person-death:maceo-parker",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: conservative merge requirements were not met",
       "source_class": "unknown",
       "source_trust": 55,
       "new_facts": [],
-      "canonical_title": "Maceo Parker Dies: Influential Funk Architect Who Played Sax For James Brown, Parliament & Prince Was 83",
-      "canonical_source": "deadline.com",
-      "canonical_url": "https://deadline.com/2026/12/maceo-parker-dead-funk-sax-player-1237238788/",
+      "canonical_title": "Film Shoots On New York City Streets Are Soaring. That’s By Design",
+      "canonical_source": "hollywoodreporter.com",
+      "canonical_url": "https://www.hollywoodreporter.com/business/business-news/film-shoots-new-york-city-streets-1236767433/",
       "decision_trace": [
-        "No sufficiently supported match",
-        "Threshold: 0.78"
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
       ],
       "follow_up_candidate_story_id": "",
       "follow_up_candidate_confidence": 0.0,
@@ -609,16 +372,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "entertainment",
-      "headline": "Maceo Parker, saxophonist who helped shape funk with James Brown, Parliament and Prince, dies at 83",
-      "link": "https://deadline.com/2026/12/maceo-parker-dead-funk-sax-player-1237238788/"
+      "headline": "New York City leads in feature film production as officials court shoots",
+      "link": "https://www.hollywoodreporter.com/business/business-news/film-shoots-new-york-city-streets-1236767433/"
     },
     {
       "mode": "enforce",
       "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000902",
-      "event_key": "named-person-death:hawaii-five",
+      "story_id": "story_000915",
+      "event_key": "unknown-event-102d4e21db",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -626,16 +389,16 @@
       ],
       "relationship": "new_story",
       "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: conservative merge requirements were not met",
-      "source_class": "national_news",
-      "source_trust": 91,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "unknown",
+      "source_trust": 55,
       "new_facts": [],
-      "canonical_title": "Chi McBride, \"Boston Public\" and \"Hawaii Five-0\" actor, dies at 65",
-      "canonical_source": "cbsnews.com",
-      "canonical_url": "https://www.cbsnews.com/news/chi-mcbride-boston-public-hawaii-five-0-actor-dies-age-65/",
+      "canonical_title": "‘EastEnders,’ ‘Silent Witness’ Stories to Get Vertical Drama Treatment From BBC Studios, RoseBerry",
+      "canonical_source": "hollywoodreporter.com",
+      "canonical_url": "https://www.hollywoodreporter.com/tv/tv-news/eastenders-silent-witness-stories-vertical-drama-versions-1236768552/",
       "decision_trace": [
-        "No sufficiently supported match",
-        "Threshold: 0.78"
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
       ],
       "follow_up_candidate_story_id": "",
       "follow_up_candidate_confidence": 0.0,
@@ -644,12 +407,12 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "entertainment",
-      "headline": "Chi McBride, ‘Boston Public’ and ‘Hawaii Five-0’ actor, dies at 65",
-      "link": "https://www.cbsnews.com/news/chi-mcbride-boston-public-hawaii-five-0-actor-dies-age-65/"
+      "headline": "BBC Studios and RoseBerry to adapt EastEnders and Silent Witness for smartphones",
+      "link": "https://www.hollywoodreporter.com/tv/tv-news/eastenders-silent-witness-stories-vertical-drama-versions-1236768552/"
     }
   ],
   "counts": {
-    "processed": 17,
+    "processed": 12,
     "rejected": 0,
     "same_category_duplicates": 0,
     "errors": 0
@@ -658,8 +421,8 @@
     "repair_version": 16,
     "changed": false,
     "status": "clean",
-    "active_stories_before": 827,
-    "active_stories_after": 827,
+    "active_stories_before": 840,
+    "active_stories_after": 840,
     "quarantined_story_count": 0,
     "quarantined_story_ids": [],
     "quarantine_reasons": {},
@@ -684,13 +447,13 @@
     "timeline_coherence_new_story_ids": [],
     "remaining_timeline_coherence_violations": 0,
     "timeline_coherence_violation_story_ids": [],
-    "incident_anchor_to_story_count": 29,
+    "incident_anchor_to_story_count": 31,
     "unified_incident_groups_resolved": 0,
     "unified_incident_story_records_removed": 0,
     "remaining_unified_incident_groups": 0,
-    "generated_at": "2026-12-03T00:58:18Z",
-    "quarantined_story_records_retained": 55,
-    "active_story_count": 845
+    "generated_at": "2026-12-03T13:07:46Z",
+    "quarantined_story_records_retained": 60,
+    "active_story_count": 853
   },
   "observability": {
     "engine": {

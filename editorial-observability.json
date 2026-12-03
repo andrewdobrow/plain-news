@@ -7,23 +7,25 @@
     "resolver_version": "3.0",
     "relationship_engine_version": "1.5"
   },
-  "generated_at": "2026-12-03T00:58:57Z",
+  "generated_at": "2026-12-03T13:08:14Z",
   "mode": "enforce",
   "publication_behavior_changed": false,
   "activation": {},
   "registry_path": "/home/runner/work/plain-news/plain-news/story-registry.json",
   "audit": {
-    "candidates_processed": 17,
+    "candidates_processed": 12,
     "routes": {
-      "generate_new": 15,
-      "skip": 2
+      "archive_recovery": 1,
+      "generate_new": 8,
+      "skip": 2,
+      "update_existing": 1
     },
     "eligibility": {
-      "publishable": 17
+      "publishable": 12
     },
     "source_classes": {
-      "international_news": 3,
-      "national_news": 8,
+      "international_news": 2,
+      "national_news": 4,
       "technology_news": 1,
       "unknown": 5
     },
@@ -32,50 +34,14 @@
   },
   "relationships": {
     "counts": {
-      "new_story": 14,
+      "new_story": 8,
       "same_event": 3
     },
     "examples": [
       {
-        "story_id": "story_000889",
-        "title": "Appeals court lifts stay on Hasan execution, clearing way for first U.S. military execution since 1961",
-        "event_key": "court-ruling-2568e11700",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000890",
-        "title": "States report 15 deaths among people with measles; CDC counts 12",
-        "event_key": "traffic-crash-california-a892b8507a",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000891",
-        "title": "Army review and soldiers differ over protection before fatal Kuwait strike",
-        "event_key": "named-person-death:an-army",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000189",
-        "title": "Proposed federal school meal rules would cut sugar and increase protein",
-        "event_key": "legislation-california",
+        "story_id": "story_000861",
+        "title": "Supreme Court hears challenge to state and local bans on AR-15-style rifles",
+        "event_key": "court-ruling-connecticut",
         "relationship": "same_event",
         "confidence": 1.0,
         "reason": "Exact event key already belongs to this story",
@@ -87,9 +53,121 @@
         ]
       },
       {
-        "story_id": "story_000892",
-        "title": "Lutnick scheduled for Dec. 17 Senate interview on Nvidia",
-        "event_key": "unknown-event-a7a8cd51b0",
+        "story_id": "story_000908",
+        "title": "ICE reduced recruit training without documented analysis, watchdog finds",
+        "event_key": "legislation-f864375ceb",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000908",
+        "title": "Federal watchdog finds ICE cut key training as it expanded deportation workforce",
+        "event_key": "legislation-f864375ceb",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000909",
+        "title": "Congress passes Baaja permitting overhaul",
+        "event_key": "natural-disaster-83412021c6",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000906",
+        "title": "Iran claims another tanker hit a mine in Strait of Hormuz despite U.S. protection",
+        "event_key": "war-or-military-action-new-york",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000910",
+        "title": "Trump plans to sign permitting overhaul with rules on data-center power costs",
+        "event_key": "unknown-event-1f8f079f9b",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000911",
+        "title": "Russian diesel tankers denied docking in New Jersey",
+        "event_key": "election-new-jersey",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_000912",
+        "title": "Major tech companies back U.S. call to upgrade encryption as AI risks grow",
+        "event_key": "unknown-event-b9c9b72c5b",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000913",
+        "title": "Pentagon confirms China tested a space-based weapon",
+        "event_key": "unknown-event-391d337145",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000914",
+        "title": "New York City leads in feature film production as officials court shoots",
+        "event_key": "unknown-event-1b1d1ae877",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000915",
+        "title": "BBC Studios and RoseBerry to adapt EastEnders and Silent Witness for smartphones",
+        "event_key": "unknown-event-102d4e21db",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -100,7 +178,7 @@
       },
       {
         "story_id": "story_000893",
-        "title": "Judge questions prosecutor as she weighs outside counsel for contempt case",
+        "title": "Judge grills DOJ official over misconduct claims in failed case against ICE protesters",
         "event_key": "election-illinois",
         "relationship": "new_story",
         "confidence": 0.316123,
@@ -115,141 +193,6 @@
           "Title support: 0.00",
           "Event-key support: 0.00",
           "Identity anchors: 4",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000876",
-        "title": "Russian attack toll reaches at least 25 across Ukraine; German embassy damaged",
-        "event_key": "war-or-military-action-71e717fc53",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "reason": "Exact normalized title already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact normalized title match: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000894",
-        "title": "Xi and Kim pledge closer China-North Korea cooperation",
-        "event_key": "war-or-military-action-c3b247feb7",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000151",
-        "title": "UN chief urges action to avert famine in Somalia, South Sudan and Sudan",
-        "event_key": "war-or-military-action-new-york",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000895",
-        "title": "Realtor.com forecasts U.S. asking rents will rise 1.9% in 2027",
-        "event_key": "unknown-event-7eb105d304",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000896",
-        "title": "Nvidia chief faces questions on chip diversion to China",
-        "event_key": "unknown-event-1e48f0a89f",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000897",
-        "title": "Nvidia’s Jensen Huang defends China chip sales ahead of congressional questioning",
-        "event_key": "labor-action-michigan",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000898",
-        "title": "Apple acknowledges iPhone Duo display issue as buyers report hinge problems",
-        "event_key": "unknown-event-ee043b97d9",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000899",
-        "title": "Manchester United loss gives Pochettino worst start in 105 years",
-        "event_key": "unknown-event-36d739880d",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000900",
-        "title": "Barcola’s first Premier League goal gives Liverpool late win",
-        "event_key": "labor-action-de0d33f714",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000901",
-        "title": "Maceo Parker, saxophonist who helped shape funk with James Brown, Parliament and Prince, dies at 83",
-        "event_key": "named-person-death:maceo-parker",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000902",
-        "title": "Chi McBride, ‘Boston Public’ and ‘Hawaii Five-0’ actor, dies at 65",
-        "event_key": "named-person-death:hawaii-five",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
           "Threshold: 0.78"
         ]
       },
@@ -269,26 +212,6 @@
           "Entities overlap: 0.07",
           "Title support: 0.00",
           "Event-key support: 0.67",
-          "Identity anchors: 4",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000893",
-        "title": "Judge grills DOJ official over misconduct claims in failed case against ICE protesters",
-        "event_key": "election-illinois",
-        "relationship": "new_story",
-        "confidence": 0.316123,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "Category: crime_public_safety",
-          "Facts overlap: 0.00",
-          "Locations overlap: 0.50",
-          "Agencies overlap: 1.00",
-          "Event types overlap: 0.50",
-          "Entities overlap: 0.08",
-          "Title support: 0.00",
-          "Event-key support: 0.00",
           "Identity anchors: 4",
           "Threshold: 0.78"
         ]
@@ -304,16 +227,13 @@
           "No sufficiently supported match",
           "Threshold: 0.78"
         ]
-      }
-    ],
-    "decision_trace_examples": [
+      },
       {
-        "story_id": "story_000889",
-        "title": "Appeals court lifts stay on Hasan execution, clearing way for first U.S. military execution since 1961",
-        "event_key": "court-ruling-2568e11700",
+        "story_id": "story_000892",
+        "title": "Lutnick to testify about Nvidia before Senate panel, official says",
+        "event_key": "unknown-event-a7a8cd51b0",
         "relationship": "new_story",
         "confidence": 0.0,
-        "matched_existing": false,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
         "decision_trace": [
           "Sparse event-key resolver guard: true",
@@ -321,12 +241,35 @@
         ]
       },
       {
-        "story_id": "story_000890",
-        "title": "States report 15 deaths among people with measles; CDC counts 12",
-        "event_key": "traffic-crash-california-a892b8507a",
+        "story_id": "story_000851",
+        "title": "US job openings rose to 7.7M in October, most since 2024, but hiring remains subdued",
+        "event_key": "fire-washington-9f9574f3e2",
         "relationship": "new_story",
         "confidence": 0.0,
-        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000876",
+        "title": "German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine, officials say",
+        "event_key": "named-person-death:oleksandr-melnyk",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_000889",
+        "title": "Appeals court rules on Fort Hood terrorist Nidal Hasan's stay of execution",
+        "event_key": "court-ruling-2568e11700",
+        "relationship": "new_story",
+        "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
         "decision_trace": [
           "Sparse event-key resolver guard: true",
@@ -335,11 +278,10 @@
       },
       {
         "story_id": "story_000891",
-        "title": "Army review and soldiers differ over protection before fatal Kuwait strike",
+        "title": "Army review says 'every effort' was made to prevent casualties in fatal Iranian drone strike; troops cite gaps",
         "event_key": "named-person-death:an-army",
         "relationship": "new_story",
         "confidence": 0.0,
-        "matched_existing": false,
         "reason": "Created new story: conservative merge requirements were not met",
         "decision_trace": [
           "No sufficiently supported match",
@@ -347,9 +289,23 @@
         ]
       },
       {
-        "story_id": "story_000189",
-        "title": "Proposed federal school meal rules would cut sugar and increase protein",
-        "event_key": "legislation-california",
+        "story_id": "story_000744",
+        "title": "Republicans rethink tariffs, giving Democrats an opening to challenge Trump",
+        "event_key": "election-arkansas",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      }
+    ],
+    "decision_trace_examples": [
+      {
+        "story_id": "story_000861",
+        "title": "Supreme Court hears challenge to state and local bans on AR-15-style rifles",
+        "event_key": "court-ruling-connecticut",
         "relationship": "same_event",
         "confidence": 1.0,
         "matched_existing": true,
@@ -362,9 +318,130 @@
         ]
       },
       {
-        "story_id": "story_000892",
-        "title": "Lutnick scheduled for Dec. 17 Senate interview on Nvidia",
-        "event_key": "unknown-event-a7a8cd51b0",
+        "story_id": "story_000908",
+        "title": "ICE reduced recruit training without documented analysis, watchdog finds",
+        "event_key": "legislation-f864375ceb",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000908",
+        "title": "Federal watchdog finds ICE cut key training as it expanded deportation workforce",
+        "event_key": "legislation-f864375ceb",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000909",
+        "title": "Congress passes Baaja permitting overhaul",
+        "event_key": "natural-disaster-83412021c6",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000906",
+        "title": "Iran claims another tanker hit a mine in Strait of Hormuz despite U.S. protection",
+        "event_key": "war-or-military-action-new-york",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000910",
+        "title": "Trump plans to sign permitting overhaul with rules on data-center power costs",
+        "event_key": "unknown-event-1f8f079f9b",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000911",
+        "title": "Russian diesel tankers denied docking in New Jersey",
+        "event_key": "election-new-jersey",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_000912",
+        "title": "Major tech companies back U.S. call to upgrade encryption as AI risks grow",
+        "event_key": "unknown-event-b9c9b72c5b",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000913",
+        "title": "Pentagon confirms China tested a space-based weapon",
+        "event_key": "unknown-event-391d337145",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000914",
+        "title": "New York City leads in feature film production as officials court shoots",
+        "event_key": "unknown-event-1b1d1ae877",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000915",
+        "title": "BBC Studios and RoseBerry to adapt EastEnders and Silent Witness for smartphones",
+        "event_key": "unknown-event-102d4e21db",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -376,7 +453,7 @@
       },
       {
         "story_id": "story_000893",
-        "title": "Judge questions prosecutor as she weighs outside counsel for contempt case",
+        "title": "Judge grills DOJ official over misconduct claims in failed case against ICE protesters",
         "event_key": "election-illinois",
         "relationship": "new_story",
         "confidence": 0.316123,
@@ -396,36 +473,9 @@
         ]
       },
       {
-        "story_id": "story_000876",
-        "title": "Russian attack toll reaches at least 25 across Ukraine; German embassy damaged",
-        "event_key": "war-or-military-action-71e717fc53",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "matched_existing": true,
-        "reason": "Exact normalized title already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact normalized title match: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000894",
-        "title": "Xi and Kim pledge closer China-North Korea cooperation",
-        "event_key": "war-or-military-action-c3b247feb7",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000151",
-        "title": "UN chief urges action to avert famine in Somalia, South Sudan and Sudan",
-        "event_key": "war-or-military-action-new-york",
+        "story_id": "story_000893",
+        "title": "Judge grills DOJ official over misconduct claims in failed case against ICE protesters",
+        "event_key": "election-illinois",
         "relationship": "same_event",
         "confidence": 1.0,
         "matched_existing": true,
@@ -435,110 +485,6 @@
           "Exact event-key mapping: true",
           "No novel follow-up milestone: true",
           "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_000895",
-        "title": "Realtor.com forecasts U.S. asking rents will rise 1.9% in 2027",
-        "event_key": "unknown-event-7eb105d304",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000896",
-        "title": "Nvidia chief faces questions on chip diversion to China",
-        "event_key": "unknown-event-1e48f0a89f",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000897",
-        "title": "Nvidia’s Jensen Huang defends China chip sales ahead of congressional questioning",
-        "event_key": "labor-action-michigan",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000898",
-        "title": "Apple acknowledges iPhone Duo display issue as buyers report hinge problems",
-        "event_key": "unknown-event-ee043b97d9",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000899",
-        "title": "Manchester United loss gives Pochettino worst start in 105 years",
-        "event_key": "unknown-event-36d739880d",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000900",
-        "title": "Barcola’s first Premier League goal gives Liverpool late win",
-        "event_key": "labor-action-de0d33f714",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000901",
-        "title": "Maceo Parker, saxophonist who helped shape funk with James Brown, Parliament and Prince, dies at 83",
-        "event_key": "named-person-death:maceo-parker",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_000902",
-        "title": "Chi McBride, ‘Boston Public’ and ‘Hawaii Five-0’ actor, dies at 65",
-        "event_key": "named-person-death:hawaii-five",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
         ]
       },
       {
@@ -578,24 +524,72 @@
         ]
       },
       {
-        "story_id": "story_000893",
-        "title": "Judge grills DOJ official over misconduct claims in failed case against ICE protesters",
-        "event_key": "election-illinois",
+        "story_id": "story_000817",
+        "title": "Van Hollen says he wants to reform ‘anti-democratic’ filibuster as Senate Democrats prepare to elect majority leader – live",
+        "event_key": "election-kansas",
         "relationship": "new_story",
-        "confidence": 0.316123,
+        "confidence": 0.0,
         "matched_existing": false,
         "reason": "Created new story: conservative merge requirements were not met",
         "decision_trace": [
-          "Category: crime_public_safety",
-          "Facts overlap: 0.00",
-          "Locations overlap: 0.50",
-          "Agencies overlap: 1.00",
-          "Event types overlap: 0.50",
-          "Entities overlap: 0.08",
-          "Title support: 0.00",
-          "Event-key support: 0.00",
-          "Identity anchors: 4",
+          "No sufficiently supported match",
           "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_000817",
+        "title": "Van Hollen says he wants to reform ‘anti-democratic’ filibuster as Senate Democrats prepare to elect majority leader – live",
+        "event_key": "election-kansas",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000892",
+        "title": "Lutnick to testify about Nvidia before Senate panel, official says",
+        "event_key": "unknown-event-a7a8cd51b0",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_000892",
+        "title": "Lutnick to testify about Nvidia before Senate panel, official says",
+        "event_key": "unknown-event-a7a8cd51b0",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_000851",
+        "title": "US job openings rose to 7.7M in October, most since 2024, but hiring remains subdued",
+        "event_key": "fire-washington-9f9574f3e2",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
         ]
       }
     ]
@@ -603,57 +597,13 @@
   "follow_up_detection": {
     "mode": "observe_only",
     "publication_behavior_changed": false,
-    "candidate_count": 1,
+    "candidate_count": 0,
     "high_confidence_candidate_count": 0,
     "unanchored_candidate_suppressed_count": 0,
-    "current_relationships": {
-      "new_story": 1
-    },
-    "milestones": {
-      "death": 1
-    },
-    "reason_codes": {
-      "entity_match": 1,
-      "event_type_match": 1,
-      "identity_anchor_qualified": 1,
-      "location_match": 1,
-      "novel_milestone": 1
-    },
-    "examples": [
-      {
-        "headline": "States report 15 deaths among people with measles; CDC counts 12",
-        "event_key": "traffic-crash-california-a892b8507a",
-        "current_story_id": "story_000890",
-        "current_relationship": "new_story",
-        "candidate_story_id": "story_000372",
-        "candidate_confidence": 0.68,
-        "candidate_milestones": [
-          "death"
-        ],
-        "candidate_reason_codes": [
-          "novel_milestone",
-          "location_match",
-          "event_type_match",
-          "entity_match",
-          "identity_anchor_qualified"
-        ],
-        "candidate_trace": [
-          "Follow-up candidate mode: observe_only",
-          "Candidate story: story_000372",
-          "Novel milestones: death",
-          "Exact event-key anchor: False",
-          "Facts overlap: 0.00",
-          "Title overlap: 0.00",
-          "Location match: True",
-          "Agency match: False",
-          "Event type match: True",
-          "Entity match: True",
-          "Agency conflict: False",
-          "Event type conflict: False",
-          "Candidate confidence: 0.68"
-        ]
-      }
-    ],
+    "current_relationships": {},
+    "milestones": {},
+    "reason_codes": {},
+    "examples": [],
     "retrospective_candidate_count": 0,
     "retrospective_high_confidence_candidate_count": 0,
     "retrospective_activation_eligible_candidate_count": 0,
@@ -689,39 +639,38 @@
   "audience_relevance": {
     "scopes": {
       "global_major": 64,
-      "international": 55,
-      "unknown": 185,
-      "us_multistate": 43,
-      "us_national": 196,
+      "international": 56,
+      "unknown": 187,
+      "us_multistate": 44,
+      "us_national": 200,
       "us_state_regional": 63
     },
-    "average_score": 81.55
+    "average_score": 81.61
   },
   "editorial_proximity": {
     "scopes": {
       "global_major": 64,
-      "international": 55,
-      "unknown": 185,
-      "us_multistate": 43,
-      "us_national": 196,
+      "international": 56,
+      "unknown": 187,
+      "us_multistate": 44,
+      "us_national": 200,
       "us_state_regional": 63
     },
-    "average_priority": 18.15
+    "average_priority": 18.01
   },
   "story_lifecycle": {
     "counts": {
-      "active": 510,
-      "breaking": 4,
+      "active": 516,
       "developing": 1,
-      "ongoing": 91
+      "ongoing": 97
     }
   },
   "registry_health": {
     "repair_version": 16,
     "changed": false,
     "status": "clean",
-    "active_stories_before": 827,
-    "active_stories_after": 827,
+    "active_stories_before": 840,
+    "active_stories_after": 840,
     "quarantined_story_count": 0,
     "quarantined_story_ids": [],
     "quarantine_reasons": {},
@@ -746,111 +695,25 @@
     "timeline_coherence_new_story_ids": [],
     "remaining_timeline_coherence_violations": 0,
     "timeline_coherence_violation_story_ids": [],
-    "incident_anchor_to_story_count": 29,
+    "incident_anchor_to_story_count": 31,
     "unified_incident_groups_resolved": 0,
     "unified_incident_story_records_removed": 0,
     "remaining_unified_incident_groups": 0,
-    "generated_at": "2026-12-03T00:58:18Z",
-    "quarantined_story_records_retained": 55,
-    "active_story_count": 845
+    "generated_at": "2026-12-03T13:07:46Z",
+    "quarantined_story_records_retained": 60,
+    "active_story_count": 853
   },
   "stories": {
-    "total": 606,
+    "total": 614,
     "importance_levels": {
       "breaking": 36,
-      "high": 72,
-      "normal": 185,
-      "low": 313,
+      "high": 73,
+      "normal": 188,
+      "low": 317,
       "archived": 0
     },
-    "average_importance": 28.32,
+    "average_importance": 28.27,
     "top": [
-      {
-        "story_id": "story_000861",
-        "title": "Supreme Court to hear arguments today on banning AR-15s",
-        "score": 100,
-        "editorial_priority": 100,
-        "editorial_score": 100,
-        "score_breakdown": {
-          "score": 100,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 18.36
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
-          },
-          {
-            "code": "public_safety",
-            "label": "Public-safety event",
-            "points": 10
-          },
-          {
-            "code": "single_death",
-            "label": "Death reported",
-            "points": 6
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "District Of Columbia",
-            "Connecticut",
-            "Washington",
-            "Illinois",
-            "Maryland",
-            "New York"
-          ],
-          "places": [
-            "District Of Columbia",
-            "Connecticut",
-            "Washington",
-            "Illinois",
-            "Maryland",
-            "New York"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-12-02T06:37:07+00:00",
-          "hours_since_update": 18.36,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
       {
         "story_id": "story_000893",
         "title": "Judge grills DOJ official over misconduct claims in failed case against ICE protesters",
@@ -861,10 +724,10 @@
           "score": 100,
           "importance": 100,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 0.9
+          "age_hours": 13.05
         },
         "level": "breaking",
         "importance_reasons": [
@@ -916,10 +779,102 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
+          "state": "active",
+          "reason": "Single-event story is current",
           "last_updated": "2026-12-03T00:04:58+00:00",
-          "hours_since_update": 0.9,
+          "hours_since_update": 13.05,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000861",
+        "title": "Supreme Court to hear arguments today on banning AR-15s",
+        "score": 100,
+        "editorial_priority": 96,
+        "editorial_score": 96,
+        "score_breakdown": {
+          "score": 96,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.132,
+          "source_trust": 94,
+          "age_hours": 30.52
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "court_action",
+            "label": "Significant court/criminal-justice action",
+            "points": 15
+          },
+          {
+            "code": "public_safety",
+            "label": "Public-safety event",
+            "points": 10
+          },
+          {
+            "code": "single_death",
+            "label": "Death reported",
+            "points": 6
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "District Of Columbia",
+            "Washington Dc",
+            "Connecticut",
+            "Washington",
+            "Maryland",
+            "New York",
+            "Illinois",
+            "Hawaii",
+            "Texas"
+          ],
+          "places": [
+            "District Of Columbia",
+            "Washington Dc",
+            "Connecticut",
+            "Washington",
+            "Maryland",
+            "New York",
+            "Illinois",
+            "Hawaii",
+            "Texas"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 2,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-12-02T06:37:07+00:00",
+          "hours_since_update": 30.52,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -937,7 +892,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 50.21
+          "age_hours": 62.37
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1005,7 +960,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-30T22:45:39+00:00",
-          "hours_since_update": 50.21,
+          "hours_since_update": 62.37,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1014,16 +969,16 @@
         "story_id": "story_000892",
         "title": "Lutnick to testify about Nvidia before Senate panel, official says",
         "score": 82,
-        "editorial_priority": 92,
-        "editorial_score": 92,
+        "editorial_priority": 87,
+        "editorial_score": 87,
         "score_breakdown": {
-          "score": 92,
+          "score": 87,
           "importance": 82,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 5.56
+          "age_hours": 17.71
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1070,85 +1025,10 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
+          "state": "active",
+          "reason": "Single-event story is current",
           "last_updated": "2026-12-02T19:25:10+00:00",
-          "hours_since_update": 5.56,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000803",
-        "title": "Fort Hood gunman goes to court in a last-minute bid to stop execution",
-        "score": 100,
-        "editorial_priority": 86,
-        "editorial_score": 86,
-        "score_breakdown": {
-          "score": 86,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.85,
-          "source_multiplier": 1.015,
-          "source_trust": 55,
-          "age_hours": 69.86
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "public_safety",
-            "label": "Public-safety event",
-            "points": 10
-          },
-          {
-            "code": "multi_fatality",
-            "label": "Large multi-fatality event",
-            "points": 30
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "Washington",
-            "Kansas",
-            "Texas"
-          ],
-          "places": [
-            "Washington",
-            "Kansas",
-            "Texas"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-11-30T03:07:05+00:00",
-          "hours_since_update": 69.86,
+          "hours_since_update": 17.71,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1166,7 +1046,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 34.41
+          "age_hours": 46.56
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1219,7 +1099,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-12-01T14:34:09+00:00",
-          "hours_since_update": 34.41,
+          "hours_since_update": 46.56,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1228,16 +1108,16 @@
         "story_id": "story_000876",
         "title": "German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine, officials say",
         "score": 75,
-        "editorial_priority": 85,
-        "editorial_score": 85,
+        "editorial_priority": 81,
+        "editorial_score": 81,
         "score_breakdown": {
-          "score": 85,
+          "score": 81,
           "importance": 75,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 2.59
+          "age_hours": 14.74
         },
         "level": "high",
         "importance_reasons": [
@@ -1276,88 +1156,8 @@
           "state": "developing",
           "reason": "Multiple events or follow-up decisions show the story is evolving",
           "last_updated": "2026-12-02T22:23:32+00:00",
-          "hours_since_update": 2.59,
+          "hours_since_update": 14.74,
           "event_count": 2,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000804",
-        "title": "EXCLUSIVE: Trump’s DC crime crackdown tops 20,000 arrests as more Americans say capital is safe",
-        "score": 93,
-        "editorial_priority": 80,
-        "editorial_score": 80,
-        "score_breakdown": {
-          "score": 80,
-          "importance": 93,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.85,
-          "source_multiplier": 1.015,
-          "source_trust": 55,
-          "age_hours": 66.96
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "public_safety",
-            "label": "Public-safety event",
-            "points": 10
-          },
-          {
-            "code": "single_death",
-            "label": "Death reported",
-            "points": 6
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "West Virginia",
-            "Washington",
-            "Virginia"
-          ],
-          "places": [
-            "West Virginia",
-            "Washington",
-            "Virginia"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-11-30T06:00:47+00:00",
-          "hours_since_update": 66.96,
-          "event_count": 1,
           "timeline_entries": 1
         }
       },
@@ -1374,7 +1174,7 @@
           "freshness_multiplier": 0.95,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 7.16
+          "age_hours": 19.32
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1425,10 +1225,10 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
+          "state": "active",
+          "reason": "Single-event story is current",
           "last_updated": "2026-12-02T17:48:43+00:00",
-          "hours_since_update": 7.16,
+          "hours_since_update": 19.32,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1446,7 +1246,7 @@
           "freshness_multiplier": 0.95,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 6.54
+          "age_hours": 18.69
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1491,10 +1291,10 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
+          "state": "active",
+          "reason": "Single-event story is current",
           "last_updated": "2026-12-02T18:26:31+00:00",
-          "hours_since_update": 6.54,
+          "hours_since_update": 18.69,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1512,7 +1312,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 133.11
+          "age_hours": 145.27
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1571,7 +1371,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-27T11:51:50+00:00",
-          "hours_since_update": 133.11,
+          "hours_since_update": 145.27,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1589,7 +1389,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 123.57
+          "age_hours": 135.73
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1656,32 +1456,32 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-27T21:24:10+00:00",
-          "hours_since_update": 123.57,
+          "hours_since_update": 135.73,
           "event_count": 1,
           "timeline_entries": 1
         }
       },
       {
-        "story_id": "story_000862",
-        "title": "Congress turns up heat on Nvidia as top lawyer faces questions over suspected Chinese spy ties",
-        "score": 77,
-        "editorial_priority": 74,
-        "editorial_score": 74,
+        "story_id": "story_000911",
+        "title": "Russian diesel tankers blocked from entering New Jersey port",
+        "score": 70,
+        "editorial_priority": 79,
+        "editorial_score": 79,
         "score_breakdown": {
-          "score": 74,
-          "importance": 77,
+          "score": 79,
+          "importance": 70,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.015,
-          "source_trust": 55,
-          "age_hours": 18.96
+          "freshness_multiplier": 1.0,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 5.5
         },
         "level": "high",
         "importance_reasons": [
           {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
           },
           {
             "code": "war_diplomacy",
@@ -1698,10 +1498,10 @@
           "scope": "us_national",
           "score": 100,
           "regions": [
-            "New York"
+            "New Jersey"
           ],
           "places": [
-            "New York"
+            "New Jersey"
           ]
         },
         "editorial_proximity": {
@@ -1716,8 +1516,8 @@
         "lifecycle": {
           "state": "active",
           "reason": "Single-event story is current",
-          "last_updated": "2026-12-02T06:00:52+00:00",
-          "hours_since_update": 18.96,
+          "last_updated": "2026-12-03T07:37:58+00:00",
+          "hours_since_update": 5.5,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1735,7 +1535,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 122.8
+          "age_hours": 134.95
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1779,7 +1579,82 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-27T22:10:46+00:00",
-          "hours_since_update": 122.8,
+          "hours_since_update": 134.95,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000803",
+        "title": "Fort Hood gunman goes to court in a last-minute bid to stop execution",
+        "score": 100,
+        "editorial_priority": 71,
+        "editorial_score": 71,
+        "score_breakdown": {
+          "score": 71,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.7,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 82.02
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "public_safety",
+            "label": "Public-safety event",
+            "points": 10
+          },
+          {
+            "code": "multi_fatality",
+            "label": "Large multi-fatality event",
+            "points": 30
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "Washington",
+            "Kansas",
+            "Texas"
+          ],
+          "places": [
+            "Washington",
+            "Kansas",
+            "Texas"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "ongoing",
+          "reason": "Story is older than 48 hours but remains within the active news window",
+          "last_updated": "2026-11-30T03:07:05+00:00",
+          "hours_since_update": 82.02,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1797,7 +1672,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 56.87
+          "age_hours": 69.03
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1845,7 +1720,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-30T16:06:25+00:00",
-          "hours_since_update": 56.87,
+          "hours_since_update": 69.03,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1863,7 +1738,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 32.26
+          "age_hours": 44.41
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1919,7 +1794,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-12-01T16:43:14+00:00",
-          "hours_since_update": 32.26,
+          "hours_since_update": 44.41,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1937,7 +1812,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 115.44
+          "age_hours": 127.6
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1990,7 +1865,148 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-28T05:32:06+00:00",
-          "hours_since_update": 115.44,
+          "hours_since_update": 127.6,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000804",
+        "title": "EXCLUSIVE: Trump’s DC crime crackdown tops 20,000 arrests as more Americans say capital is safe",
+        "score": 93,
+        "editorial_priority": 66,
+        "editorial_score": 66,
+        "score_breakdown": {
+          "score": 66,
+          "importance": 93,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.7,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 79.12
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "public_safety",
+            "label": "Public-safety event",
+            "points": 10
+          },
+          {
+            "code": "single_death",
+            "label": "Death reported",
+            "points": 6
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "West Virginia",
+            "Washington",
+            "Virginia"
+          ],
+          "places": [
+            "West Virginia",
+            "Washington",
+            "Virginia"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "ongoing",
+          "reason": "Story is older than 48 hours but remains within the active news window",
+          "last_updated": "2026-11-30T06:00:47+00:00",
+          "hours_since_update": 79.12,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_000862",
+        "title": "Congress turns up heat on Nvidia as top lawyer faces questions over suspected Chinese spy ties",
+        "score": 77,
+        "editorial_priority": 66,
+        "editorial_score": 66,
+        "score_breakdown": {
+          "score": 66,
+          "importance": 77,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 31.12
+        },
+        "level": "high",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "New York"
+          ],
+          "places": [
+            "New York"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-12-02T06:00:52+00:00",
+          "hours_since_update": 31.12,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1999,16 +2015,16 @@
         "story_id": "story_000890",
         "title": "How many Americans have died of measles? Why the CDC and states disagree on the toll",
         "score": 61,
-        "editorial_priority": 69,
-        "editorial_score": 69,
+        "editorial_priority": 65,
+        "editorial_score": 65,
         "score_breakdown": {
-          "score": 69,
+          "score": 65,
           "importance": 61,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 2.04
+          "age_hours": 14.19
         },
         "level": "high",
         "importance_reasons": [
@@ -2041,9 +2057,9 @@
             "California",
             "New Mexico",
             "Wisconsin",
-            "Virginia",
-            "Colorado",
             "New York",
+            "Colorado",
+            "Virginia",
             "Texas"
           ],
           "places": [
@@ -2051,9 +2067,9 @@
             "California",
             "New Mexico",
             "Wisconsin",
-            "Virginia",
-            "Colorado",
             "New York",
+            "Colorado",
+            "Virginia",
             "Texas"
           ]
         },
@@ -2070,68 +2086,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-12-02T22:56:26+00:00",
-          "hours_since_update": 2.04,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000860",
-        "title": "Supreme Court weighs the \"most dangerous six-pack in history\"",
-        "score": 62,
-        "editorial_priority": 66,
-        "editorial_score": 66,
-        "score_breakdown": {
-          "score": 66,
-          "importance": 62,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 18.28
-        },
-        "level": "high",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "Alaska"
-          ],
-          "places": [
-            "Alaska"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-12-02T06:41:56+00:00",
-          "hours_since_update": 18.28,
+          "hours_since_update": 14.19,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -2149,7 +2104,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 123.23
+          "age_hours": 135.38
         },
         "level": "breaking",
         "importance_reasons": [
@@ -2193,7 +2148,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-11-27T21:44:55+00:00",
-          "hours_since_update": 123.23,
+          "hours_since_update": 135.38,
           "event_count": 1,
           "timeline_entries": 1
         }
