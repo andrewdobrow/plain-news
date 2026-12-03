@@ -1,7 +1,7 @@
 # Plain — current published edition
 
-**Edition generated:** 2026-12-03 8:09 AM EST
-**App update label:** 8:00 AM ET
+**Edition generated:** 2026-12-03 6:08 PM EST
+**App update label:** 6:00 PM ET
 
 Exactly the published app feed, in display order. All times are Eastern Time. 
 Source publication time is distinct from the first time a full Plain article was archived. 
@@ -10,32 +10,32 @@ Missing exact times are identified rather than guessed.
 
 | Section | Hero | Supporting cards | Total |
 |---|---|---:|---:|
-| Top News | Trump plans to sign permitting overhaul with rules on data-center power costs | 6 | 7 |
-| U.S. | Supreme Court to hear challenge to state and local AR-15 bans | 5 | 6 |
-| Politics | Federal watchdog finds ICE cut key training as it expanded deportation workforce | 5 | 6 |
-| World | Xi and Kim agree to deepen China-North Korea cooperation | 5 | 6 |
-| Business | Trump plans to sign permitting overhaul with rules on data-center power costs | 5 | 6 |
-| Tech & Science | Major tech companies back U.S. call to upgrade encryption as AI risks grow | 5 | 6 |
-| Sports | Manchester United loss gives Pochettino worst start in 105 years | 5 | 6 |
-| Entertainment | New York City leads in feature film production as officials court shoots | 5 | 6 |
+| Top News | Trump enacts energy permitting overhaul, praises bipartisan sponsors | 6 | 7 |
+| U.S. | One-third of Americans skipped needed medical care because of cost, survey finds | 5 | 6 |
+| Politics | Warren accuses Nvidia’s Huang of lying to Congress; Schumer vows more investigations | 5 | 6 |
+| World | Saudi Arabia says Houthi missile debris injures four in central Riyadh | 5 | 6 |
+| Business | Trump enacts energy permitting overhaul, praises bipartisan sponsors | 5 | 6 |
+| Tech & Science | NSA urges stronger encryption defenses as AI and quantum computing advance | 5 | 6 |
+| Sports | Madison Booker scores 32 as No. 5 Texas beats No. 3 Louisville | 5 | 6 |
+| Entertainment | Hollywood asks Oregon film workers to press Wyden on production tax credit | 5 | 6 |
 
 ## Top News
 
 | Placement | Headline | Source date & time (ET) | First archived by Plain (ET) | Coverage | Date basis |
 |---|---|---|---|---|---|
-| **Hero** | Trump plans to sign permitting overhaul with rules on data-center power costs | 2026-12-03 7:38 AM EST | 2026-12-03 8:08 AM EST | Current edition · Business | source timestamp |
-| Card 1 | Trump says U.S. no longer needs deal to end Iran war | 2026-12-02 5:33 PM EST | — | Current edition · Politics | source timestamp |
-| Card 2 | Pentagon confirms China tested a space-based weapon | 2026-12-02 7:54 PM EST | — | Current edition · Tech & Science | source timestamp |
-| Card 3 | Supreme Court to hear challenge to state and local AR-15 bans | 2026-12-03 6:04 AM EST | — | Current edition · U.S. | source timestamp |
-| Card 4 | Russian strikes damage Ukraine’s transport network, kill six in Kharkiv | 2026-12-02 7:26 AM EST | — | Current edition · World | source timestamp |
-| Card 5 | States report 15 deaths among people with measles; CDC counts 12 | 2026-12-02 5:56 PM EST | — | Current edition · U.S. | source timestamp |
-| Card 6 | Ford recalls more than 700,000 U.S. vehicles over potential carbon monoxide leaks | 2026-12-02 4:35 PM EST | 2026-12-02 6:07 PM EST | Current edition · Business | source timestamp |
+| **Hero** | Trump enacts energy permitting overhaul, praises bipartisan sponsors | 2026-12-03 3:50 PM EST | 2026-12-03 8:08 AM EST | Current edition · Business | source timestamp |
+| Card 1 | Saudi Arabia says Houthi missile debris injures four in central Riyadh | 2026-12-03 5:39 PM EST | 2026-12-03 6:07 PM EST | Current edition · World | source timestamp |
+| Card 2 | Russian strike kills at least five at Kyiv shopping center | 2026-12-03 5:21 PM EST | — | Current edition · World | source timestamp |
+| Card 3 | ICE reduced recruit training without documented analysis, watchdog finds | 2026-12-02 10:41 PM EST | — | Current edition · U.S. | source timestamp |
+| Card 4 | States report 15 deaths among people with measles; CDC counts 12 | 2026-12-02 5:56 PM EST | — | Current edition · U.S. | source timestamp |
+| Card 5 | Pennsylvania adds 64 measles cases, bringing 2026 total to 1,771 | 2026-12-02 5:11 PM EST | 2026-12-02 6:07 PM EST | Current edition · U.S. | source timestamp |
+| Card 6 | Warren accuses Nvidia’s Huang of lying to Congress; Schumer vows more investigations | 2026-12-03 5:38 PM EST | 2026-12-03 6:07 PM EST | Current edition · Politics | source timestamp |
 
 ## U.S.
 
 | Placement | Headline | Source date & time (ET) | First archived by Plain (ET) | Coverage | Date basis |
 |---|---|---|---|---|---|
-| **Hero** | Supreme Court to hear challenge to state and local AR-15 bans | 2026-12-03 6:04 AM EST | — | Current edition | source timestamp |
+| **Hero** | One-third of Americans skipped needed medical care because of cost, survey finds | 2026-12-03 5:54 PM EST | 2026-12-03 6:07 PM EST | Current edition | source timestamp |
 | Card 1 | ICE reduced recruit training without documented analysis, watchdog finds | 2026-12-02 10:41 PM EST | — | Current edition | source timestamp |
 | Card 2 | Army review and soldiers differ over protection before fatal Kuwait strike | 2026-12-02 6:26 PM EST | — | Current edition | source timestamp |
 | Card 3 | States report 15 deaths among people with measles; CDC counts 12 | 2026-12-02 5:56 PM EST | — | Current edition | source timestamp |
@@ -46,29 +46,29 @@ Missing exact times are identified rather than guessed.
 
 | Placement | Headline | Source date & time (ET) | First archived by Plain (ET) | Coverage | Date basis |
 |---|---|---|---|---|---|
-| **Hero** | Federal watchdog finds ICE cut key training as it expanded deportation workforce | 2026-12-02 10:41 PM EST | 2026-12-03 8:08 AM EST | Current edition | source timestamp |
-| Card 1 | Congress passes Baaja permitting overhaul | 2026-12-03 7:30 AM EST | — | Current edition | source timestamp |
-| Card 2 | Lutnick scheduled for Dec. 17 Senate interview on Nvidia | 2026-12-02 7:25 PM EST | — | Current edition | source timestamp |
-| Card 3 | Judge questions prosecutor as she weighs outside counsel for contempt case | 2026-12-02 7:04 PM EST | — | Current edition | source timestamp |
-| Card 4 | Proposed federal school meal rules would cut sugar and increase protein | 2026-12-02 6:21 PM EST | 2026-12-02 7:59 PM EST | Current edition | source timestamp |
-| Card 5 | Trump says U.S. no longer needs deal to end Iran war | 2026-12-02 5:33 PM EST | — | Current edition | source timestamp |
+| **Hero** | Warren accuses Nvidia’s Huang of lying to Congress; Schumer vows more investigations | 2026-12-03 5:38 PM EST | 2026-12-03 6:07 PM EST | Current edition | source timestamp |
+| Card 1 | Watchdog says reduced ICE training weakened readiness for more than 2,200 officers | 2026-12-03 2:15 PM EST | — | Current edition | source timestamp |
+| Card 2 | Congress passes Baaja permitting overhaul | 2026-12-03 7:30 AM EST | — | Current edition | source timestamp |
+| Card 3 | Federal watchdog finds ICE cut key training as it expanded deportation workforce | 2026-12-02 10:41 PM EST | 2026-12-03 8:08 AM EST | Current edition | source timestamp |
+| Card 4 | Lutnick scheduled for Dec. 17 Senate interview on Nvidia | 2026-12-02 7:25 PM EST | — | Current edition | source timestamp |
+| Card 5 | Judge questions prosecutor as she weighs outside counsel for contempt case | 2026-12-02 7:04 PM EST | — | Current edition | source timestamp |
 
 ## World
 
 | Placement | Headline | Source date & time (ET) | First archived by Plain (ET) | Coverage | Date basis |
 |---|---|---|---|---|---|
-| **Hero** | Xi and Kim agree to deepen China-North Korea cooperation | 2026-12-02 7:22 PM EST | 2026-12-03 8:08 AM EST | Current edition | source timestamp |
-| Card 1 | UN chief urges action to avert famine in Somalia, South Sudan and Sudan | 2026-12-02 7:15 PM EST | — | Current edition | source timestamp |
-| Card 2 | UN fears hundreds dead after migrant boat incident off Mauritania | 2026-12-02 3:42 PM EST | 2026-12-02 6:07 PM EST | Current edition | source timestamp |
-| Card 3 | Russian strikes damage Ukraine’s transport network, kill six in Kharkiv | 2026-12-02 7:26 AM EST | — | Current edition | source timestamp |
-| Card 4 | Rubio warns NATO ministers that Ukraine war could spread into broader conflict | 2026-12-02 7:17 AM EST | 2026-12-02 8:08 AM EST | Current edition | source timestamp |
-| Card 5 | UN migration agency to end aid for U.S. deportees in Cameroon over unmet rights protections | 2026-12-01 5:24 PM EST | 2026-12-01 6:08 PM EST | Current edition | source timestamp |
+| **Hero** | Saudi Arabia says Houthi missile debris injures four in central Riyadh | 2026-12-03 5:39 PM EST | 2026-12-03 6:07 PM EST | Current edition | source timestamp |
+| Card 1 | Russian strike kills at least five at Kyiv shopping center | 2026-12-03 5:21 PM EST | — | Current edition | source timestamp |
+| Card 2 | Xi and Kim agree to deepen China-North Korea cooperation | 2026-12-02 7:22 PM EST | 2026-12-03 8:08 AM EST | Current edition | source timestamp |
+| Card 3 | UN chief urges action to avert famine in Somalia, South Sudan and Sudan | 2026-12-02 7:15 PM EST | — | Current edition | source timestamp |
+| Card 4 | UN fears hundreds dead after migrant boat incident off Mauritania | 2026-12-02 3:42 PM EST | 2026-12-02 6:07 PM EST | Current edition | source timestamp |
+| Card 5 | Russian strikes damage Ukraine’s transport network, kill six in Kharkiv | 2026-12-02 7:26 AM EST | — | Current edition | source timestamp |
 
 ## Business
 
 | Placement | Headline | Source date & time (ET) | First archived by Plain (ET) | Coverage | Date basis |
 |---|---|---|---|---|---|
-| **Hero** | Trump plans to sign permitting overhaul with rules on data-center power costs | 2026-12-03 7:38 AM EST | 2026-12-03 8:08 AM EST | Current edition | source timestamp |
+| **Hero** | Trump enacts energy permitting overhaul, praises bipartisan sponsors | 2026-12-03 3:50 PM EST | 2026-12-03 8:08 AM EST | Current edition | source timestamp |
 | Card 1 | Russian diesel tankers denied docking in New Jersey | 2026-12-03 7:37 AM EST | — | Current edition | source timestamp |
 | Card 2 | Realtor.com forecasts U.S. asking rents will rise 1.9% in 2027 | 2026-12-02 5:35 PM EST | 2026-12-02 7:59 PM EST | Current edition | source timestamp |
 | Card 3 | Ford recalls more than 700,000 U.S. vehicles over potential carbon monoxide leaks | 2026-12-02 4:35 PM EST | 2026-12-02 6:07 PM EST | Current edition | source timestamp |
@@ -79,31 +79,31 @@ Missing exact times are identified rather than guessed.
 
 | Placement | Headline | Source date & time (ET) | First archived by Plain (ET) | Coverage | Date basis |
 |---|---|---|---|---|---|
-| **Hero** | Major tech companies back U.S. call to upgrade encryption as AI risks grow | 2026-12-03 7:34 AM EST | 2026-12-03 8:08 AM EST | Current edition | source timestamp |
-| Card 1 | Pentagon confirms China tested a space-based weapon | 2026-12-02 7:54 PM EST | — | Current edition | source timestamp |
-| Card 2 | Apple acknowledges iPhone Duo display issue as buyers report hinge problems | 2026-12-02 6:04 PM EST | — | Current edition | source timestamp |
-| Card 3 | Apple’s first foldable iPhone faces replacement-screen shortages | 2026-12-02 5:44 PM EST | — | Current edition | source timestamp |
-| Card 4 | Google launches Gemini 4 Live with faster replies and live-video monitoring | 2026-12-02 2:01 PM EST | 2026-12-02 6:07 PM EST | Current edition | source timestamp |
-| Card 5 | UK restores universal credit website after cyberattack | 2026-12-02 7:46 AM EST | — | Current edition | source timestamp |
+| **Hero** | NSA urges stronger encryption defenses as AI and quantum computing advance | 2026-12-03 3:34 PM EST | 2026-12-03 6:07 PM EST | Current edition | source timestamp |
+| Card 1 | Trump backs congressional Nvidia investigation over alleged chip diversions to China | 2026-12-03 5:46 PM EST | — | Current edition | source timestamp |
+| Card 2 | Major tech companies back U.S. call to upgrade encryption as AI risks grow | 2026-12-03 7:34 AM EST | 2026-12-03 8:08 AM EST | Current edition | source timestamp |
+| Card 3 | Pentagon confirms China tested a space-based weapon | 2026-12-02 7:54 PM EST | — | Current edition | source timestamp |
+| Card 4 | Apple acknowledges iPhone Duo display issue as buyers report hinge problems | 2026-12-02 6:04 PM EST | — | Current edition | source timestamp |
+| Card 5 | Apple’s first foldable iPhone faces replacement-screen shortages | 2026-12-02 5:44 PM EST | — | Current edition | source timestamp |
 
 ## Sports
 
 | Placement | Headline | Source date & time (ET) | First archived by Plain (ET) | Coverage | Date basis |
 |---|---|---|---|---|---|
-| **Hero** | Manchester United loss gives Pochettino worst start in 105 years | 2026-12-02 7:16 PM EST | 2026-12-02 7:59 PM EST | Current edition | source timestamp |
-| Card 1 | Barcola’s first Premier League goal gives Liverpool late win | 2026-12-02 6:58 PM EST | — | Current edition | source timestamp |
-| Card 2 | NFC East-leading Giants claim active sacks leader Von Miller after Dallas release | 2026-12-02 5:49 PM EST | 2026-12-02 6:07 PM EST | Current edition | source timestamp |
-| Card 3 | Brian Madjo, 17, becomes Aston Villa’s youngest Premier League scorer in comeback win | 2026-12-02 5:26 PM EST | — | Current edition | source timestamp |
-| Card 4 | Australia wins fifth T20 by 33 runs; England takes series 3-2 | 2026-12-02 7:48 AM EST | 2026-12-02 8:08 AM EST | Current edition | source timestamp |
-| Card 5 | MLB owners expected to lock out players as labor deal nears expiration | 2026-12-01 5:32 PM EST | 2026-12-01 6:08 PM EST | Current edition | source timestamp |
+| **Hero** | Madison Booker scores 32 as No. 5 Texas beats No. 3 Louisville | 2026-12-03 6:00 PM EST | 2026-12-03 6:07 PM EST | Current edition | source timestamp |
+| Card 1 | Illinois lawmakers approve path to new Bears stadium | 2026-12-03 5:56 PM EST | — | Current edition | source timestamp |
+| Card 2 | Manchester United loss gives Pochettino worst start in 105 years | 2026-12-02 7:16 PM EST | 2026-12-02 7:59 PM EST | Current edition | source timestamp |
+| Card 3 | Barcola’s first Premier League goal gives Liverpool late win | 2026-12-02 6:58 PM EST | — | Current edition | source timestamp |
+| Card 4 | NFC East-leading Giants claim active sacks leader Von Miller after Dallas release | 2026-12-02 5:49 PM EST | 2026-12-02 6:07 PM EST | Current edition | source timestamp |
+| Card 5 | Brian Madjo, 17, becomes Aston Villa’s youngest Premier League scorer in comeback win | 2026-12-02 5:26 PM EST | — | Current edition | source timestamp |
 
 ## Entertainment
 
 | Placement | Headline | Source date & time (ET) | First archived by Plain (ET) | Coverage | Date basis |
 |---|---|---|---|---|---|
-| **Hero** | New York City leads in feature film production as officials court shoots | 2026-12-03 7:34 AM EST | 2026-12-03 8:08 AM EST | Current edition | source timestamp |
-| Card 1 | BBC Studios and RoseBerry to adapt EastEnders and Silent Witness for smartphones | 2026-12-03 7:13 AM EST | — | Current edition | source timestamp |
-| Card 2 | Chi McBride, ‘Boston Public’ and ‘Hawaii Five-0’ actor, dies at 65 | 2026-12-02 7:49 PM EST | — | Current edition | source timestamp |
-| Card 3 | Maceo Parker, saxophonist who helped shape funk with James Brown, Parliament and Prince, dies at 83 | 2026-12-02 6:34 PM EST | 2026-12-02 7:59 PM EST | Current edition | source timestamp |
-| Card 4 | Maceo Parker dies at 83; George Clinton honors longtime collaborator | 2026-12-02 3:34 PM EST | 2026-12-02 6:07 PM EST | Current edition | source timestamp |
-| Card 5 | Steve Martin remembers Michael Caine and their comedy partnership | 2026-12-02 12:09 PM EST | — | Current edition | source timestamp |
+| **Hero** | Hollywood asks Oregon film workers to press Wyden on production tax credit | 2026-12-03 5:46 PM EST | 2026-12-03 6:07 PM EST | Current edition | source timestamp |
+| Card 1 | New York City leads in feature film production as officials court shoots | 2026-12-03 7:34 AM EST | 2026-12-03 8:08 AM EST | Current edition | source timestamp |
+| Card 2 | BBC Studios and RoseBerry to adapt EastEnders and Silent Witness for smartphones | 2026-12-03 7:13 AM EST | — | Current edition | source timestamp |
+| Card 3 | Chi McBride, ‘Boston Public’ and ‘Hawaii Five-0’ actor, dies at 65 | 2026-12-02 7:49 PM EST | — | Current edition | source timestamp |
+| Card 4 | Maceo Parker, saxophonist who helped shape funk with James Brown, Parliament and Prince, dies at 83 | 2026-12-02 6:34 PM EST | 2026-12-02 7:59 PM EST | Current edition | source timestamp |
+| Card 5 | Maceo Parker dies at 83; George Clinton honors longtime collaborator | 2026-12-02 3:34 PM EST | 2026-12-02 6:07 PM EST | Current edition | source timestamp |
