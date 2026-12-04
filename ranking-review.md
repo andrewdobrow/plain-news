@@ -4,41 +4,41 @@
 
 ## Hero
 
-- Current: **Trump enacts energy permitting overhaul, praises bipartisan sponsors**
-- Recommended: **Warren accuses Nvidia’s Huang of lying to Congress; Schumer vows more investigations**
-- Recommendation: CHANGE (not enforced)
+- Current: **Trump says Fed chair Warsh praised U.S. growth, voices concern about higher rates**
+- Recommended: **Trump says Fed chair Warsh praised U.S. growth, voices concern about higher rates**
+- Recommendation: KEEP (not enforced)
 
 ## Top Stories deck
 
 | Rank | Current | Recommended | Score | Why |
 | ---: | --- | --- | ---: | --- |
-| 1 | One-third of Americans skipped needed medical care because of cost, survey finds | Warren accuses Nvidia’s Huang of lying to Congress; Schumer vows more investigations | 95 | importance 100; freshness 99.98; urgency 8/10 |
-| 2 | ICE reduced recruit training without documented analysis, watchdog finds | Russian strike kills at least five at Kyiv shopping center | 90 | importance 80; freshness 98.71; urgency 9/10 |
-| 3 | Army review and soldiers differ over protection before fatal Kuwait strike | Trump backs congressional Nvidia investigation over alleged chip diversions to China | 84 | importance 77; freshness 99.39; urgency 7/10 |
-| 4 | States report 15 deaths among people with measles; CDC counts 12 | Judge questions prosecutor as she weighs outside counsel for contempt case | 83 | importance 100; freshness 61.59; urgency 7/10 |
-| 5 | Appeals court lifts stay on Hasan execution, clearing way for first U.S. military execution since 1961 | Russian diesel tankers denied docking in New Jersey | 78 | importance 70; freshness 74.17; urgency 8/10 |
-| 6 | Pennsylvania adds 64 measles cases, bringing 2026 total to 1,771 | Pennsylvania adds 64 measles cases, bringing 2026 total to 1,771 | 52 | position locked: identity_conflict |
-| 7 | Warren accuses Nvidia’s Huang of lying to Congress; Schumer vows more investigations | NSA urges stronger encryption defenses as AI and quantum computing advance | 77 | importance 47; freshness 99.98; urgency 8/10 |
-| 8 | Watchdog says reduced ICE training weakened readiness for more than 2,200 officers | Saudi Arabia says Houthi missile debris injures four in central Riyadh | 74 | importance 46; freshness 99.98; urgency 9/10 |
-| 9 | Congress passes Baaja permitting overhaul | Army review and soldiers differ over protection before fatal Kuwait strike | 73 | importance 83; freshness 52.19; urgency 7/10 |
-| 10 | Lutnick scheduled for Dec. 17 Senate interview on Nvidia | Lutnick scheduled for Dec. 17 Senate interview on Nvidia | 78 | importance 82; freshness 53.82; urgency 8/10; -6 category saturation |
-| 11 | Judge questions prosecutor as she weighs outside counsel for contempt case | Hollywood asks Oregon film workers to press Wyden on production tax credit | 72 | importance 47; freshness 99.98; urgency 6/10 |
-| 12 | Saudi Arabia says Houthi missile debris injures four in central Riyadh | Illinois lawmakers approve path to new Bears stadium | 69 | importance 47; freshness 99.67; urgency 6/10 |
+| 1 | Transgender women allege abuse, isolation and denial of care in ICE detention nationwide | Warren accuses Nvidia’s Huang of lying to Congress; Schumer vows more investigations | 89 | importance 100; freshness 76.62; urgency 8/10 |
+| 2 | Army reschedules Fort Hood shooter’s execution after appeals court ruling | Nvidia chief tells senators he believes its AI chips were smuggled into China | 89 | importance 82; freshness 100.0; urgency 8/10 |
+| 3 | One-third of Americans skipped needed medical care because of cost, survey finds | Army reschedules Fort Hood shooter’s execution after appeals court ruling | 88 | importance 100; freshness 69.35; urgency 8/10 |
+| 4 | ICE reduced recruit training without documented analysis, watchdog finds | Senators question Nvidia chief over chip smuggling, authorize possible Lutnick subpoena | 87 | importance 77; freshness 98.31; urgency 8/10 |
+| 5 | Army review and soldiers differ over protection before fatal Kuwait strike | Russian strike kills at least five at Kyiv shopping center | 85 | importance 80; freshness 75.35; urgency 9/10 |
+| 6 | States report 15 deaths among people with measles; CDC counts 12 | Trump says Fed chief Warsh praised growth as rate increase looms | 83 | importance 100; freshness 82.12; urgency 6/10 |
+| 7 | Judge allows five claims over immigration judge’s firing to proceed | Leaked draft details national quotas for UK-EU youth mobility scheme | 79 | importance 72; freshness 93.44; urgency 6/10 |
+| 8 | Senators question Nvidia chief over chip smuggling, authorize possible Lutnick subpoena | Judge allows five claims over immigration judge’s firing to proceed | 84 | importance 77; freshness 100.0; urgency 8/10; -6 category saturation |
+| 9 | Warren accuses Nvidia’s Huang of lying to Congress; Schumer vows more investigations | Trump enacts energy permitting overhaul, praises bipartisan sponsors | 79 | importance 100; freshness 60.0; urgency 5/10; -6 category saturation |
+| 10 | Watchdog says reduced ICE training weakened readiness for more than 2,200 officers | Army review and soldiers differ over protection before fatal Kuwait strike | 67 | importance 83; freshness 28.82; urgency 7/10 |
+| 11 | Congress passes Baaja permitting overhaul | Astronomers warn SpaceX’s 1 million data-center satellites could alter night sky | 66 | importance 15; freshness 100.0; urgency 8/10 |
+| 12 | U.S. military tightens off-base rules across Japan after Marine accused of killing woman | Hollywood asks Oregon film workers to press Wyden on production tax credit | 65 | importance 47; freshness 76.62; urgency 5/10 |
 
 ## Recommended moves
 
-- **Hollywood asks Oregon film workers to press Wyden on production tax credit**: 36 → 11 — importance 47; freshness 99.98; urgency 6/10
-- **Trump backs congressional Nvidia investigation over alleged chip diversions to China**: 25 → 3 — importance 77; freshness 99.39; urgency 7/10
-- **Illinois lawmakers approve path to new Bears stadium**: 31 → 12 — importance 47; freshness 99.67; urgency 6/10
-- **NSA urges stronger encryption defenses as AI and quantum computing advance**: 24 → 7 — importance 47; freshness 99.98; urgency 8/10
-- **Russian diesel tankers denied docking in New Jersey**: 19 → 5 — importance 70; freshness 74.17; urgency 8/10
-- **ICE reduced recruit training without documented analysis, watchdog finds**: 2 → 14 — importance 25; freshness 59.27; urgency 8/10
-- **One-third of Americans skipped needed medical care because of cost, survey finds**: 1 → 13 — importance 0; freshness 99.98; urgency 7/10
-- **Russian strike kills at least five at Kyiv shopping center**: 13 → 2 — importance 80; freshness 98.71; urgency 9/10
-- **States report 15 deaths among people with measles; CDC counts 12**: 4 → 15 — importance 61; freshness 59.68; urgency 8/10
-- **Appeals court lifts stay on Hasan execution, clearing way for first U.S. military execution since 1961**: 5 → 16 — importance 83; freshness 63.09; urgency 5/10
-- **Watchdog says reduced ICE training weakened readiness for more than 2,200 officers**: 8 → 17 — importance 25; freshness 85.21; urgency 8/10
-- **Congress passes Baaja permitting overhaul**: 9 → 18 — importance 0; freshness 82.31; urgency 8/10
+- **Hollywood asks Oregon film workers to press Wyden on production tax credit**: 37 → 12 — importance 47; freshness 76.62; urgency 5/10
+- **Nvidia chief tells senators he believes its AI chips were smuggled into China**: 18 → 2 — importance 82; freshness 100.0; urgency 8/10
+- **Trump says Fed chief Warsh praised growth as rate increase looms**: 20 → 6 — importance 100; freshness 82.12; urgency 6/10
+- **Astronomers warn SpaceX’s 1 million data-center satellites could alter night sky**: 24 → 11 — importance 15; freshness 100.0; urgency 8/10
+- **Trump enacts energy permitting overhaul, praises bipartisan sponsors**: 21 → 9 — importance 100; freshness 60.0; urgency 5/10; -6 category saturation
+- **Transgender women allege abuse, isolation and denial of care in ICE detention nationwide**: 1 → 13 — importance 0; freshness 100.0; urgency 8/10
+- **ICE reduced recruit training without documented analysis, watchdog finds**: 4 → 15 — importance 25; freshness 35.91; urgency 8/10
+- **One-third of Americans skipped needed medical care because of cost, survey finds**: 3 → 14 — importance 0; freshness 76.62; urgency 7/10
+- **Russian strike kills at least five at Kyiv shopping center**: 15 → 5 — importance 80; freshness 75.35; urgency 9/10
+- **States report 15 deaths among people with measles; CDC counts 12**: 6 → 16 — importance 61; freshness 36.32; urgency 8/10
+- **Warren accuses Nvidia’s Huang of lying to Congress; Schumer vows more investigations**: 9 → 1 — importance 100; freshness 76.62; urgency 8/10
+- **U.S. military tightens off-base rules across Japan after Marine accused of killing woman**: 12 → 19 — importance 15; freshness 100.0; urgency 7/10
 
 ## Guardrails
 

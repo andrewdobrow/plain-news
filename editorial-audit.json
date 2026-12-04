@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-03T23:06:44.713561+00:00",
+  "generated_at": "2026-12-04T13:07:55.644856+00:00",
   "mode": "enforce",
   "items": [
     {
@@ -8,8 +8,8 @@
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000921",
-      "event_key": "unknown-event-6493835c40",
+      "story_id": "story_000934",
+      "event_key": "unknown-event-88888b0eec",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -18,12 +18,12 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "national_news",
+      "source_class": "international_news",
       "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "1 in 3 Americans skip medical care because of costs, survey finds",
-      "canonical_source": "cbsnews.com",
-      "canonical_url": "https://www.cbsnews.com/news/health-care-costs-gallup-west-health-survey/",
+      "canonical_title": "Trans women allege abuse and isolation while detained in men’s ICE facilities: ‘I am always afraid of being assaulted’",
+      "canonical_source": "theguardian.com",
+      "canonical_url": "https://www.theguardian.com/us-news/2026/dec/04/trans-women-ice-detention-centers",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -35,88 +35,168 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "us",
-      "headline": "One-third of Americans skipped needed medical care because of cost, survey finds",
-      "link": "https://www.cbsnews.com/news/health-care-costs-gallup-west-health-survey/"
+      "headline": "Transgender women allege abuse, isolation and denial of care in ICE detention nationwide",
+      "link": "https://www.theguardian.com/us-news/2026/dec/04/trans-women-ice-detention-centers"
     },
     {
       "mode": "enforce",
-      "slot": "hero",
-      "action": "ignore",
-      "route": "skip",
-      "story_id": "story_000474",
-      "event_key": "election-maryland",
+      "slot": "card:0",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000935",
+      "event_key": "legislation-5843a82c09",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
         "Candidate passed deterministic editorial eligibility rules"
       ],
-      "relationship": "same_event",
-      "relationship_confidence": 1.0,
-      "relationship_reason": "Exact event key already belongs to this story",
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "national_news",
+      "source_trust": 94,
+      "new_facts": [
+        "5 people killed"
+      ],
+      "canonical_title": "News Wrap: Execution of Fort Hood shooter rescheduled to Saturday",
+      "canonical_source": "pbs.org",
+      "canonical_url": "https://www.pbs.org/newshour/show/news-wrap-execution-of-fort-hood-shooter-rescheduled-to-saturday",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "story_000479",
+      "follow_up_candidate_confidence": 0.737143,
+      "follow_up_candidate_milestones": [
+        "death"
+      ],
+      "follow_up_candidate_reason_codes": [
+        "novel_milestone",
+        "agency_match",
+        "event_type_match",
+        "entity_match",
+        "title_continuity",
+        "identity_anchor_qualified"
+      ],
+      "follow_up_candidate_trace": [
+        "Follow-up candidate mode: observe_only",
+        "Candidate story: story_000479",
+        "Novel milestones: death",
+        "Exact event-key anchor: False",
+        "Facts overlap: 0.00",
+        "Title overlap: 0.57",
+        "Location match: False",
+        "Agency match: True",
+        "Event type match: True",
+        "Entity match: True",
+        "Agency conflict: False",
+        "Event type conflict: False",
+        "Candidate confidence: 0.74"
+      ],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "us",
+      "headline": "Army reschedules Fort Hood shooter’s execution after appeals court ruling",
+      "link": "https://www.pbs.org/newshour/show/news-wrap-execution-of-fort-hood-shooter-rescheduled-to-saturday"
+    },
+    {
+      "mode": "enforce",
+      "slot": "hero",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000936",
+      "event_key": "court-ruling-88bd9cc0f9",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "unknown",
+      "source_trust": 55,
+      "new_facts": [],
+      "canonical_title": "Biden judge previously checked by Supreme Court invokes Scalia in new clash over Trump firing powers",
+      "canonical_source": "foxnews.com",
+      "canonical_url": "https://www.foxnews.com/politics/biden-judge-previously-checked-supreme-court-invokes-scalia-new-clash-trump-firing-powers",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "politics",
+      "headline": "Judge allows five claims over immigration judge’s firing to proceed",
+      "link": "https://www.foxnews.com/politics/biden-judge-previously-checked-supreme-court-invokes-scalia-new-clash-trump-firing-powers"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:0",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000937",
+      "event_key": "unknown-event-75466e72cc",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
       "source_class": "international_news",
       "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "Democrats face a tough sell with MAHA voters",
-      "canonical_source": "axios.com",
-      "canonical_url": "https://www.axios.com/2026/11/09/democrats-make-america-healthy-again-rfk",
-      "decision_trace": [
-        "Relationship: same_event",
-        "Exact event-key mapping: true",
-        "No novel follow-up milestone: true",
-        "Confidence: 1.00"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "politics",
-      "headline": "Warren accuses Nvidia’s Huang of lying to Congress; Schumer vows more investigations",
-      "link": "https://www.theguardian.com/us-news/live/2026/dec/03/nvidia-ceo-jensen-huang-senate-committee-affair-alleged-chinese-spy-ai-donald-trump-us-politics-latest-news-updates"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:0",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000922",
-      "event_key": "fire-1613ef83d4-1613ef83d4",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "unknown",
-      "source_trust": 55,
-      "new_facts": [],
-      "canonical_title": "ICE 'weakened officer readiness' for thousands of recruits in deportation wing by reducing training: watchdog",
-      "canonical_source": "foxnews.com",
-      "canonical_url": "https://www.foxnews.com/politics/ice-weakened-officer-readiness-thousands-recruits-deportation-wing-reducing-training-watchdog",
+      "canonical_title": "Jensen Huang Senate hearing exposes Republicans’ growing rift with Trump",
+      "canonical_source": "theguardian.com",
+      "canonical_url": "https://www.theguardian.com/technology/2026/dec/04/jensen-huang-hearing-republicans-trump",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
       ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
+      "follow_up_candidate_story_id": "story_000474",
+      "follow_up_candidate_confidence": 0.722222,
+      "follow_up_candidate_milestones": [
+        "court_action"
+      ],
+      "follow_up_candidate_reason_codes": [
+        "novel_milestone",
+        "location_match",
+        "agency_match",
+        "entity_match",
+        "identity_anchor_qualified"
+      ],
+      "follow_up_candidate_trace": [
+        "Follow-up candidate mode: observe_only",
+        "Candidate story: story_000474",
+        "Novel milestones: court_action",
+        "Exact event-key anchor: False",
+        "Facts overlap: 0.00",
+        "Title overlap: 0.22",
+        "Location match: True",
+        "Agency match: True",
+        "Event type match: False",
+        "Entity match: True",
+        "Agency conflict: False",
+        "Event type conflict: False",
+        "Candidate confidence: 0.72"
+      ],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "politics",
-      "headline": "Watchdog says reduced ICE training weakened readiness for more than 2,200 officers",
-      "link": "https://www.foxnews.com/politics/ice-weakened-officer-readiness-thousands-recruits-deportation-wing-reducing-training-watchdog"
+      "headline": "Senators question Nvidia chief over chip smuggling, authorize possible Lutnick subpoena",
+      "link": "https://www.theguardian.com/technology/2026/dec/04/jensen-huang-hearing-republicans-trump"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000923",
-      "event_key": "war-or-military-action-0db080adfb",
+      "story_id": "story_000938",
+      "event_key": "arrest-03b27f4ea7",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -125,12 +205,15 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "unknown",
-      "source_trust": 55,
-      "new_facts": [],
-      "canonical_title": "Houthi rebels strike central Riyadh for first time in years-long war",
-      "canonical_source": "france24.com",
-      "canonical_url": "https://www.france24.com/en/middle-east/20261203-houthi-rebels-strike-central-riyadh-for-first-time-in-years-long-war",
+      "source_class": "national_news",
+      "source_trust": 91,
+      "new_facts": [
+        "39-year-old",
+        "61-year-old"
+      ],
+      "canonical_title": "U.S. military sets new off-base rules in Japan after woman's murder",
+      "canonical_source": "cbsnews.com",
+      "canonical_url": "https://www.cbsnews.com/news/us-military-new-off-base-rules-japan-marine-accused-murder/",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -142,85 +225,125 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "world",
-      "headline": "Saudi Arabia says Houthi missile debris injures four in central Riyadh",
-      "link": "https://www.france24.com/en/middle-east/20261203-houthi-rebels-strike-central-riyadh-for-first-time-in-years-long-war"
+      "headline": "U.S. military tightens off-base rules across Japan after Marine accused of killing woman",
+      "link": "https://www.cbsnews.com/news/us-military-new-off-base-rules-japan-marine-accused-murder/"
     },
     {
       "mode": "enforce",
       "slot": "card:0",
-      "action": "update_existing",
-      "route": "update_existing",
-      "story_id": "story_000876",
-      "event_key": "named-person-death:oleksandr-melnyk",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000939",
+      "event_key": "election-285c0dec0d",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
         "Candidate passed deterministic editorial eligibility rules"
       ],
-      "relationship": "same_event",
-      "relationship_confidence": 0.97,
-      "relationship_reason": "Verified cross-source incident evidence belongs to an existing story",
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "international_news",
+      "source_trust": 91,
+      "new_facts": [],
+      "canonical_title": "Number of youth mobility scheme places in UK for each EU country revealed",
+      "canonical_source": "theguardian.com",
+      "canonical_url": "https://www.theguardian.com/politics/2026/dec/04/uk-eu-youth-mobility-scheme-france-germany-bulgaria",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "world",
+      "headline": "Leaked draft details national quotas for UK-EU youth mobility scheme",
+      "link": "https://www.theguardian.com/politics/2026/dec/04/uk-eu-youth-mobility-scheme-france-germany-bulgaria"
+    },
+    {
+      "mode": "enforce",
+      "slot": "hero",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000940",
+      "event_key": "unknown-event-c2d326802b",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
       "source_class": "international_news",
       "source_trust": 94,
-      "new_facts": [
-        "2 people injured",
-        "5 people injured",
-        "5 people killed"
-      ],
-      "canonical_title": "German embassy in Kyiv damaged as 25 killed in Russian attacks across Ukraine, officials say",
+      "new_facts": [],
+      "canonical_title": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
       "canonical_source": "bbc.co.uk",
-      "canonical_url": "https://www.bbc.co.uk/news/articles/cx7v2m90p87qo?at_medium=RSS&at_campaign=rss",
+      "canonical_url": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss",
       "decision_trace": [
-        "Unified incident match: true",
-        "Compatible event family: True",
-        "Event family: death",
-        "Shared people: oleksandr melnyk",
-        "Shared person aliases: none",
-        "Shared locations: none",
-        "Shared agencies: none",
-        "Shared concepts: age_80, minor_subject, public_search",
-        "Shared distinctive tokens: 30",
-        "Distinctive-token overlap: 0.62",
-        "Title overlap: 0.20",
-        "Identity anchors qualified: True",
-        "Confidence: 0.97"
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
       ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
+      "follow_up_candidate_story_id": "story_000897",
+      "follow_up_candidate_confidence": 0.733333,
+      "follow_up_candidate_milestones": [
+        "court_action"
+      ],
+      "follow_up_candidate_reason_codes": [
+        "novel_milestone",
+        "location_match",
+        "agency_match",
+        "entity_match",
+        "identity_anchor_qualified"
+      ],
+      "follow_up_candidate_trace": [
+        "Follow-up candidate mode: observe_only",
+        "Candidate story: story_000897",
+        "Novel milestones: court_action",
+        "Exact event-key anchor: False",
+        "Facts overlap: 0.00",
+        "Title overlap: 0.33",
+        "Location match: True",
+        "Agency match: True",
+        "Event type match: False",
+        "Entity match: True",
+        "Agency conflict: False",
+        "Event type conflict: False",
+        "Candidate confidence: 0.73"
+      ],
       "follow_up_candidate_mode": "observe_only",
-      "category_key": "world",
-      "headline": "Russian strike kills at least five at Kyiv shopping center",
-      "link": "https://www.bbc.co.uk/news/articles/ck879rx3ywxxo?at_medium=RSS&at_campaign=rss"
+      "category_key": "business",
+      "headline": "Nvidia chief tells senators he believes its AI chips were smuggled into China",
+      "link": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss"
     },
     {
       "mode": "enforce",
-      "slot": "hero",
-      "action": "ignore",
-      "route": "skip",
-      "story_id": "story_000189",
-      "event_key": "legislation-california",
+      "slot": "card:0",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000941",
+      "event_key": "unknown-event-d7354cf7d1",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
         "Candidate passed deterministic editorial eligibility rules"
       ],
-      "relationship": "same_event",
-      "relationship_confidence": 1.0,
-      "relationship_reason": "Exact event key already belongs to this story",
-      "source_class": "unknown",
-      "source_trust": 55,
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "international_news",
+      "source_trust": 94,
       "new_facts": [],
-      "canonical_title": "OpenAI, Anthropic face new oversight as New York’s AI safety law takes effect",
-      "canonical_source": "techcrunch.com",
-      "canonical_url": "https://techcrunch.com/2026/11/10/openai-anthropic-face-new-oversight-as-new-yorks-ai-safety-law-takes-effect/",
+      "canonical_title": "Bitcoin hits two-year low over AI encryption fears",
+      "canonical_source": "bbc.co.uk",
+      "canonical_url": "https://www.bbc.co.uk/news/articles/cw5y12262y5no?at_medium=RSS&at_campaign=rss",
       "decision_trace": [
-        "Relationship: same_event",
-        "Exact event-key mapping: true",
-        "No novel follow-up milestone: true",
-        "Confidence: 1.00"
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
       ],
       "follow_up_candidate_story_id": "",
       "follow_up_candidate_confidence": 0.0,
@@ -229,16 +352,51 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "business",
-      "headline": "Trump signs permitting overhaul with rules on data-center power costs",
-      "link": "https://abcnews.com/Business/wireStory/trump-sign-bill-speed-permitting-energy-projects-promising-138627679"
+      "headline": "Bitcoin falls more than 14% to two-year low after encryption warnings",
+      "link": "https://www.bbc.co.uk/news/articles/cw5y12262y5no?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:1",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000942",
+      "event_key": "unknown-event-4cff88cd4d",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "unknown",
+      "source_trust": 55,
+      "new_facts": [],
+      "canonical_title": "Trump says Federal Reserve chair Warsh reached out to praise economic growth",
+      "canonical_source": "abcnews.com",
+      "canonical_url": "https://abcnews.com/Business/wireStory/trump-federal-reserve-chair-warsh-reached-praise-economic-138649901",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "business",
+      "headline": "Trump says Fed chief Warsh praised growth as rate increase looms",
+      "link": "https://abcnews.com/Business/wireStory/trump-federal-reserve-chair-warsh-reached-praise-economic-138649901"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000924",
-      "event_key": "cybersecurity-incident-03b6f2f4c0",
+      "story_id": "story_000943",
+      "event_key": "unknown-event-5dbb987979",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -250,9 +408,9 @@
       "source_class": "national_news",
       "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "NSA urges tech industry to prep for \"post-quantum\" security threats",
+      "canonical_title": "Would filling space with orbital data centers ruin the night sky?",
       "canonical_source": "cbsnews.com",
-      "canonical_url": "https://www.cbsnews.com/news/nsa-post-quantum-security-ai-quantum-computing/",
+      "canonical_url": "https://www.cbsnews.com/news/orbital-data-centers-spacex-sky-costs/",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -264,16 +422,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "tech",
-      "headline": "NSA urges stronger encryption defenses as AI and quantum computing advance",
-      "link": "https://www.cbsnews.com/news/nsa-post-quantum-security-ai-quantum-computing/"
+      "headline": "Astronomers warn SpaceX’s 1 million data-center satellites could alter night sky",
+      "link": "https://www.cbsnews.com/news/orbital-data-centers-spacex-sky-costs/"
     },
     {
       "mode": "enforce",
       "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000925",
-      "event_key": "unknown-event-0458cb7055",
+      "story_id": "story_000944",
+      "event_key": "unknown-event-af04c64b1d",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -283,114 +441,49 @@
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
       "source_class": "technology_news",
-      "source_trust": 87,
+      "source_trust": 89,
       "new_facts": [],
-      "canonical_title": "Trump backs congressional investigation into Nvidia CEO Jensen Huang",
-      "canonical_source": "techcrunch.com",
-      "canonical_url": "https://techcrunch.com/2026/12/03/trump-backs-congressional-investigation-into-nvidia-ceo-jensen-huang/",
+      "canonical_title": "Valve’s canceled indie showcase has left some developers scrambling",
+      "canonical_source": "theverge.com",
+      "canonical_url": "https://www.theverge.com/games/1050113/valve-steam-next-fest-canceled",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
       ],
-      "follow_up_candidate_story_id": "story_000352",
-      "follow_up_candidate_confidence": 0.65,
-      "follow_up_candidate_milestones": [
-        "investigation"
-      ],
-      "follow_up_candidate_reason_codes": [
-        "novel_milestone",
-        "location_match",
-        "entity_match",
-        "title_continuity",
-        "identity_anchor_qualified"
-      ],
-      "follow_up_candidate_trace": [
-        "Follow-up candidate mode: observe_only",
-        "Candidate story: story_000352",
-        "Novel milestones: investigation",
-        "Exact event-key anchor: False",
-        "Facts overlap: 0.00",
-        "Title overlap: 0.50",
-        "Location match: True",
-        "Agency match: False",
-        "Event type match: False",
-        "Entity match: True",
-        "Agency conflict: False",
-        "Event type conflict: False",
-        "Candidate confidence: 0.65"
-      ],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "tech",
-      "headline": "Trump backs congressional Nvidia investigation over alleged chip diversions to China",
-      "link": "https://techcrunch.com/2026/12/03/trump-backs-congressional-investigation-into-nvidia-ceo-jensen-huang/"
-    },
-    {
-      "mode": "enforce",
-      "slot": "hero",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000926",
-      "event_key": "shooting-ohio",
-      "eligible": true,
-      "eligibility_status": "low_value",
-      "eligibility_reasons": [
-        "Aggregator source accepted at reduced editorial value"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.185882,
-      "relationship_reason": "Created new story: conservative merge requirements were not met",
-      "source_class": "aggregator",
-      "source_trust": 45,
-      "new_facts": [],
-      "canonical_title": "Texas needed Madison Booker to be selfish. She did exactly that vs No. 3 Louisville",
-      "canonical_source": "sports.yahoo.com",
-      "canonical_url": "https://sports.yahoo.com/womens-college-basketball/articles/texas-needed-madison-booker-selfish-230000810.html",
-      "decision_trace": [
-        "Category: crime_public_safety",
-        "Facts overlap: 0.00",
-        "Locations overlap: 0.17",
-        "Agencies overlap: 0.00",
-        "Event types overlap: 1.00",
-        "Entities overlap: 0.05",
-        "Title support: 0.00",
-        "Event-key support: 0.50",
-        "Identity anchors: 3",
-        "Threshold: 0.78"
-      ],
       "follow_up_candidate_story_id": "",
       "follow_up_candidate_confidence": 0.0,
       "follow_up_candidate_milestones": [],
       "follow_up_candidate_reason_codes": [],
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
-      "category_key": "sports",
-      "headline": "Madison Booker scores 32 as No. 5 Texas beats No. 3 Louisville",
-      "link": "https://sports.yahoo.com/womens-college-basketball/articles/texas-needed-madison-booker-selfish-230000810.html"
+      "category_key": "tech",
+      "headline": "Valve cancels February 2027 Steam Next Fest, disrupting indie launch plans",
+      "link": "https://www.theverge.com/games/1050113/valve-steam-next-fest-canceled"
     },
     {
       "mode": "enforce",
-      "slot": "card:0",
+      "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000927",
-      "event_key": "legislation-illinois",
+      "story_id": "story_000945",
+      "event_key": "unknown-event-edfa587e4e",
       "eligible": true,
-      "eligibility_status": "low_value",
+      "eligibility_status": "publishable",
       "eligibility_reasons": [
-        "Aggregator source accepted at reduced editorial value"
+        "Candidate passed deterministic editorial eligibility rules"
       ],
       "relationship": "new_story",
       "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: conservative merge requirements were not met",
-      "source_class": "aggregator",
-      "source_trust": 45,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "international_news",
+      "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "Bears stadium update: Illinois passes legislation aimed at keeping team in state after Indiana threats",
-      "canonical_source": "sports.yahoo.com",
-      "canonical_url": "https://sports.yahoo.com/nfl/breaking-news/article/bears-stadium-update-illinois-passes-legislation-aimed-at-keeping-team-in-state-after-indiana-threats-225605258.html",
+      "canonical_title": "Chess: Sindarov stays two points clear of Gukesh in world championship race",
+      "canonical_source": "theguardian.com",
+      "canonical_url": "https://www.theguardian.com/sport/2026/dec/04/chess-sindarov-stays-two-points-clear-of-gukesh-in-world-championship-race",
       "decision_trace": [
-        "No sufficiently supported match",
-        "Threshold: 0.78"
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
       ],
       "follow_up_candidate_story_id": "",
       "follow_up_candidate_confidence": 0.0,
@@ -399,16 +492,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "sports",
-      "headline": "Illinois lawmakers approve path to new Bears stadium",
-      "link": "https://sports.yahoo.com/nfl/breaking-news/article/bears-stadium-update-illinois-passes-legislation-aimed-at-keeping-team-in-state-after-indiana-threats-225605258.html"
+      "headline": "Sindarov holds two-point lead over Gukesh in world chess title match",
+      "link": "https://www.theguardian.com/sport/2026/dec/04/chess-sindarov-stays-two-points-clear-of-gukesh-in-world-championship-race"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000928",
-      "event_key": "unknown-event-a414fa6152",
+      "story_id": "story_000946",
+      "event_key": "unknown-event-1657b7a73f",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -419,10 +512,12 @@
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
       "source_class": "entertainment_news",
       "source_trust": 90,
-      "new_facts": [],
-      "canonical_title": "Hollywood Looks to Oregon Film Workers to Lobby Key Senator on Tax Credit",
+      "new_facts": [
+        "21-year-old"
+      ],
+      "canonical_title": "‘Backrooms’ Director Kane Parsons Signs A24 Deal, Reportedly Worth $20 Million",
       "canonical_source": "variety.com",
-      "canonical_url": "https://variety.com/2026/film/news/hollywood-oregon-film-workers-wyden-tax-credit-1236964850/",
+      "canonical_url": "https://variety.com/2026/film/global/backrooms-director-kane-parsons-signs-a24-deal-1236965563/",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -434,12 +529,49 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "entertainment",
-      "headline": "Hollywood asks Oregon film workers to press Wyden on production tax credit",
-      "link": "https://variety.com/2026/film/news/hollywood-oregon-film-workers-wyden-tax-credit-1236964850/"
+      "headline": "Kane Parsons signs three-year A24 deal reportedly worth $20 million",
+      "link": "https://variety.com/2026/film/global/backrooms-director-kane-parsons-signs-a24-deal-1236965563/"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:0",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000947",
+      "event_key": "unknown-event-f7bd2cc9c0",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "international_news",
+      "source_trust": 94,
+      "new_facts": [
+        "58-year-old"
+      ],
+      "canonical_title": "Celine Dion announces first UK concerts for eight years",
+      "canonical_source": "bbc.co.uk",
+      "canonical_url": "https://www.bbc.co.uk/news/articles/cm702lg869j1o?at_medium=RSS&at_campaign=rss",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "entertainment",
+      "headline": "Celine Dion announces first UK concerts in eight years",
+      "link": "https://www.bbc.co.uk/news/articles/cm702lg869j1o?at_medium=RSS&at_campaign=rss"
     }
   ],
   "counts": {
-    "processed": 11,
+    "processed": 14,
     "rejected": 0,
     "same_category_duplicates": 0,
     "errors": 0
@@ -448,8 +580,8 @@
     "repair_version": 16,
     "changed": false,
     "status": "clean",
-    "active_stories_before": 848,
-    "active_stories_after": 848,
+    "active_stories_before": 855,
+    "active_stories_after": 855,
     "quarantined_story_count": 0,
     "quarantined_story_ids": [],
     "quarantine_reasons": {},
@@ -478,9 +610,9 @@
     "unified_incident_groups_resolved": 0,
     "unified_incident_story_records_removed": 0,
     "remaining_unified_incident_groups": 0,
-    "generated_at": "2026-12-03T23:06:49Z",
-    "quarantined_story_records_retained": 65,
-    "active_story_count": 861
+    "generated_at": "2026-12-04T13:07:59Z",
+    "quarantined_story_records_retained": 70,
+    "active_story_count": 874
   },
   "observability": {
     "engine": {
