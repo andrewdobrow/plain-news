@@ -2,117 +2,97 @@
   "billing_note": "Estimated provider API cost from response usage; OpenAI pricing uses TCT provisional assumptions. Actual invoice cost can differ because of credits, negotiated pricing, regional inference, or provider billing adjustments. Prompts and generated text are never stored in this report.",
   "by_callsite": {
     "assignment_pipeline.py:run_assignment_card_batch": {
-      "base_input_tokens": 15951,
-      "cache_read_tokens": 0,
+      "base_input_tokens": 17354,
+      "cache_read_tokens": 3755,
       "cache_write_tokens": 0,
-      "estimated_list_cost_usd": 0.057302,
-      "output_tokens": 2540,
-      "requests": 8,
-      "total_input_context_tokens": 15951,
+      "estimated_list_cost_usd": 0.071139,
+      "output_tokens": 3568,
+      "requests": 11,
+      "total_input_context_tokens": 21109,
       "unpriced_requests": 0
     },
     "assignment_pipeline.py:run_assignment_editor": {
-      "base_input_tokens": 29730,
+      "base_input_tokens": 30219,
       "cache_read_tokens": 0,
       "cache_write_tokens": 0,
-      "estimated_list_cost_usd": 0.09553,
-      "output_tokens": 3607,
+      "estimated_list_cost_usd": 0.092158,
+      "output_tokens": 3172,
       "requests": 7,
-      "total_input_context_tokens": 29730,
+      "total_input_context_tokens": 30219,
       "unpriced_requests": 0
     },
     "assignment_pipeline.py:run_assignment_writer": {
-      "base_input_tokens": 17002,
+      "base_input_tokens": 18978,
       "cache_read_tokens": 0,
       "cache_write_tokens": 0,
-      "estimated_list_cost_usd": 0.086334,
-      "output_tokens": 5233,
-      "requests": 8,
-      "total_input_context_tokens": 17002,
+      "estimated_list_cost_usd": 0.093796,
+      "output_tokens": 5584,
+      "requests": 9,
+      "total_input_context_tokens": 18978,
       "unpriced_requests": 0
     },
     "category_classifier.py:_classify_batch": {
-      "base_input_tokens": 15598,
+      "base_input_tokens": 13304,
       "cache_read_tokens": 0,
       "cache_write_tokens": 0,
-      "estimated_list_cost_usd": 0.053326,
-      "output_tokens": 2213,
+      "estimated_list_cost_usd": 0.046218,
+      "output_tokens": 1961,
       "requests": 5,
-      "total_input_context_tokens": 15598,
+      "total_input_context_tokens": 13304,
       "unpriced_requests": 0
     },
     "generate.py:global_rank": {
-      "base_input_tokens": 2706,
+      "base_input_tokens": 2724,
       "cache_read_tokens": 0,
       "cache_write_tokens": 0,
-      "estimated_list_cost_usd": 0.014732,
-      "output_tokens": 932,
+      "estimated_list_cost_usd": 0.016888,
+      "output_tokens": 1144,
       "requests": 2,
-      "total_input_context_tokens": 2706,
-      "unpriced_requests": 0
-    },
-    "semantic_publication_gate.py:adjudicate_candidates": {
-      "base_input_tokens": 2328,
-      "cache_read_tokens": 0,
-      "cache_write_tokens": 0,
-      "estimated_list_cost_usd": 0.006766,
-      "output_tokens": 211,
-      "requests": 1,
-      "total_input_context_tokens": 2328,
+      "total_input_context_tokens": 2724,
       "unpriced_requests": 0
     }
   },
   "by_model": {
     "gpt-6.1-sol": {
-      "base_input_tokens": 83315,
-      "cache_read_tokens": 0,
+      "base_input_tokens": 82579,
+      "cache_read_tokens": 3755,
       "cache_write_tokens": 0,
-      "estimated_list_cost_usd": 0.31399,
-      "output_tokens": 14736,
-      "requests": 31,
-      "total_input_context_tokens": 83315,
+      "estimated_list_cost_usd": 0.320199,
+      "output_tokens": 15429,
+      "requests": 34,
+      "total_input_context_tokens": 86334,
       "unpriced_requests": 0
     }
   },
   "by_workload_class": {
     "assignment_editor": {
-      "base_input_tokens": 29730,
+      "base_input_tokens": 30219,
       "cache_read_tokens": 0,
       "cache_write_tokens": 0,
-      "estimated_list_cost_usd": 0.09553,
-      "output_tokens": 3607,
+      "estimated_list_cost_usd": 0.092158,
+      "output_tokens": 3172,
       "requests": 7,
-      "total_input_context_tokens": 29730,
+      "total_input_context_tokens": 30219,
       "unpriced_requests": 0
     },
     "assignment_writer": {
-      "base_input_tokens": 32953,
-      "cache_read_tokens": 0,
+      "base_input_tokens": 36332,
+      "cache_read_tokens": 3755,
       "cache_write_tokens": 0,
-      "estimated_list_cost_usd": 0.143636,
-      "output_tokens": 7773,
-      "requests": 16,
-      "total_input_context_tokens": 32953,
-      "unpriced_requests": 0
-    },
-    "identity_decision": {
-      "base_input_tokens": 2328,
-      "cache_read_tokens": 0,
-      "cache_write_tokens": 0,
-      "estimated_list_cost_usd": 0.006766,
-      "output_tokens": 211,
-      "requests": 1,
-      "total_input_context_tokens": 2328,
+      "estimated_list_cost_usd": 0.164935,
+      "output_tokens": 9152,
+      "requests": 20,
+      "total_input_context_tokens": 40087,
       "unpriced_requests": 0
     },
     "other": {
-      "base_input_tokens": 18304,
+      "base_input_tokens": 16028,
       "cache_read_tokens": 0,
       "cache_write_tokens": 0,
-      "estimated_list_cost_usd": 0.068058,
-      "output_tokens": 3145,
+      "estimated_list_cost_usd": 0.063106,
+      "output_tokens": 3105,
       "requests": 7,
-      "total_input_context_tokens": 18304,
+      "total_input_context_tokens": 16028,
       "unpriced_requests": 0
     }
   },
@@ -124,25 +104,25 @@
         "line": 21
       },
       "cost_components_usd": {
-        "base_input_usd": 0.006272,
+        "base_input_usd": 0.00697,
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00397
+        "output_usd": 0.00584
       },
-      "duration_seconds": 8.109,
-      "estimated_list_cost_usd": 0.010242,
+      "duration_seconds": 13.054,
+      "estimated_list_cost_usd": 0.01281,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-sonnet-4-5",
       "sequence": 1,
       "tokens": {
-        "base_input": 3136,
+        "base_input": 3485,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
-        "output": 397,
-        "total_input_context": 3136
+        "output": 584,
+        "total_input_context": 3485
       },
       "workload_class": "other"
     },
@@ -153,25 +133,25 @@
         "line": 21
       },
       "cost_components_usd": {
-        "base_input_usd": 0.006362,
+        "base_input_usd": 0.00572,
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
-        "output_usd": 0.005
+        "output_usd": 0.00374
       },
-      "duration_seconds": 8.948,
-      "estimated_list_cost_usd": 0.011362,
+      "duration_seconds": 6.739,
+      "estimated_list_cost_usd": 0.00946,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-sonnet-4-5",
       "sequence": 2,
       "tokens": {
-        "base_input": 3181,
+        "base_input": 2860,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
-        "output": 500,
-        "total_input_context": 3181
+        "output": 374,
+        "total_input_context": 2860
       },
       "workload_class": "other"
     },
@@ -182,25 +162,25 @@
         "line": 21
       },
       "cost_components_usd": {
-        "base_input_usd": 0.005362,
+        "base_input_usd": 0.003014,
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00419
+        "output_usd": 0.00303
       },
-      "duration_seconds": 7.664,
-      "estimated_list_cost_usd": 0.009552,
+      "duration_seconds": 5.423,
+      "estimated_list_cost_usd": 0.006044,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-sonnet-4-5",
       "sequence": 3,
       "tokens": {
-        "base_input": 2681,
+        "base_input": 1507,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
-        "output": 419,
-        "total_input_context": 2681
+        "output": 303,
+        "total_input_context": 1507
       },
       "workload_class": "other"
     },
@@ -211,25 +191,25 @@
         "line": 21
       },
       "cost_components_usd": {
-        "base_input_usd": 0.006562,
+        "base_input_usd": 0.00673,
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00437
+        "output_usd": 0.00388
       },
-      "duration_seconds": 9.208,
-      "estimated_list_cost_usd": 0.010932,
+      "duration_seconds": 6.667,
+      "estimated_list_cost_usd": 0.01061,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-sonnet-4-5",
       "sequence": 4,
       "tokens": {
-        "base_input": 3281,
+        "base_input": 3365,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
-        "output": 437,
-        "total_input_context": 3281
+        "output": 388,
+        "total_input_context": 3365
       },
       "workload_class": "other"
     },
@@ -240,25 +220,25 @@
         "line": 21
       },
       "cost_components_usd": {
-        "base_input_usd": 0.006638,
+        "base_input_usd": 0.004174,
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
-        "output_usd": 0.0046
+        "output_usd": 0.00312
       },
-      "duration_seconds": 8.067,
-      "estimated_list_cost_usd": 0.011238,
+      "duration_seconds": 6.327,
+      "estimated_list_cost_usd": 0.007294,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-sonnet-4-5",
       "sequence": 5,
       "tokens": {
-        "base_input": 3319,
+        "base_input": 2087,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
-        "output": 460,
-        "total_input_context": 3319
+        "output": 312,
+        "total_input_context": 2087
       },
       "workload_class": "other"
     },
@@ -269,25 +249,25 @@
         "line": 146
       },
       "cost_components_usd": {
-        "base_input_usd": 0.008404,
+        "base_input_usd": 0.008514,
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00618
+        "output_usd": 0.00423
       },
-      "duration_seconds": 12.025,
-      "estimated_list_cost_usd": 0.014584,
+      "duration_seconds": 7.505,
+      "estimated_list_cost_usd": 0.012744,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-sonnet-5",
       "sequence": 6,
       "tokens": {
-        "base_input": 4202,
+        "base_input": 4257,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
-        "output": 618,
-        "total_input_context": 4202
+        "output": 423,
+        "total_input_context": 4257
       },
       "workload_class": "assignment_editor"
     },
@@ -298,201 +278,172 @@
         "line": 146
       },
       "cost_components_usd": {
-        "base_input_usd": 0.008274,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00516
-      },
-      "duration_seconds": 13.669,
-      "estimated_list_cost_usd": 0.013434,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-5",
-      "sequence": 7,
-      "tokens": {
-        "base_input": 4137,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 516,
-        "total_input_context": 4137
-      },
-      "workload_class": "assignment_editor"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.00817,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00408
-      },
-      "duration_seconds": 9.296,
-      "estimated_list_cost_usd": 0.01225,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-5",
-      "sequence": 8,
-      "tokens": {
-        "base_input": 4085,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 408,
-        "total_input_context": 4085
-      },
-      "workload_class": "assignment_editor"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.009022,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00496
-      },
-      "duration_seconds": 9.33,
-      "estimated_list_cost_usd": 0.013982,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-5",
-      "sequence": 9,
-      "tokens": {
-        "base_input": 4511,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 496,
-        "total_input_context": 4511
-      },
-      "workload_class": "assignment_editor"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.008268,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00481
-      },
-      "duration_seconds": 11.262,
-      "estimated_list_cost_usd": 0.013078,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-5",
-      "sequence": 10,
-      "tokens": {
-        "base_input": 4134,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 481,
-        "total_input_context": 4134
-      },
-      "workload_class": "assignment_editor"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.008638,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.0055
-      },
-      "duration_seconds": 13.724,
-      "estimated_list_cost_usd": 0.014138,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-5",
-      "sequence": 11,
-      "tokens": {
-        "base_input": 4319,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 550,
-        "total_input_context": 4319
-      },
-      "workload_class": "assignment_editor"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_editor",
-        "line": 146
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.008684,
+        "base_input_usd": 0.008402,
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
         "output_usd": 0.00538
       },
-      "duration_seconds": 11.239,
-      "estimated_list_cost_usd": 0.014064,
+      "duration_seconds": 9.753,
+      "estimated_list_cost_usd": 0.013782,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-sonnet-5",
-      "sequence": 12,
+      "sequence": 7,
       "tokens": {
-        "base_input": 4342,
+        "base_input": 4201,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
         "output": 538,
-        "total_input_context": 4342
+        "total_input_context": 4201
       },
       "workload_class": "assignment_editor"
     },
     {
       "callsite": {
-        "file": "semantic_publication_gate.py",
-        "function": "adjudicate_candidates",
-        "line": 964
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_editor",
+        "line": 146
       },
       "cost_components_usd": {
-        "base_input_usd": 0.004656,
+        "base_input_usd": 0.008526,
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00211
+        "output_usd": 0.00459
       },
-      "duration_seconds": 4.114,
-      "estimated_list_cost_usd": 0.006766,
+      "duration_seconds": 8.082,
+      "estimated_list_cost_usd": 0.013116,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-sonnet-5",
-      "sequence": 13,
+      "sequence": 8,
       "tokens": {
-        "base_input": 2328,
+        "base_input": 4263,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
-        "output": 211,
-        "total_input_context": 2328
+        "output": 459,
+        "total_input_context": 4263
       },
-      "workload_class": "identity_decision"
+      "workload_class": "assignment_editor"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_editor",
+        "line": 146
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.009422,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00388
+      },
+      "duration_seconds": 6.584,
+      "estimated_list_cost_usd": 0.013302,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-5",
+      "sequence": 9,
+      "tokens": {
+        "base_input": 4711,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 388,
+        "total_input_context": 4711
+      },
+      "workload_class": "assignment_editor"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_editor",
+        "line": 146
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.008494,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00473
+      },
+      "duration_seconds": 7.878,
+      "estimated_list_cost_usd": 0.013224,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-5",
+      "sequence": 10,
+      "tokens": {
+        "base_input": 4247,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 473,
+        "total_input_context": 4247
+      },
+      "workload_class": "assignment_editor"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_editor",
+        "line": 146
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.008648,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00365
+      },
+      "duration_seconds": 6.2,
+      "estimated_list_cost_usd": 0.012298,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-5",
+      "sequence": 11,
+      "tokens": {
+        "base_input": 4324,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 365,
+        "total_input_context": 4324
+      },
+      "workload_class": "assignment_editor"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_editor",
+        "line": 146
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.008432,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00526
+      },
+      "duration_seconds": 9.553,
+      "estimated_list_cost_usd": 0.013692,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-5",
+      "sequence": 12,
+      "tokens": {
+        "base_input": 4216,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 526,
+        "total_input_context": 4216
+      },
+      "workload_class": "assignment_editor"
     },
     {
       "callsite": {
@@ -501,25 +452,518 @@
         "line": 172
       },
       "cost_components_usd": {
-        "base_input_usd": 0.0039,
+        "base_input_usd": 0.003704,
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00558
+        "output_usd": 0.00649
       },
-      "duration_seconds": 10.244,
-      "estimated_list_cost_usd": 0.00948,
+      "duration_seconds": 10.874,
+      "estimated_list_cost_usd": 0.010194,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-sonnet-4-5",
-      "sequence": 14,
+      "sequence": 13,
       "tokens": {
-        "base_input": 1950,
+        "base_input": 1852,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
-        "output": 558,
-        "total_input_context": 1950
+        "output": 649,
+        "total_input_context": 1852
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.00735,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00557
+      },
+      "duration_seconds": 9.114,
+      "estimated_list_cost_usd": 0.01292,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 14,
+      "tokens": {
+        "base_input": 3675,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 557,
+        "total_input_context": 3675
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003682,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00651
+      },
+      "duration_seconds": 11.111,
+      "estimated_list_cost_usd": 0.010192,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 15,
+      "tokens": {
+        "base_input": 1841,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 651,
+        "total_input_context": 1841
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003832,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.0062
+      },
+      "duration_seconds": 10.498,
+      "estimated_list_cost_usd": 0.010032,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 16,
+      "tokens": {
+        "base_input": 1916,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 620,
+        "total_input_context": 1916
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.005548,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00631
+      },
+      "duration_seconds": 11.866,
+      "estimated_list_cost_usd": 0.011858,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 17,
+      "tokens": {
+        "base_input": 2774,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 631,
+        "total_input_context": 2774
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003756,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00637
+      },
+      "duration_seconds": 11.477,
+      "estimated_list_cost_usd": 0.010126,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 18,
+      "tokens": {
+        "base_input": 1878,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 637,
+        "total_input_context": 1878
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_writer",
+        "line": 172
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003294,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00611
+      },
+      "duration_seconds": 9.989,
+      "estimated_list_cost_usd": 0.009404,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 19,
+      "tokens": {
+        "base_input": 1647,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 611,
+        "total_input_context": 1647
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_card_batch",
+        "line": 326
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003578,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00307
+      },
+      "duration_seconds": 6.219,
+      "estimated_list_cost_usd": 0.006648,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 20,
+      "tokens": {
+        "base_input": 1789,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 307,
+        "total_input_context": 1789
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_card_batch",
+        "line": 326
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003448,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.0031
+      },
+      "duration_seconds": 6.627,
+      "estimated_list_cost_usd": 0.006548,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 21,
+      "tokens": {
+        "base_input": 1724,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 310,
+        "total_input_context": 1724
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_card_batch",
+        "line": 326
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.005022,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.003
+      },
+      "duration_seconds": 5.974,
+      "estimated_list_cost_usd": 0.008022,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 22,
+      "tokens": {
+        "base_input": 2511,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 300,
+        "total_input_context": 2511
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_card_batch",
+        "line": 326
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003406,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00354
+      },
+      "duration_seconds": 6.187,
+      "estimated_list_cost_usd": 0.006946,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 23,
+      "tokens": {
+        "base_input": 1703,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 354,
+        "total_input_context": 1703
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_card_batch",
+        "line": 326
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003944,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00319
+      },
+      "duration_seconds": 6.309,
+      "estimated_list_cost_usd": 0.007134,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 24,
+      "tokens": {
+        "base_input": 1972,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 319,
+        "total_input_context": 1972
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_card_batch",
+        "line": 326
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003576,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00332
+      },
+      "duration_seconds": 6.072,
+      "estimated_list_cost_usd": 0.006896,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 25,
+      "tokens": {
+        "base_input": 1788,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 332,
+        "total_input_context": 1788
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_card_batch",
+        "line": 326
+      },
+      "cost_components_usd": {
+        "base_input_usd": 6e-06,
+        "cache_read_usd": 0.000357,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00329
+      },
+      "duration_seconds": 5.569,
+      "estimated_list_cost_usd": 0.003653,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 26,
+      "tokens": {
+        "base_input": 3,
+        "cache_read": 1786,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 329,
+        "total_input_context": 1789
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_card_batch",
+        "line": 326
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.004542,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00266
+      },
+      "duration_seconds": 5.736,
+      "estimated_list_cost_usd": 0.007202,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 27,
+      "tokens": {
+        "base_input": 2271,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 266,
+        "total_input_context": 2271
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_card_batch",
+        "line": 326
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003648,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00317
+      },
+      "duration_seconds": 5.52,
+      "estimated_list_cost_usd": 0.006818,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 28,
+      "tokens": {
+        "base_input": 1824,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 317,
+        "total_input_context": 1824
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_card_batch",
+        "line": 326
+      },
+      "cost_components_usd": {
+        "base_input_usd": 0.003532,
+        "cache_read_usd": 0.0,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00309
+      },
+      "duration_seconds": 5.839,
+      "estimated_list_cost_usd": 0.006622,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 29,
+      "tokens": {
+        "base_input": 1766,
+        "cache_read": 0,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 309,
+        "total_input_context": 1766
+      },
+      "workload_class": "assignment_writer"
+    },
+    {
+      "callsite": {
+        "file": "assignment_pipeline.py",
+        "function": "run_assignment_card_batch",
+        "line": 326
+      },
+      "cost_components_usd": {
+        "base_input_usd": 6e-06,
+        "cache_read_usd": 0.000394,
+        "cache_write_1h_usd": 0.0,
+        "cache_write_5m_usd": 0.0,
+        "output_usd": 0.00425
+      },
+      "duration_seconds": 7.117,
+      "estimated_list_cost_usd": 0.00465,
+      "model": "gpt-6.1-sol",
+      "requested_model": "claude-sonnet-4-5",
+      "sequence": 30,
+      "tokens": {
+        "base_input": 3,
+        "cache_read": 1969,
+        "cache_write": 0,
+        "cache_write_1h": 0,
+        "cache_write_5m": 0,
+        "output": 425,
+        "total_input_context": 1972
       },
       "workload_class": "assignment_writer"
     },
@@ -534,20 +978,20 @@
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00618
+        "output_usd": 0.00596
       },
-      "duration_seconds": 14.481,
-      "estimated_list_cost_usd": 0.00932,
+      "duration_seconds": 11.675,
+      "estimated_list_cost_usd": 0.0091,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-sonnet-4-5",
-      "sequence": 15,
+      "sequence": 31,
       "tokens": {
         "base_input": 1570,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
-        "output": 618,
+        "output": 596,
         "total_input_context": 1570
       },
       "workload_class": "assignment_writer"
@@ -559,402 +1003,25 @@
         "line": 172
       },
       "cost_components_usd": {
-        "base_input_usd": 0.004546,
+        "base_input_usd": 0.00365,
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00538
+        "output_usd": 0.00632
       },
-      "duration_seconds": 11.622,
-      "estimated_list_cost_usd": 0.009926,
+      "duration_seconds": 10.196,
+      "estimated_list_cost_usd": 0.00997,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-sonnet-4-5",
-      "sequence": 16,
+      "sequence": 32,
       "tokens": {
-        "base_input": 2273,
+        "base_input": 1825,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
-        "output": 538,
-        "total_input_context": 2273
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_writer",
-        "line": 172
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.00526,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00608
-      },
-      "duration_seconds": 12.052,
-      "estimated_list_cost_usd": 0.01134,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 17,
-      "tokens": {
-        "base_input": 2630,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 608,
-        "total_input_context": 2630
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_writer",
-        "line": 172
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.003018,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00833
-      },
-      "duration_seconds": 21.56,
-      "estimated_list_cost_usd": 0.011348,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 18,
-      "tokens": {
-        "base_input": 1509,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 833,
-        "total_input_context": 1509
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_writer",
-        "line": 172
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.003658,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00743
-      },
-      "duration_seconds": 15.09,
-      "estimated_list_cost_usd": 0.011088,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 19,
-      "tokens": {
-        "base_input": 1829,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 743,
-        "total_input_context": 1829
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_writer",
-        "line": 172
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.003178,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00769
-      },
-      "duration_seconds": 17.818,
-      "estimated_list_cost_usd": 0.010868,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 20,
-      "tokens": {
-        "base_input": 1589,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 769,
-        "total_input_context": 1589
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_card_batch",
-        "line": 326
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.004986,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00346
-      },
-      "duration_seconds": 7.73,
-      "estimated_list_cost_usd": 0.008446,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 21,
-      "tokens": {
-        "base_input": 2493,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 346,
-        "total_input_context": 2493
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_card_batch",
-        "line": 326
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.004686,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00305
-      },
-      "duration_seconds": 7.859,
-      "estimated_list_cost_usd": 0.007736,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 22,
-      "tokens": {
-        "base_input": 2343,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 305,
-        "total_input_context": 2343
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_card_batch",
-        "line": 326
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.004442,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00329
-      },
-      "duration_seconds": 7.174,
-      "estimated_list_cost_usd": 0.007732,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 23,
-      "tokens": {
-        "base_input": 2221,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 329,
-        "total_input_context": 2221
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_card_batch",
-        "line": 326
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.004044,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00279
-      },
-      "duration_seconds": 5.949,
-      "estimated_list_cost_usd": 0.006834,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 24,
-      "tokens": {
-        "base_input": 2022,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 279,
-        "total_input_context": 2022
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_card_batch",
-        "line": 326
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.003516,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00256
-      },
-      "duration_seconds": 6.089,
-      "estimated_list_cost_usd": 0.006076,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 25,
-      "tokens": {
-        "base_input": 1758,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 256,
-        "total_input_context": 1758
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_card_batch",
-        "line": 326
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.00374,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.0029
-      },
-      "duration_seconds": 7.304,
-      "estimated_list_cost_usd": 0.00664,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 26,
-      "tokens": {
-        "base_input": 1870,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 290,
-        "total_input_context": 1870
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_card_batch",
-        "line": 326
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.003496,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00354
-      },
-      "duration_seconds": 10.421,
-      "estimated_list_cost_usd": 0.007036,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 27,
-      "tokens": {
-        "base_input": 1748,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 354,
-        "total_input_context": 1748
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_card_batch",
-        "line": 326
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.002992,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00381
-      },
-      "duration_seconds": 8.033,
-      "estimated_list_cost_usd": 0.006802,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 28,
-      "tokens": {
-        "base_input": 1496,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 381,
-        "total_input_context": 1496
-      },
-      "workload_class": "assignment_writer"
-    },
-    {
-      "callsite": {
-        "file": "assignment_pipeline.py",
-        "function": "run_assignment_writer",
-        "line": 172
-      },
-      "cost_components_usd": {
-        "base_input_usd": 0.007304,
-        "cache_read_usd": 0.0,
-        "cache_write_1h_usd": 0.0,
-        "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00566
-      },
-      "duration_seconds": 14.253,
-      "estimated_list_cost_usd": 0.012964,
-      "model": "gpt-6.1-sol",
-      "requested_model": "claude-sonnet-4-5",
-      "sequence": 29,
-      "tokens": {
-        "base_input": 3652,
-        "cache_read": 0,
-        "cache_write": 0,
-        "cache_write_1h": 0,
-        "cache_write_5m": 0,
-        "output": 566,
-        "total_input_context": 3652
+        "output": 632,
+        "total_input_context": 1825
       },
       "workload_class": "assignment_writer"
     },
@@ -965,25 +1032,25 @@
         "line": 1570
       },
       "cost_components_usd": {
-        "base_input_usd": 0.002722,
+        "base_input_usd": 0.002724,
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00404
+        "output_usd": 0.0057
       },
-      "duration_seconds": 9.941,
-      "estimated_list_cost_usd": 0.006762,
+      "duration_seconds": 11.698,
+      "estimated_list_cost_usd": 0.008424,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-haiku-4-5-20251001",
-      "sequence": 30,
+      "sequence": 33,
       "tokens": {
-        "base_input": 1361,
+        "base_input": 1362,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
-        "output": 404,
-        "total_input_context": 1361
+        "output": 570,
+        "total_input_context": 1362
       },
       "workload_class": "other"
     },
@@ -994,32 +1061,32 @@
         "line": 1570
       },
       "cost_components_usd": {
-        "base_input_usd": 0.00269,
+        "base_input_usd": 0.002724,
         "cache_read_usd": 0.0,
         "cache_write_1h_usd": 0.0,
         "cache_write_5m_usd": 0.0,
-        "output_usd": 0.00528
+        "output_usd": 0.00574
       },
-      "duration_seconds": 13.324,
-      "estimated_list_cost_usd": 0.00797,
+      "duration_seconds": 11.544,
+      "estimated_list_cost_usd": 0.008464,
       "model": "gpt-6.1-sol",
       "requested_model": "claude-haiku-4-5-20251001",
-      "sequence": 31,
+      "sequence": 34,
       "tokens": {
-        "base_input": 1345,
+        "base_input": 1362,
         "cache_read": 0,
         "cache_write": 0,
         "cache_write_1h": 0,
         "cache_write_5m": 0,
-        "output": 528,
-        "total_input_context": 1345
+        "output": 574,
+        "total_input_context": 1362
       },
       "workload_class": "other"
     }
   ],
   "failed_requests_without_usage": 0,
   "failures": [],
-  "finished_at": "2026-12-04T23:08:08Z",
+  "finished_at": "2026-12-05T13:07:26Z",
   "observability_version": "1.13.7.1y",
   "pricing_catalog": {
     "claude-haiku-4-5": {
@@ -1080,15 +1147,15 @@
   },
   "provider": "openai",
   "schema_version": 1,
-  "started_at": "2026-12-04T23:00:53Z",
+  "started_at": "2026-12-05T13:00:54Z",
   "totals": {
-    "base_input_tokens": 83315,
-    "cache_read_tokens": 0,
+    "base_input_tokens": 82579,
+    "cache_read_tokens": 3755,
     "cache_write_tokens": 0,
-    "estimated_list_cost_usd": 0.31399,
-    "output_tokens": 14736,
-    "requests": 31,
-    "total_input_context_tokens": 83315,
+    "estimated_list_cost_usd": 0.320199,
+    "output_tokens": 15429,
+    "requests": 34,
+    "total_input_context_tokens": 86334,
     "unpriced_requests": 0
   }
 }
