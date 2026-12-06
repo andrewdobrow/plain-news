@@ -4,41 +4,41 @@
 
 ## Hero
 
-- Current: **Rights groups report at least 72 killed in attacks on civilians in Nigeria**
-- Recommended: **Trump names Mike Waltz as White House press secretary starting in January**
-- Recommendation: CHANGE (not enforced)
+- Current: **Chuck Schumer announces plans to retire from Senate in 2028**
+- Recommended: **Chuck Schumer announces plans to retire from Senate in 2028**
+- Recommendation: KEEP (not enforced)
 
 ## Top Stories deck
 
 | Rank | Current | Recommended | Score | Why |
 | ---: | --- | --- | ---: | --- |
-| 1 | Families allege retaliation against hunger strikers at Louisiana ICE facility | Trump names Mike Waltz as White House press secretary starting in January | 83 | importance 72; freshness 100.0; urgency 7/10 |
-| 2 | Mangione apologizes for CEO killing, rejects praise before sentencing | U.S. employers cut 6,000 jobs in November as unemployment dips to 4% | 80 | importance 100; freshness 36.68; urgency 8/10 |
-| 3 | Army reschedules Fort Hood shooter’s execution after appeals court ruling | Army soldiers were told to film Nidal Hasan’s execution for possible public release | 78 | importance 73; freshness 65.84; urgency 8/10 |
-| 4 | One-third of Americans skipped needed medical care because of cost, survey finds | WHO says fighting in eastern Congo is blocking Ebola response; two supply drivers killed | 72 | importance 46; freshness 100.0; urgency 8/10 |
-| 5 | ICE reduced recruit training without documented analysis, watchdog finds | Nvidia falls nearly 8% as AI worries weigh on U.S. stocks | 71 | importance 75; freshness 33.54; urgency 8/10 |
-| 6 | Army review and soldiers differ over protection before fatal Kuwait strike | At least 72 civilians killed in attacks in north-central Nigeria | 68 | importance 45; freshness 91.29; urgency 8/10 |
-| 7 | Trump names Mike Waltz as White House press secretary starting in January | Researchers identify cancer-growth mechanism and potential treatment targets | 65 | importance 40; freshness 90.69; urgency 7/10 |
-| 8 | Army soldiers were told to film Nidal Hasan’s execution for possible public release | MI6 chief urges AI safeguards as manipulation risks grow | 64 | importance 58; freshness 57.25; urgency 6/10 |
-| 9 | Nvidia CEO Jensen Huang agrees to classified House Intelligence hearing Dec. 10 | Families allege retaliation against hunger strikers at Louisiana ICE facility | 64 | importance 15; freshness 100.0; urgency 7/10 |
-| 10 | Trump to review Epstein files bill, stops short of signing commitment | Senators question Nvidia chief over chip smuggling, authorize possible Lutnick subpoena | 67 | importance 77; freshness 18.37; urgency 8/10; -6 category saturation |
-| 11 | Judge allows five claims over immigration judge’s firing to proceed | Transcripts detail Nvidia chief’s answers on China business | 65 | importance 65; freshness 44.36; urgency 6/10; -6 category saturation |
-| 12 | Senators question Nvidia chief over chip smuggling, authorize possible Lutnick subpoena | Cuba condemns leaflet-dropping flight over Havana; U.S. denies involvement | 65 | importance 65; freshness 33.6; urgency 7/10; -6 category saturation |
+| 1 | Arkansas tornado injures at least 25, damages or destroys more than 200 buildings | Chuck Schumer announces plans to retire from Senate in 2028 | 95 | importance 100; freshness 99.99; urgency 8/10 |
+| 2 | Fort Hood survivors and families describe relief and grief after military execution | Justice Department investigates Alice Huang over possible foreign-agent violations | 87 | importance 82; freshness 91.0; urgency 8/10 |
+| 3 | Families allege retaliation against hunger strikers at Louisiana ICE facility | Arkansas tornado injures at least 25, damages or destroys more than 200 buildings | 80 | importance 55; freshness 99.99; urgency 8/10 |
+| 4 | Mangione apologizes for CEO killing, rejects praise before sentencing | Small retailers raise holiday prices as tariffs strain supplies | 74 | importance 95; freshness 40.18; urgency 6/10 |
+| 5 | Army reschedules Fort Hood shooter’s execution after appeals court ruling | Major U.S. exchanges to begin overnight stock trading | 73 | importance 43; freshness 99.99; urgency 8/10 |
+| 6 | One-third of Americans skipped needed medical care because of cost, survey finds | Kevin Godley, 10cc founding drummer and music-video director, dies at 81 | 70 | importance 46; freshness 99.99; urgency 6/10 |
+| 7 | Chuck Schumer announces plans to retire from Senate in 2028 | Trump names Mike Waltz as White House press secretary starting in January | 74 | importance 72; freshness 82.03; urgency 5/10; -6 category saturation |
+| 8 | Justice Department investigates Alice Huang over possible foreign-agent violations | WHO says fighting in eastern Congo is blocking Ebola response; two supply drivers killed | 68 | importance 46; freshness 82.03; urgency 8/10 |
+| 9 | CIA director says he carried Trump's military warning to Cuba | Britain’s business secretary rejects new AI law | 66 | importance 45; freshness 77.63; urgency 6/10 |
+| 10 | Trump names Mike Waltz as White House press secretary starting in January | Jayden Daniels ruled out with ankle injury in Commanders loss | 64 | importance 30; freshness 98.31; urgency 6/10 |
+| 11 | Army soldiers were told to film Nidal Hasan’s execution for possible public release | At least 72 civilians killed in attacks in north-central Nigeria | 64 | importance 45; freshness 73.32; urgency 8/10 |
+| 12 | Nvidia CEO Jensen Huang agrees to classified House Intelligence hearing Dec. 10 | Los Angeles film critics honor Jeon Do-yeon, Andrew Scott and Ryusuke Hamaguchi | 63 | importance 40; freshness 99.08; urgency 5/10 |
 
 ## Recommended moves
 
-- **MI6 chief urges AI safeguards as manipulation risks grow**: 29 → 8 — importance 58; freshness 57.25; urgency 6/10
-- **Researchers identify cancer-growth mechanism and potential treatment targets**: 26 → 7 — importance 40; freshness 90.69; urgency 7/10
-- **Nvidia falls nearly 8% as AI worries weigh on U.S. stocks**: 23 → 5 — importance 75; freshness 33.54; urgency 8/10
-- **U.S. employers cut 6,000 jobs in November as unemployment dips to 4%**: 19 → 2 — importance 100; freshness 36.68; urgency 8/10
-- **Army reschedules Fort Hood shooter’s execution after appeals court ruling**: 3 → 14 — importance 100; freshness 0.0; urgency 8/10
-- **Army review and soldiers differ over protection before fatal Kuwait strike**: 6 → 17 — importance 83; freshness 0.0; urgency 7/10
-- **Mangione apologizes for CEO killing, rejects praise before sentencing**: 2 → 13 — importance 25; freshness 60.43; urgency 5/10
-- **ICE reduced recruit training without documented analysis, watchdog finds**: 5 → 16 — importance 25; freshness 0.0; urgency 8/10
-- **One-third of Americans skipped needed medical care because of cost, survey finds**: 4 → 15 — importance 0; freshness 0.0; urgency 7/10
-- **WHO says fighting in eastern Congo is blocking Ebola response; two supply drivers killed**: 13 → 4 — importance 46; freshness 100.0; urgency 8/10
-- **Transcripts detail Nvidia chief’s answers on China business**: 20 → 11 — importance 65; freshness 44.36; urgency 6/10; -6 category saturation
-- **Trump to review Epstein files bill, stops short of signing commitment**: 10 → 19 — importance 82; freshness 0.0; urgency 7/10
+- **Kevin Godley, 10cc founding drummer and music-video director, dies at 81**: 37 → 6 — importance 46; freshness 99.99; urgency 6/10
+- **Los Angeles film critics honor Jeon Do-yeon, Andrew Scott and Ryusuke Hamaguchi**: 38 → 12 — importance 40; freshness 99.08; urgency 5/10
+- **Jayden Daniels ruled out with ankle injury in Commanders loss**: 33 → 10 — importance 30; freshness 98.31; urgency 6/10
+- **Britain’s business secretary rejects new AI law**: 28 → 9 — importance 45; freshness 77.63; urgency 6/10
+- **Small retailers raise holiday prices as tariffs strain supplies**: 20 → 4 — importance 95; freshness 40.18; urgency 6/10
+- **Major U.S. exchanges to begin overnight stock trading**: 19 → 5 — importance 43; freshness 99.99; urgency 8/10
+- **Army reschedules Fort Hood shooter’s execution after appeals court ruling**: 5 → 16 — importance 100; freshness 0.0; urgency 8/10
+- **Families allege retaliation against hunger strikers at Louisiana ICE facility**: 3 → 14 — importance 15; freshness 82.03; urgency 7/10
+- **Mangione apologizes for CEO killing, rejects praise before sentencing**: 4 → 15 — importance 25; freshness 42.46; urgency 5/10
+- **Fort Hood survivors and families describe relief and grief after military execution**: 2 → 13 — importance 0; freshness 0.0; urgency 5/10
+- **One-third of Americans skipped needed medical care because of cost, survey finds**: 6 → 17 — importance 0; freshness 0.0; urgency 7/10
+- **CIA director says he carried Trump's military warning to Cuba**: 9 → 18 — importance 100; freshness 0.0; urgency 8/10
 
 ## Guardrails
 
