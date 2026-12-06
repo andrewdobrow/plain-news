@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T13:05:56.439398+00:00",
+  "generated_at": "2026-12-06T13:05:58.036665+00:00",
   "mode": "enforce",
   "items": [
     {
@@ -8,8 +8,8 @@
       "slot": "hero",
       "action": "ignore",
       "route": "skip",
-      "story_id": "story_000803",
-      "event_key": "war-or-military-action-kansas",
+      "story_id": "story_000505",
+      "event_key": "court-ruling-california",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -18,59 +18,137 @@
       "relationship": "same_event",
       "relationship_confidence": 1.0,
       "relationship_reason": "Exact event key already belongs to this story",
-      "source_class": "unknown",
-      "source_trust": 55,
+      "source_class": "national_news",
+      "source_trust": 94,
       "new_facts": [],
-      "canonical_title": "Fort Hood gunman goes to court in a last-minute bid to stop execution",
-      "canonical_source": "abcnews.com",
-      "canonical_url": "https://abcnews.com/US/wireStory/fort-hood-gunman-court-minute-bid-stop-us-138524725",
+      "canonical_title": "Judge Sets Steven Tyler Sex Assault Trial Date",
+      "canonical_source": "rollingstone.com",
+      "canonical_url": "https://www.rollingstone.com/music/music-news/steven-tyler-child-sex-abuse-trial-julia-misley-aerosmith-1235654761/",
       "decision_trace": [
         "Relationship: same_event",
         "Exact event-key mapping: true",
         "No novel follow-up milestone: true",
         "Confidence: 1.00"
       ],
-      "follow_up_candidate_story_id": "story_000803",
-      "follow_up_candidate_confidence": 0.89,
+      "follow_up_candidate_story_id": "story_000505",
+      "follow_up_candidate_confidence": 0.84,
       "follow_up_candidate_milestones": [
-        "rejection"
+        "death"
       ],
       "follow_up_candidate_reason_codes": [
         "novel_milestone",
         "exact_event_key",
         "location_match",
         "event_type_match",
-        "entity_match",
-        "identity_anchor_qualified",
-        "agency_conflict"
+        "identity_anchor_qualified"
       ],
       "follow_up_candidate_trace": [
         "Follow-up candidate mode: observe_only",
-        "Candidate story: story_000803",
-        "Novel milestones: rejection",
+        "Candidate story: story_000505",
+        "Novel milestones: death",
         "Exact event-key anchor: True",
         "Facts overlap: 0.00",
-        "Title overlap: 0.10",
+        "Title overlap: 0.00",
         "Location match: True",
         "Agency match: False",
         "Event type match: True",
-        "Entity match: True",
-        "Agency conflict: True",
+        "Entity match: False",
+        "Agency conflict: False",
         "Event type conflict: False",
-        "Candidate confidence: 0.89"
+        "Candidate confidence: 0.84"
       ],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "us",
-      "headline": "Judge denies Nidal Hasan’s latest appeal ahead of scheduled firing-squad execution",
-      "link": "https://www.foxnews.com/us/nidal-hasan-firing-squad-execution-set-saturday-latest-appeal-denied"
+      "headline": "Nidal Hasan executed at Fort Hood in first U.S. military execution since 1961",
+      "link": "https://www.pbs.org/newshour/nation/army-firing-squad-is-set-to-execute-nidal-hasan-for-fatally-shooting-13-at-fort-hood"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:0",
+      "action": "ignore",
+      "route": "skip",
+      "story_id": "story_000641",
+      "event_key": "court-ruling-louisiana",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "same_event",
+      "relationship_confidence": 1.0,
+      "relationship_reason": "Exact event key already belongs to this story",
+      "source_class": "international_news",
+      "source_trust": 91,
+      "new_facts": [],
+      "canonical_title": "Attorneys: SEC will not punish LSU if it plays St. John's transfer Luis",
+      "canonical_source": "espn.com",
+      "canonical_url": "https://www.espn.com/mens-college-basketball/story/_/id/50505162/sec-not-punish-lsu-playing-rj-luis-attorney-says",
+      "decision_trace": [
+        "Relationship: same_event",
+        "Exact event-key mapping: true",
+        "No novel follow-up milestone: true",
+        "Confidence: 1.00"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "us",
+      "headline": "Families allege retaliation after Louisiana detention hunger strike",
+      "link": "https://www.theguardian.com/us-news/2026/dec/06/ice-detention-hunger-strike-alleged-retaliation"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:1",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000983",
+      "event_key": "shooting-hawaii",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.215667,
+      "relationship_reason": "Created new story: conservative merge requirements were not met",
+      "source_class": "national_news",
+      "source_trust": 94,
+      "new_facts": [],
+      "canonical_title": "Luigi Mangione says he's 'not a hero,' apologizes for killing UnitedHealthcare CEO",
+      "canonical_source": "pbs.org",
+      "canonical_url": "https://www.pbs.org/newshour/nation/luigi-mangione-says-hes-not-a-hero-apologizes-for-killing-unitedhealthcare-ceo",
+      "decision_trace": [
+        "Category: crime_public_safety",
+        "Facts overlap: 0.00",
+        "Locations overlap: 0.33",
+        "Agencies overlap: 0.00",
+        "Event types overlap: 1.00",
+        "Entities overlap: 0.07",
+        "Title support: 0.00",
+        "Event-key support: 0.50",
+        "Identity anchors: 3",
+        "Threshold: 0.78"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "us",
+      "headline": "Mangione apologizes for CEO killing, rejects praise before sentencing",
+      "link": "https://www.pbs.org/newshour/nation/luigi-mangione-says-hes-not-a-hero-apologizes-for-killing-unitedhealthcare-ceo"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "ignore",
       "route": "skip",
-      "story_id": "story_000141",
-      "event_key": "election-florida",
+      "story_id": "story_000474",
+      "event_key": "election-maryland",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -82,9 +160,9 @@
       "source_class": "national_news",
       "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "Scoop: Republican midterms convention speakers revealed",
+      "canonical_title": "Democrats face a tough sell with MAHA voters",
       "canonical_source": "axios.com",
-      "canonical_url": "https://www.axios.com/2026/09/05/republican-convention-dallas-trump-midterms",
+      "canonical_url": "https://www.axios.com/2026/11/09/democrats-make-america-healthy-again-rfk",
       "decision_trace": [
         "Relationship: same_event",
         "Exact event-key mapping: true",
@@ -98,16 +176,74 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "politics",
-      "headline": "House panels release transcript of Jensen Huang’s 12-hour interview",
-      "link": "https://www.cbsnews.com/news/jensen-huang-transcript-release/"
+      "headline": "Schumer will not seek reelection in 2028, opening Senate leadership succession contest",
+      "link": "https://www.cbsnews.com/news/chuck-schumer-retiring-2028-senate-democrats/"
     },
     {
       "mode": "enforce",
-      "slot": "hero",
+      "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000969",
-      "event_key": "war-or-military-action-63fa23a26a",
+      "story_id": "story_000984",
+      "event_key": "death-texas",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: conservative merge requirements were not met",
+      "source_class": "national_news",
+      "source_trust": 91,
+      "new_facts": [],
+      "canonical_title": "Soldiers told to film multiple angles of Nidal Hassan execution",
+      "canonical_source": "cbsnews.com",
+      "canonical_url": "https://www.cbsnews.com/news/fort-hood-shooter-nidal-hassan-execution-soldiers-filming/",
+      "decision_trace": [
+        "No sufficiently supported match",
+        "Threshold: 0.78"
+      ],
+      "follow_up_candidate_story_id": "story_000953",
+      "follow_up_candidate_confidence": 0.805,
+      "follow_up_candidate_milestones": [
+        "death"
+      ],
+      "follow_up_candidate_reason_codes": [
+        "novel_milestone",
+        "location_match",
+        "agency_match",
+        "event_type_match",
+        "entity_match",
+        "identity_anchor_qualified"
+      ],
+      "follow_up_candidate_trace": [
+        "Follow-up candidate mode: observe_only",
+        "Candidate story: story_000953",
+        "Novel milestones: death",
+        "Exact event-key anchor: False",
+        "Facts overlap: 0.00",
+        "Title overlap: 0.25",
+        "Location match: True",
+        "Agency match: True",
+        "Event type match: True",
+        "Entity match: True",
+        "Agency conflict: False",
+        "Event type conflict: False",
+        "Candidate confidence: 0.80"
+      ],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "politics",
+      "headline": "Army soldiers were told to film Nidal Hasan’s execution for possible public release",
+      "link": "https://www.cbsnews.com/news/fort-hood-shooter-nidal-hassan-execution-soldiers-filming/"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:1",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000985",
+      "event_key": "unknown-event-6c59340241",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -119,9 +255,9 @@
       "source_class": "national_news",
       "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "F-16 downed near Strait of Hormuz, pilot rescued",
+      "canonical_title": "Trump names Mike Waltz as White House press secretary",
       "canonical_source": "cbsnews.com",
-      "canonical_url": "https://www.cbsnews.com/news/f-16-downed-strait-of-hormuz-pilot-rescued-iran/",
+      "canonical_url": "https://www.cbsnews.com/news/trump-mike-waltz-white-house-press-secretary/",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -132,17 +268,17 @@
       "follow_up_candidate_reason_codes": [],
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
-      "category_key": "world",
-      "headline": "U.S. military confirms F-16 pilot rescued after emergency ejection near Oman",
-      "link": "https://www.cbsnews.com/news/f-16-downed-strait-of-hormuz-pilot-rescued-iran/"
+      "category_key": "politics",
+      "headline": "Trump names Mike Waltz as next White House press secretary",
+      "link": "https://www.cbsnews.com/news/trump-mike-waltz-white-house-press-secretary/"
     },
     {
       "mode": "enforce",
-      "slot": "card:0",
+      "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000970",
-      "event_key": "fire-bb8a6f455e-bb8a6f455e",
+      "story_id": "story_000986",
+      "event_key": "death-29499d91ff",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -153,12 +289,10 @@
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
       "source_class": "unknown",
       "source_trust": 55,
-      "new_facts": [
-        "12 people injured"
-      ],
-      "canonical_title": "Yemen’s Houthis attack Saudi Arabia’s Red Sea port as coalition bombs Sanaa",
+      "new_facts": [],
+      "canonical_title": "WHO warns violence in DRC making it ‘nearly impossible’ to contain Ebola",
       "canonical_source": "aljazeera.com",
-      "canonical_url": "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition?traffic_source=rss",
+      "canonical_url": "https://www.aljazeera.com/news/2026/12/6/who-warns-violence-in-drc-making-it-nearly-impossible-to-contain-ebola?traffic_source=rss",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -170,16 +304,53 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "world",
-      "headline": "Coalition reports Houthi missile strike on Saudi port as air raids hit Sanaa",
-      "link": "https://www.aljazeera.com/news/2026/12/5/red-sea-port-targeted-by-houthis-as-fighting-continues-with-saudi-coalition?traffic_source=rss"
+      "headline": "WHO says fighting in eastern Congo is blocking Ebola response; two supply drivers killed",
+      "link": "https://www.aljazeera.com/news/2026/12/6/who-warns-violence-in-drc-making-it-nearly-impossible-to-contain-ebola?traffic_source=rss"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:0",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000987",
+      "event_key": "named-person-death:nigeria-at",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: conservative merge requirements were not met",
+      "source_class": "unknown",
+      "source_trust": 55,
+      "new_facts": [
+        "72 people killed"
+      ],
+      "canonical_title": "At least 72 people killed by gunmen in simultaneous attacks in north-central Nigeria",
+      "canonical_source": "abcnews.com",
+      "canonical_url": "https://abcnews.com/International/wireStory/72-people-killed-gunmen-simultaneous-attacks-north-central-138700687",
+      "decision_trace": [
+        "No sufficiently supported match",
+        "Threshold: 0.78"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "world",
+      "headline": "At least 72 civilians killed in attacks in north-central Nigeria",
+      "link": "https://abcnews.com/International/wireStory/72-people-killed-gunmen-simultaneous-attacks-north-central-138700687"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000971",
-      "event_key": "unknown-event-a3f4a4027c",
+      "story_id": "story_000988",
+      "event_key": "unknown-event-a880d52399",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -188,52 +359,15 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "international_news",
-      "source_trust": 91,
-      "new_facts": [],
-      "canonical_title": "Nvidia delays filing quarterly report amid board investigation of CEO Huang",
-      "canonical_source": "theguardian.com",
-      "canonical_url": "https://www.theguardian.com/technology/2026/dec/04/nvidia-delays-filing-quarterly-report",
-      "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "business",
-      "headline": "Nvidia delays quarterly filing amid CEO investigation; shares fall further",
-      "link": "https://www.theguardian.com/technology/2026/dec/04/nvidia-delays-filing-quarterly-report"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:0",
-      "action": "ignore",
-      "route": "skip",
-      "story_id": "story_000243",
-      "event_key": "election-arizona",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "same_event",
-      "relationship_confidence": 1.0,
-      "relationship_reason": "Exact event key already belongs to this story",
       "source_class": "national_news",
-      "source_trust": 91,
+      "source_trust": 94,
       "new_facts": [],
-      "canonical_title": "Exclusive: Latino leaders push Beshear on Texas' race for governor",
-      "canonical_source": "axios.com",
-      "canonical_url": "https://www.axios.com/2026/09/06/latino-leaders-pressure-beshear-texas",
+      "canonical_title": "Economy 'closer to 1920s' than we should be comfortable with, economist warns",
+      "canonical_source": "pbs.org",
+      "canonical_url": "https://www.pbs.org/newshour/show/economy-closer-to-1920s-than-we-should-be-comfortable-with-economist-warns",
       "decision_trace": [
-        "Relationship: same_event",
-        "Exact event-key mapping: true",
-        "No novel follow-up milestone: true",
-        "Confidence: 1.00"
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
       ],
       "follow_up_candidate_story_id": "",
       "follow_up_candidate_confidence": 0.0,
@@ -242,16 +376,121 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "business",
-      "headline": "Minimum-wage increases in 16 states to raise pay for more than 6 million workers",
-      "link": "https://www.cbsnews.com/news/minimum-wage-increase-states-cities-counties-hourly-pay-2027/"
+      "headline": "U.S. employers cut 6,000 jobs in November, missing forecasts",
+      "link": "https://www.pbs.org/newshour/show/economy-closer-to-1920s-than-we-should-be-comfortable-with-economist-warns"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:0",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000989",
+      "event_key": "unknown-event-65425e2b75",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "national_news",
+      "source_trust": 94,
+      "new_facts": [],
+      "canonical_title": "Nvidia misses SEC deadline for quarterly report as it investigates CEO Jensen Huang's affairs",
+      "canonical_source": "pbs.org",
+      "canonical_url": "https://www.pbs.org/newshour/economy/nvidia-misses-sec-deadline-for-quarterly-report-as-it-investigates-ceo-jensen-huangs-affairs",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "business",
+      "headline": "Nvidia misses quarterly filing deadline amid executive investigations",
+      "link": "https://www.pbs.org/newshour/economy/nvidia-misses-sec-deadline-for-quarterly-report-as-it-investigates-ceo-jensen-huangs-affairs"
     },
     {
       "mode": "enforce",
       "slot": "card:1",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000990",
+      "event_key": "unknown-event-779ceadef5",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "international_news",
+      "source_trust": 94,
+      "new_facts": [],
+      "canonical_title": "Huang said 'I do not recall' and 'I don't know' more than 250 times in closed-door testimony",
+      "canonical_source": "bbc.co.uk",
+      "canonical_url": "https://www.bbc.co.uk/news/articles/c3zxv7r15wpno?at_medium=RSS&at_campaign=rss",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "business",
+      "headline": "Transcripts detail Nvidia chief’s answers on China business",
+      "link": "https://www.bbc.co.uk/news/articles/c3zxv7r15wpno?at_medium=RSS&at_campaign=rss"
+    },
+    {
+      "mode": "enforce",
+      "slot": "hero",
+      "action": "publish_new",
+      "route": "generate_new",
+      "story_id": "story_000991",
+      "event_key": "unknown-event-9b6560764f",
+      "eligible": true,
+      "eligibility_status": "publishable",
+      "eligibility_reasons": [
+        "Candidate passed deterministic editorial eligibility rules"
+      ],
+      "relationship": "new_story",
+      "relationship_confidence": 0.0,
+      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+      "source_class": "unknown",
+      "source_trust": 55,
+      "new_facts": [],
+      "canonical_title": "AI models from Anthropic, OpenAI find weaknesses in some ways data is protected",
+      "canonical_source": "abcnews.com",
+      "canonical_url": "https://abcnews.com/Technology/wireStory/ai-models-anthropic-openai-found-weaknesses-ways-data-138694656",
+      "decision_trace": [
+        "Sparse event-key resolver guard: true",
+        "Resolver same-event merge bypassed: true"
+      ],
+      "follow_up_candidate_story_id": "",
+      "follow_up_candidate_confidence": 0.0,
+      "follow_up_candidate_milestones": [],
+      "follow_up_candidate_reason_codes": [],
+      "follow_up_candidate_trace": [],
+      "follow_up_candidate_mode": "observe_only",
+      "category_key": "tech",
+      "headline": "Anthropic and OpenAI add safeguards after AI models find encryption weaknesses",
+      "link": "https://abcnews.com/Technology/wireStory/ai-models-anthropic-openai-found-weaknesses-ways-data-138694656"
+    },
+    {
+      "mode": "enforce",
+      "slot": "card:0",
       "action": "ignore",
       "route": "skip",
-      "story_id": "story_000371",
-      "event_key": "labor-action-new-york",
+      "story_id": "story_000762",
+      "event_key": "war-or-military-action-colorado",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -260,12 +499,12 @@
       "relationship": "same_event",
       "relationship_confidence": 1.0,
       "relationship_reason": "Exact event key already belongs to this story",
-      "source_class": "international_news",
+      "source_class": "technology_news",
       "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "Stephen Colbert rushed out of Harvard event, accosted by union protesters - New York Post",
-      "canonical_source": "nypost.com",
-      "canonical_url": "https://nypost.com/2026/11/07/us-news/stephen-colbert-rushed-out-of-harvard-event-accosted-by-union-protesters/",
+      "canonical_title": "Thanksgiving travelers could face weather delays as over 150,000 remain without power",
+      "canonical_source": "nbcnews.com",
+      "canonical_url": "https://www.nbcnews.com/news/us-news/thanksgiving-travelers-face-weather-delays-150000-remain-power-rcna611675",
       "decision_trace": [
         "Relationship: same_event",
         "Exact event-key mapping: true",
@@ -278,87 +517,17 @@
       "follow_up_candidate_reason_codes": [],
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
-      "category_key": "business",
-      "headline": "MS Now reaches four-year labor deal, averting potential strike",
-      "link": "https://www.theguardian.com/media/2026/dec/04/ms-now-reaches-deal-avoiding-employee-strike-zohran-mamdani"
-    },
-    {
-      "mode": "enforce",
-      "slot": "hero",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000972",
-      "event_key": "unknown-event-e4d8fcc442",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "technology_news",
-      "source_trust": 89,
-      "new_facts": [],
-      "canonical_title": "Chamberlain is giving itself a permanent license to your data and may use it to train AI",
-      "canonical_source": "theverge.com",
-      "canonical_url": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license",
-      "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
       "category_key": "tech",
-      "headline": "Chamberlain plans permanent data license in Jan. 6 terms, with potential AI-training uses",
-      "link": "https://www.theverge.com/tech/1050757/chamberlain-garage-door-smart-home-camera-tos-terms-service-train-ai-license"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:0",
-      "action": "publish_new",
-      "route": "generate_new",
-      "story_id": "story_000973",
-      "event_key": "unknown-event-242d7ab167",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "new_story",
-      "relationship_confidence": 0.0,
-      "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "technology_news",
-      "source_trust": 91,
-      "new_facts": [],
-      "canonical_title": "TikTok pushed looksmaxxing, self-harm videos to fake teen accounts",
-      "canonical_source": "arstechnica.com",
-      "canonical_url": "https://arstechnica.com/tech-policy/2026/12/tiktok-pushed-looksmaxxing-self-harm-videos-to-fake-teen-accounts/",
-      "decision_trace": [
-        "Sparse event-key resolver guard: true",
-        "Resolver same-event merge bypassed: true"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "tech",
-      "headline": "Researchers say TikTok pushed harmful videos to teen test accounts",
-      "link": "https://arstechnica.com/tech-policy/2026/12/tiktok-pushed-looksmaxxing-self-harm-videos-to-fake-teen-accounts/"
+      "headline": "U.S. commander confirms China tested space-based missile defense weapon",
+      "link": "https://arstechnica.com/space/2026/12/chinas-military-conducted-the-first-ever-test-of-a-new-kind-of-space-weapon/"
     },
     {
       "mode": "enforce",
       "slot": "card:1",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000974",
-      "event_key": "war-or-military-action-89e531611a",
+      "story_id": "story_000992",
+      "event_key": "unknown-event-c05b8d2e22",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -367,12 +536,12 @@
       "relationship": "new_story",
       "relationship_confidence": 0.0,
       "relationship_reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-      "source_class": "international_news",
-      "source_trust": 91,
+      "source_class": "unknown",
+      "source_trust": 55,
       "new_facts": [],
-      "canonical_title": "MI6 chief warns of ‘catastrophic risks’ of AI and Russian use of cognitive warfare",
-      "canonical_source": "theguardian.com",
-      "canonical_url": "https://www.theguardian.com/technology/2026/dec/05/ai-warfare-mi6-chief-blaise-metreweli-warning",
+      "canonical_title": "One in five cancers may share the same hidden weakness",
+      "canonical_source": "sciencedaily.com",
+      "canonical_url": "https://www.sciencedaily.com/releases/2026/11/261130075014.htm",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -384,16 +553,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "tech",
-      "headline": "MI6 chief urges AI safeguards as manipulation risks grow",
-      "link": "https://www.theguardian.com/technology/2026/dec/05/ai-warfare-mi6-chief-blaise-metreweli-warning"
+      "headline": "Researchers identify cancer-growth mechanism and potential treatment targets",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261130075014.htm"
     },
     {
       "mode": "enforce",
       "slot": "hero",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000975",
-      "event_key": "death-937bd81287",
+      "story_id": "story_000993",
+      "event_key": "unknown-event-00f5799baa",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -405,9 +574,9 @@
       "source_class": "international_news",
       "source_trust": 91,
       "new_facts": [],
-      "canonical_title": "Glory for Gardner as Sydney Sixers surge to WBBL triumph in dramatic defeat of Perth",
+      "canonical_title": "Abu Dhabi Grand Prix: Formula One 2026 – live",
       "canonical_source": "theguardian.com",
-      "canonical_url": "https://www.theguardian.com/sport/2026/dec/05/wbbl-sydney-sixers-perth-scorchers-final-match-report",
+      "canonical_url": "https://www.theguardian.com/sport/live/2026/dec/06/abu-dhabi-grand-prix-formula-one-2026-live",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -419,53 +588,16 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "sports",
-      "headline": "Sydney Sixers win record third WBBL title in last-over finish",
-      "link": "https://www.theguardian.com/sport/2026/dec/05/wbbl-sydney-sixers-perth-scorchers-final-match-report"
+      "headline": "Isack Hadjar claims first Formula One pole for Abu Dhabi Grand Prix",
+      "link": "https://www.theguardian.com/sport/live/2026/dec/06/abu-dhabi-grand-prix-formula-one-2026-live"
     },
     {
       "mode": "enforce",
       "slot": "hero",
-      "action": "ignore",
-      "route": "skip",
-      "story_id": "story_000967",
-      "event_key": "war-or-military-action-new-york",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "same_event",
-      "relationship_confidence": 1.0,
-      "relationship_reason": "Exact event key already belongs to this story",
-      "source_class": "entertainment_news",
-      "source_trust": 90,
-      "new_facts": [],
-      "canonical_title": "Tears, blood & triumph - Taylor's iconic career in pictures",
-      "canonical_source": "bbc.co.uk",
-      "canonical_url": "https://www.bbc.co.uk/sport/boxing/articles/c5ykl9wd7zko?at_medium=RSS&at_campaign=rss",
-      "decision_trace": [
-        "Relationship: same_event",
-        "Exact event-key mapping: true",
-        "No novel follow-up milestone: true",
-        "Confidence: 1.00"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "entertainment",
-      "headline": "Trump pardons Billie Holiday for 1947 drug conviction",
-      "link": "https://variety.com/2026/music/news/billie-holiday-trump-pardon-drug-case-1236966361/"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:0",
       "action": "publish_new",
       "route": "generate_new",
-      "story_id": "story_000976",
-      "event_key": "unknown-event-e349b5bfc1",
+      "story_id": "story_000994",
+      "event_key": "unknown-event-de6363945b",
       "eligible": true,
       "eligibility_status": "publishable",
       "eligibility_reasons": [
@@ -477,11 +609,11 @@
       "source_class": "unknown",
       "source_trust": 55,
       "new_facts": [
-        "31-year-old"
+        "71-year-old"
       ],
-      "canonical_title": "From stand-up to virtual singers, AI is reshaping entertainment in China",
+      "canonical_title": "Jennifer Hudson wows Vatican at Christmas concert",
       "canonical_source": "abcnews.com",
-      "canonical_url": "https://abcnews.com/Entertainment/wireStory/stand-virtual-singers-ai-reshaping-entertainment-china-138653016",
+      "canonical_url": "https://abcnews.com/Entertainment/wireStory/jennifer-hudson-wows-vatican-christmas-concert-songs-popularized-138693897",
       "decision_trace": [
         "Sparse event-key resolver guard: true",
         "Resolver same-event merge bypassed: true"
@@ -493,49 +625,12 @@
       "follow_up_candidate_trace": [],
       "follow_up_candidate_mode": "observe_only",
       "category_key": "entertainment",
-      "headline": "AI performers reshape entertainment production and jobs in China",
-      "link": "https://abcnews.com/Entertainment/wireStory/stand-virtual-singers-ai-reshaping-entertainment-china-138653016"
-    },
-    {
-      "mode": "enforce",
-      "slot": "card:1",
-      "action": "ignore",
-      "route": "skip",
-      "story_id": "story_000080",
-      "event_key": "death-new-york",
-      "eligible": true,
-      "eligibility_status": "publishable",
-      "eligibility_reasons": [
-        "Candidate passed deterministic editorial eligibility rules"
-      ],
-      "relationship": "same_event",
-      "relationship_confidence": 1.0,
-      "relationship_reason": "Exact event key already belongs to this story",
-      "source_class": "entertainment_news",
-      "source_trust": 86,
-      "new_facts": [],
-      "canonical_title": "Lauryn Hill, Wyclef and Giggs among surprise guests at Jay-Z's long-awaited UK show",
-      "canonical_source": "bbc.co.uk",
-      "canonical_url": "https://www.bbc.co.uk/news/articles/c4g7rxgvkgdo?at_medium=RSS&at_campaign=rss",
-      "decision_trace": [
-        "Relationship: same_event",
-        "Exact event-key mapping: true",
-        "No novel follow-up milestone: true",
-        "Confidence: 1.00"
-      ],
-      "follow_up_candidate_story_id": "",
-      "follow_up_candidate_confidence": 0.0,
-      "follow_up_candidate_milestones": [],
-      "follow_up_candidate_reason_codes": [],
-      "follow_up_candidate_trace": [],
-      "follow_up_candidate_mode": "observe_only",
-      "category_key": "entertainment",
-      "headline": "Judge orders Michael Jackson’s estate to pay Paris Jackson over $1 million in legal fees",
-      "link": "https://www.rollingstone.com/music/music-news/paris-jackson-wins-1-million-legal-fees-estate-1235670446/"
+      "headline": "Jennifer Hudson sings Aretha Franklin songs for Pope Leo XIV at Vatican Christmas concert",
+      "link": "https://abcnews.com/Entertainment/wireStory/jennifer-hudson-wows-vatican-christmas-concert-songs-popularized-138693897"
     }
   ],
   "counts": {
-    "processed": 14,
+    "processed": 16,
     "rejected": 0,
     "same_category_duplicates": 0,
     "errors": 0
@@ -544,8 +639,8 @@
     "repair_version": 16,
     "changed": false,
     "status": "clean",
-    "active_stories_before": 880,
-    "active_stories_after": 880,
+    "active_stories_before": 887,
+    "active_stories_after": 887,
     "quarantined_story_count": 0,
     "quarantined_story_ids": [],
     "quarantine_reasons": {},
@@ -574,9 +669,9 @@
     "unified_incident_groups_resolved": 0,
     "unified_incident_story_records_removed": 0,
     "remaining_unified_incident_groups": 0,
-    "generated_at": "2026-12-05T13:06:02Z",
-    "quarantined_story_records_retained": 80,
-    "active_story_count": 893
+    "generated_at": "2026-12-06T13:06:02Z",
+    "quarantined_story_records_retained": 86,
+    "active_story_count": 905
   },
   "observability": {
     "engine": {
