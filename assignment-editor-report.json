@@ -1,30 +1,34 @@
 {
-  "generated_at": "2026-12-07T23:06:50.413098Z",
+  "generated_at": "2026-12-08T13:07:56.823626Z",
   "assignment_editor_model": "gpt-6.1-sol",
   "writer_model": "gpt-6.1-sol",
   "categories": [
     {
       "category_key": "us",
-      "hero_source_index": 1,
-      "card_source_indexes": [
-        2,
-        3
-      ],
+      "hero_source_index": 2,
+      "card_source_indexes": [],
       "diagnostics": {
         "model": "claude-sonnet-5",
         "writer_model": "claude-sonnet-4-5",
         "rejected": [],
         "writer_failures": [],
         "protected_material_update_repairs": [],
-        "hero_recovery_attempts": [],
-        "hero_recovered": false,
+        "hero_recovery_attempts": [
+          {
+            "source_index": 1,
+            "reason": [
+              "generated_copy_drifted_from_source_focus"
+            ]
+          }
+        ],
+        "hero_recovered": true,
         "editor_selected_card_count": 3,
         "section_depth_target": 0,
         "section_depth_accepted_cards": 0,
         "section_depth_shortfall": 0,
         "depth_backfill_writer_attempts": 0,
         "writer_card_attempts": 0,
-        "duration_seconds": 15.229
+        "duration_seconds": 38.708
       }
     },
     {
@@ -41,13 +45,13 @@
         "protected_material_update_repairs": [],
         "hero_recovery_attempts": [],
         "hero_recovered": false,
-        "editor_selected_card_count": 3,
+        "editor_selected_card_count": 2,
         "section_depth_target": 0,
         "section_depth_accepted_cards": 0,
         "section_depth_shortfall": 0,
         "depth_backfill_writer_attempts": 0,
         "writer_card_attempts": 0,
-        "duration_seconds": 16.274
+        "duration_seconds": 18.199
       }
     },
     {
@@ -70,15 +74,14 @@
         "section_depth_shortfall": 0,
         "depth_backfill_writer_attempts": 0,
         "writer_card_attempts": 0,
-        "duration_seconds": 15.353
+        "duration_seconds": 15.726
       }
     },
     {
       "category_key": "business",
-      "hero_source_index": 1,
+      "hero_source_index": 2,
       "card_source_indexes": [
-        2,
-        3
+        1
       ],
       "diagnostics": {
         "model": "claude-sonnet-5",
@@ -86,15 +89,22 @@
         "rejected": [],
         "writer_failures": [],
         "protected_material_update_repairs": [],
-        "hero_recovery_attempts": [],
-        "hero_recovered": false,
-        "editor_selected_card_count": 2,
+        "hero_recovery_attempts": [
+          {
+            "source_index": 1,
+            "reason": [
+              "headline_entity_missing_from_lead"
+            ]
+          }
+        ],
+        "hero_recovered": true,
+        "editor_selected_card_count": 3,
         "section_depth_target": 0,
         "section_depth_accepted_cards": 0,
         "section_depth_shortfall": 0,
         "depth_backfill_writer_attempts": 0,
         "writer_card_attempts": 0,
-        "duration_seconds": 14.306
+        "duration_seconds": 28.193
       }
     },
     {
@@ -111,44 +121,19 @@
         "protected_material_update_repairs": [],
         "hero_recovery_attempts": [],
         "hero_recovered": false,
-        "editor_selected_card_count": 3,
-        "section_depth_target": 0,
-        "section_depth_accepted_cards": 0,
-        "section_depth_shortfall": 0,
-        "depth_backfill_writer_attempts": 0,
-        "writer_card_attempts": 0,
-        "duration_seconds": 15.279
-      }
-    },
-    {
-      "category_key": "sports",
-      "hero_source_index": 1,
-      "card_source_indexes": [
-        2
-      ],
-      "diagnostics": {
-        "model": "claude-sonnet-5",
-        "writer_model": "claude-sonnet-4-5",
-        "rejected": [],
-        "writer_failures": [],
-        "protected_material_update_repairs": [],
-        "hero_recovery_attempts": [],
-        "hero_recovered": false,
         "editor_selected_card_count": 2,
         "section_depth_target": 0,
         "section_depth_accepted_cards": 0,
         "section_depth_shortfall": 0,
         "depth_backfill_writer_attempts": 0,
         "writer_card_attempts": 0,
-        "duration_seconds": 14.509
+        "duration_seconds": 18.605
       }
     },
     {
-      "category_key": "entertainment",
+      "category_key": "sports",
       "hero_source_index": 1,
-      "card_source_indexes": [
-        2
-      ],
+      "card_source_indexes": [],
       "diagnostics": {
         "model": "claude-sonnet-5",
         "writer_model": "claude-sonnet-4-5",
@@ -163,7 +148,28 @@
         "section_depth_shortfall": 0,
         "depth_backfill_writer_attempts": 0,
         "writer_card_attempts": 0,
-        "duration_seconds": 14.187
+        "duration_seconds": 15.655
+      }
+    },
+    {
+      "category_key": "entertainment",
+      "hero_source_index": 1,
+      "card_source_indexes": [],
+      "diagnostics": {
+        "model": "claude-sonnet-5",
+        "writer_model": "claude-sonnet-4-5",
+        "rejected": [],
+        "writer_failures": [],
+        "protected_material_update_repairs": [],
+        "hero_recovery_attempts": [],
+        "hero_recovered": false,
+        "editor_selected_card_count": 2,
+        "section_depth_target": 0,
+        "section_depth_accepted_cards": 0,
+        "section_depth_shortfall": 0,
+        "depth_backfill_writer_attempts": 0,
+        "writer_card_attempts": 0,
+        "duration_seconds": 16.979
       }
     }
   ]
