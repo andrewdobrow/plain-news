@@ -4,41 +4,41 @@
 
 ## Hero
 
-- Current: **Senate cancels funding vote amid push to delay hemp ban**
-- Recommended: **Zelenskyy urges U.S. to keep troops in Europe after Trump withdrawal threat**
-- Recommendation: CHANGE (not enforced)
+- Current: **Trump reportedly urged Fed governors by email to lower rates before expected increase**
+- Recommended: **Trump reportedly urged Fed governors by email to lower rates before expected increase**
+- Recommendation: KEEP (not enforced)
 
 ## Top Stories deck
 
 | Rank | Current | Recommended | Score | Why |
 | ---: | --- | --- | ---: | --- |
-| 1 | Navy reports 14 suicides, 124 attempts across nine carrier strike groups | Zelenskyy urges U.S. to keep troops in Europe after Trump withdrawal threat | 97 | importance 100; freshness 100.0; urgency 9/10 |
-| 2 | Epidemiology group urges CDC to use state measles death counts | Navy reports 14 suicides, 124 attempts across nine carrier strike groups | 91 | importance 88; freshness 100.0; urgency 8/10 |
-| 3 | Arkansas court orders license suspensions over altered bar exam scores | Executive charged in alleged scheme to divert Nvidia servers to China | 89 | importance 82; freshness 100.0; urgency 8/10 |
-| 4 | Court-disclosed audio reveals undercover ICE infiltration of Minneapolis activists | Pentagon draft would halt Ukraine support, pull troops from Europe in U.S. shutdown | 83 | fresh_window |
-| 5 | Justice Department finds no ongoing civil rights violations at Mississippi sheriff’s department | AfD wins control of its first German state government | 81 | importance 75; freshness 82.74; urgency 8/10 |
-| 6 | Arkansas tornado injures at least 25, damages or destroys more than 200 buildings | China’s exports rise 30.2% as trade surplus reaches $1.16 trillion | 75 | importance 62; freshness 83.33; urgency 8/10 |
-| 7 | House report alleges intelligence agencies skewed Havana Syndrome research | House report alleges intelligence agencies skewed Havana Syndrome research | 73 | importance 45; freshness 100.0; urgency 8/10 |
-| 8 | Ocasio-Cortez announces 2028 Senate bid in New York | Arkansas court orders license suspensions over altered bar exam scores | 72 | importance 67; freshness 83.33; urgency 6/10 |
-| 9 | Supreme Court weighs Arizona proof-of-citizenship voting rules | BBC test found AI safeguards could be bypassed to produce workable bomb plans | 72 | importance 45; freshness 83.33; urgency 8/10 |
-| 10 | Pentagon draft would halt Ukraine support, pull troops from Europe in U.S. shutdown | Lilly says retatrutide beat tirzepatide with 29% average weight loss | 67 | importance 47; freshness 59.97; urgency 8/10 |
-| 11 | Senate cancels funding vote amid push to delay hemp ban | Britain pledges more long-range cruise missiles for Ukraine | 72 | importance 81; freshness 40.4; urgency 9/10; -6 category saturation |
-| 12 | Justice Department investigates Alice Huang over possible foreign-agent violations | Senate cancels funding vote amid push to delay hemp ban | 70 | importance 82; freshness 59.97; urgency 5/10; -6 category saturation |
+| 1 | Utah Supreme Court to weigh reviving Petito family’s wrongful death lawsuit | Supreme Court hears challenge to Trump’s third-country deportations | 96 | importance 97; freshness 100.0; urgency 9/10 |
+| 2 | Navy reports 14 suicides, 124 attempts across nine carrier strike groups | Trump reportedly urged Fed governors by email to lower rates before expected increase | 92 | importance 100; freshness 100.0; urgency 8/10 |
+| 3 | Epidemiology group urges CDC to use state measles death counts | Executive charged in alleged scheme to divert Nvidia servers to China | 83 | importance 82; freshness 76.66; urgency 8/10 |
+| 4 | Arkansas court orders license suspensions over altered bar exam scores | Advocates seek delay in federal SNAP cuts as states face new costs | 81 | importance 80; freshness 96.44; urgency 5/10 |
+| 5 | Court-disclosed audio reveals undercover ICE infiltration of Minneapolis activists | Navy reports 14 suicides, 124 attempts across nine carrier strike groups | 79 | importance 88; freshness 76.66; urgency 5/10 |
+| 6 | Justice Department finds no ongoing civil rights violations at Mississippi sheriff’s department | Iran orders nationwide closures to conserve fuel and limit flu | 76 | importance 45; freshness 100.0; urgency 8/10 |
+| 7 | Supreme Court hears challenge to Trump’s third-country deportations | AfD wins control of its first German state government | 75 | importance 75; freshness 59.4; urgency 8/10 |
+| 8 | Ricketts plans stock-purchase ban covering Congress, presidents and Supreme Court | Utah Supreme Court to weigh reviving Petito family’s wrongful death lawsuit | 75 | importance 68; freshness 100.0; urgency 5/10 |
+| 9 | Advocates seek delay in federal SNAP cuts as states face new costs | Ricketts plans stock-purchase ban covering Congress, presidents and Supreme Court | 79 | importance 67; freshness 91.42; urgency 7/10; -6 category saturation |
+| 10 | Ocasio-Cortez announces 2028 Senate bid in New York | Dubai introduces 40% film and TV production rebate | 69 | importance 45; freshness 100.0; urgency 6/10 |
+| 11 | House report alleges intelligence agencies skewed Havana Syndrome research | BBC test found AI safeguards could be bypassed to produce workable bomb plans | 67 | importance 45; freshness 60.0; urgency 8/10 |
+| 12 | Supreme Court weighs Arizona proof-of-citizenship voting rules | Simulations suggest why earthquakes can trigger distant faults | 64 | importance 45; freshness 90.62; urgency 5/10 |
 
 ## Recommended moves
 
-- **BBC test found AI safeguards could be bypassed to produce workable bomb plans**: 27 → 9 — importance 45; freshness 83.33; urgency 8/10
-- **Lilly says retatrutide beat tirzepatide with 29% average weight loss**: 28 → 10 — importance 47; freshness 59.97; urgency 8/10
-- **Executive charged in alleged scheme to divert Nvidia servers to China**: 19 → 3 — importance 82; freshness 100.0; urgency 8/10
-- **China’s exports rise 30.2% as trade surplus reaches $1.16 trillion**: 22 → 6 — importance 62; freshness 83.33; urgency 8/10
-- **Zelenskyy urges U.S. to keep troops in Europe after Trump withdrawal threat**: 13 → 1 — importance 100; freshness 100.0; urgency 9/10
-- **Epidemiology group urges CDC to use state measles death counts**: 2 → 13 — importance 21; freshness 95.47; urgency 7/10
-- **Court-disclosed audio reveals undercover ICE infiltration of Minneapolis activists**: 4 → 14 — importance 53; freshness 59.97; urgency 8/10
-- **Justice Department finds no ongoing civil rights violations at Mississippi sheriff’s department**: 5 → 15 — importance 63; freshness 47.75; urgency 7/10
-- **Arkansas tornado injures at least 25, damages or destroys more than 200 buildings**: 6 → 16 — importance 55; freshness 21.25; urgency 8/10
-- **AfD wins control of its first German state government**: 14 → 5 — importance 75; freshness 82.74; urgency 8/10
-- **Supreme Court weighs Arizona proof-of-citizenship voting rules**: 9 → 18 — importance 0; freshness 0.0; urgency 8/10
-- **Ocasio-Cortez announces 2028 Senate bid in New York**: 8 → 17 — importance 0; freshness 0.0; urgency 7/10
+- **Dubai introduces 40% film and TV production rebate**: 37 → 10 — importance 45; freshness 100.0; urgency 6/10
+- **Executive charged in alleged scheme to divert Nvidia servers to China**: 22 → 3 — importance 82; freshness 76.66; urgency 8/10
+- **BBC test found AI safeguards could be bypassed to produce workable bomb plans**: 29 → 11 — importance 45; freshness 60.0; urgency 8/10
+- **Trump reportedly urged Fed governors by email to lower rates before expected increase**: 19 → 2 — importance 100; freshness 100.0; urgency 8/10
+- **Simulations suggest why earthquakes can trigger distant faults**: 26 → 12 — importance 45; freshness 90.62; urgency 5/10
+- **Arkansas court orders license suspensions over altered bar exam scores**: 4 → 14 — importance 67; freshness 60.0; urgency 6/10
+- **Court-disclosed audio reveals undercover ICE infiltration of Minneapolis activists**: 5 → 15 — importance 53; freshness 36.63; urgency 8/10
+- **Epidemiology group urges CDC to use state measles death counts**: 3 → 13 — importance 21; freshness 72.13; urgency 7/10
+- **Justice Department finds no ongoing civil rights violations at Mississippi sheriff’s department**: 6 → 16 — importance 63; freshness 24.41; urgency 7/10
+- **AfD wins control of its first German state government**: 15 → 7 — importance 75; freshness 59.4; urgency 8/10
+- **Iran orders nationwide closures to conserve fuel and limit flu**: 13 → 6 — importance 45; freshness 100.0; urgency 8/10
+- **Utah Supreme Court to weigh reviving Petito family’s wrongful death lawsuit**: 1 → 8 — importance 68; freshness 100.0; urgency 5/10
 
 ## Guardrails
 
