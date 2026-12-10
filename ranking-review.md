@@ -4,41 +4,41 @@
 
 ## Hero
 
-- Current: **Fed raises benchmark rate to 4% to 4.25% as inflation rises again**
-- Recommended: **Fed raises benchmark rate to 4% to 4.25% as inflation rises again**
+- Current: **U.S. inflation likely stayed high in November despite cheaper gas**
+- Recommended: **U.S. inflation likely stayed high in November despite cheaper gas**
 - Recommendation: KEEP (not enforced)
 
 ## Top Stories deck
 
 | Rank | Current | Recommended | Score | Why |
 | ---: | --- | --- | ---: | --- |
-| 1 | Pediatricians expand early measles vaccine guidance for infants traveling in U.S. | Fed raises benchmark rate to 4% to 4.25% as inflation rises again | 97 | importance 100; freshness 100.0; urgency 9/10 |
-| 2 | Asian American group plans rallies in 20 cities after fatal New York subway attack | Israel’s Eisenkot secures ultra-Orthodox party’s support before confidence vote | 95 | importance 100; freshness 97.59; urgency 8/10 |
-| 3 | Utah Supreme Court to weigh reviving Petito family’s wrongful death lawsuit | Supreme Court hears challenge to Trump’s third-country deportations | 92 | importance 97; freshness 83.35; urgency 9/10 |
-| 4 | Navy reports 14 suicides, 124 attempts across nine carrier strike groups | Federal officials investigate JBS and National Beef | 89 | importance 97; freshness 91.0; urgency 8/10 |
-| 5 | Epidemiology group urges CDC to use state measles death counts | Kash Patel made first official FBI director visit to Russia since 2013 | 86 | importance 82; freshness 90.09; urgency 8/10 |
-| 6 | Arkansas court orders license suspensions over altered bar exam scores | Trump reportedly urged Fed governors by email to lower rates before expected increase | 81 | importance 100; freshness 83.35; urgency 5/10 |
-| 7 | FBI Director Kash Patel visited Russia for security talks | Navy reports 14 suicides, 124 attempts across nine carrier strike groups | 75 | importance 88; freshness 60.01; urgency 5/10 |
-| 8 | Federal officials investigate JBS and National Beef | Executive charged in alleged scheme to divert Nvidia servers to China | 79 | importance 82; freshness 60.01; urgency 8/10; -6 category saturation |
-| 9 | Ricketts plans stock-purchase ban covering Congress, presidents and Supreme Court | Pediatricians expand early measles vaccine guidance for infants traveling in U.S. | 72 | importance 31; freshness 100.0; urgency 8/10 |
-| 10 | Supreme Court hears challenge to Trump’s third-country deportations | Advocates seek delay in federal SNAP cuts as states face new costs | 77 | importance 80; freshness 79.79; urgency 5/10; -6 category saturation |
-| 11 | Advocates seek delay in federal SNAP cuts as states face new costs | Sundance announces 107 features for Boulder debut, including Julie Andrews and Billy Strings documentaries | 69 | importance 40; freshness 100.0; urgency 6/10 |
-| 12 | Ocasio-Cortez announces 2028 Senate bid in New York | Iran orders nationwide closures to conserve fuel and limit flu | 72 | importance 45; freshness 83.35; urgency 8/10; -6 category saturation |
+| 1 | State unemployment systems go offline amid cybersecurity concerns | Israel’s Eisenkot secures ultra-Orthodox party’s support before confidence vote | 89 | importance 100; freshness 74.24; urgency 8/10 |
+| 2 | Pediatric group recommends earlier measles vaccination for more infants | South Korea’s parliament impeaches chief justice over martial law cases | 88 | importance 87; freshness 100.0; urgency 8/10 |
+| 3 | Asian American group plans rallies in 20 cities after fatal New York subway attack | U.S. inflation likely stayed high in November despite cheaper gas | 88 | importance 100; freshness 100.0; urgency 6/10 |
+| 4 | Utah Supreme Court to weigh reviving Petito family’s wrongful death lawsuit | Pediatric group recommends earlier measles vaccination for more infants | 86 | importance 100; freshness 69.34; urgency 7/10 |
+| 5 | Navy reports 14 suicides, 124 attempts across nine carrier strike groups | Supreme Court hears challenge to Trump’s third-country deportations | 86 | importance 97; freshness 60.0; urgency 9/10 |
+| 6 | Epidemiology group urges CDC to use state measles death counts | Fed raises benchmark rate to 4% to 4.25% as inflation rises again | 83 | importance 100; freshness 76.64; urgency 5/10 |
+| 7 | Justice Department urges National Guard deployment to every New York City subway station | Federal officials investigate JBS and National Beef | 83 | importance 97; freshness 67.65; urgency 8/10 |
+| 8 | State and Treasury officials push National Gallery away from diversity initiatives | State unemployment systems go offline amid cybersecurity concerns | 82 | importance 61; freshness 100.0; urgency 8/10 |
+| 9 | Federal officials investigate JBS and National Beef | Friedman renews push for federal film and TV tax credit ahead of House hearing | 80 | importance 77; freshness 100.0; urgency 6/10 |
+| 10 | FBI Director Kash Patel visited Russia for security talks | Kash Patel made first official FBI director visit to Russia since 2013 | 81 | importance 82; freshness 66.73; urgency 8/10; -6 category saturation |
+| 11 | Ricketts plans stock-purchase ban covering Congress, presidents and Supreme Court | Met Office forecasts record global heat in 2027 as El Niño adds to warming | 75 | importance 46; freshness 100.0; urgency 8/10 |
+| 12 | Supreme Court hears challenge to Trump’s third-country deportations | France’s TF1 pursues $2.1 billion acquisition of M6 | 71 | importance 45; freshness 98.94; urgency 6/10 |
 
 ## Recommended moves
 
-- **Sundance announces 107 features for Boulder debut, including Julie Andrews and Billy Strings documentaries**: 37 → 11 — importance 40; freshness 100.0; urgency 6/10
-- **Fed raises benchmark rate to 4% to 4.25% as inflation rises again**: 19 → 1 — importance 100; freshness 100.0; urgency 9/10
-- **Trump reportedly urged Fed governors by email to lower rates before expected increase**: 21 → 6 — importance 100; freshness 83.35; urgency 5/10
-- **Executive charged in alleged scheme to divert Nvidia servers to China**: 23 → 8 — importance 82; freshness 60.01; urgency 8/10; -6 category saturation
-- **Israel’s Eisenkot secures ultra-Orthodox party’s support before confidence vote**: 15 → 2 — importance 100; freshness 97.59; urgency 8/10
-- **Utah Supreme Court to weigh reviving Petito family’s wrongful death lawsuit**: 3 → 14 — importance 68; freshness 83.35; urgency 5/10
-- **Asian American group plans rallies in 20 cities after fatal New York subway attack**: 2 → 13 — importance 15; freshness 88.72; urgency 6/10
-- **Arkansas court orders license suspensions over altered bar exam scores**: 6 → 16 — importance 67; freshness 43.35; urgency 6/10
-- **FBI Director Kash Patel visited Russia for security talks**: 7 → 17 — importance 15; freshness 100.0; urgency 6/10
-- **Epidemiology group urges CDC to use state measles death counts**: 5 → 15 — importance 21; freshness 55.48; urgency 7/10
-- **Kash Patel made first official FBI director visit to Russia since 2013**: 14 → 5 — importance 82; freshness 90.09; urgency 8/10
-- **Ricketts plans stock-purchase ban covering Congress, presidents and Supreme Court**: 9 → 18 — importance 67; freshness 74.77; urgency 7/10
+- **Friedman renews push for federal film and TV tax credit ahead of House hearing**: 36 → 9 — importance 77; freshness 100.0; urgency 6/10
+- **France’s TF1 pursues $2.1 billion acquisition of M6**: 37 → 12 — importance 45; freshness 98.94; urgency 6/10
+- **U.S. inflation likely stayed high in November despite cheaper gas**: 19 → 3 — importance 100; freshness 100.0; urgency 6/10
+- **Israel’s Eisenkot secures ultra-Orthodox party’s support before confidence vote**: 16 → 1 — importance 100; freshness 74.24; urgency 8/10
+- **Fed raises benchmark rate to 4% to 4.25% as inflation rises again**: 21 → 6 — importance 100; freshness 76.64; urgency 5/10
+- **Met Office forecasts record global heat in 2027 as El Niño adds to warming**: 25 → 11 — importance 46; freshness 100.0; urgency 8/10
+- **South Korea’s parliament impeaches chief justice over martial law cases**: 13 → 2 — importance 87; freshness 100.0; urgency 8/10
+- **Justice Department urges National Guard deployment to every New York City subway station**: 7 → 17 — importance 47; freshness 100.0; urgency 7/10
+- **Navy reports 14 suicides, 124 attempts across nine carrier strike groups**: 5 → 15 — importance 88; freshness 36.66; urgency 5/10
+- **Utah Supreme Court to weigh reviving Petito family’s wrongful death lawsuit**: 4 → 14 — importance 68; freshness 60.0; urgency 5/10
+- **State and Treasury officials push National Gallery away from diversity initiatives**: 8 → 18 — importance 100; freshness 0.0; urgency 5/10
+- **Asian American group plans rallies in 20 cities after fatal New York subway attack**: 3 → 13 — importance 15; freshness 65.37; urgency 6/10
 
 ## Guardrails
 

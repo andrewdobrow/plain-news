@@ -7,7 +7,7 @@
     "resolver_version": "3.0",
     "relationship_engine_version": "1.5"
   },
-  "generated_at": "2026-12-09T23:08:12Z",
+  "generated_at": "2026-12-10T13:08:56Z",
   "mode": "enforce",
   "publication_behavior_changed": false,
   "activation": {},
@@ -20,16 +20,14 @@
       "update_existing": 1
     },
     "eligibility": {
-      "press_release": 1,
-      "publishable": 12
+      "publishable": 13
     },
     "source_classes": {
-      "entertainment_news": 2,
-      "government": 1,
-      "international_news": 2,
-      "national_news": 4,
-      "sports_news": 2,
-      "unknown": 2
+      "entertainment_news": 1,
+      "international_news": 3,
+      "national_news": 3,
+      "technology_news": 1,
+      "unknown": 5
     },
     "rejected_count": 0,
     "rejected_examples": []
@@ -41,29 +39,33 @@
     },
     "examples": [
       {
-        "story_id": "story_001089",
-        "title": "Pediatricians expand early measles vaccine guidance for infants traveling in U.S.",
-        "event_key": "shooting-pennsylvania",
+        "story_id": "story_001108",
+        "title": "State unemployment systems go offline amid cybersecurity concerns",
+        "event_key": "cybersecurity-incident-kansas",
         "relationship": "new_story",
-        "confidence": 0.0891,
+        "confidence": 0.0,
         "reason": "Created new story: conservative merge requirements were not met",
         "decision_trace": [
-          "Category: crime_public_safety",
-          "Facts overlap: 0.00",
-          "Locations overlap: 0.00",
-          "Agencies overlap: 0.00",
-          "Event types overlap: 0.50",
-          "Entities overlap: 0.12",
-          "Title support: 0.00",
-          "Event-key support: 0.00",
-          "Identity anchors: 2",
+          "No sufficiently supported match",
           "Threshold: 0.78"
         ]
       },
       {
-        "story_id": "story_001090",
-        "title": "Asian American group plans rallies in 20 cities after fatal New York subway attack",
-        "event_key": "unknown-event-6ac0b77149",
+        "story_id": "story_001109",
+        "title": "Pediatric group recommends earlier measles vaccination for more infants",
+        "event_key": "war-or-military-action-kentucky",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_001110",
+        "title": "Justice Department urges National Guard deployment to every New York City subway station",
+        "event_key": "unknown-event-89aa419dfd",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -73,9 +75,23 @@
         ]
       },
       {
-        "story_id": "story_001091",
-        "title": "FBI Director Kash Patel visited Russia for security talks",
-        "event_key": "unknown-event-abd7b9564c",
+        "story_id": "story_000629",
+        "title": "State and Treasury officials push National Gallery away from diversity initiatives",
+        "event_key": "election-mississippi",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_001111",
+        "title": "South Korea’s parliament impeaches chief justice over martial law cases",
+        "event_key": "election-4a61413fe8",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -85,68 +101,8 @@
         ]
       },
       {
-        "story_id": "story_001092",
-        "title": "Federal officials investigate JBS and National Beef",
-        "event_key": "unknown-event-c00533dd8e",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001093",
-        "title": "Canada unveils first new foreign policy plan in two decades to reduce U.S. reliance",
-        "event_key": "unknown-event-997d62eb82",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001094",
-        "title": "Israel’s Eisenkot secures ultra-Orthodox party’s support before confidence vote",
-        "event_key": "election-a2e151b612",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001095",
-        "title": "Kash Patel made first official FBI director visit to Russia since 2013",
-        "event_key": "war-or-military-action-0d8277d738",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001096",
-        "title": "Fed raises benchmark rate to 4% to 4.25% as inflation rises again",
-        "event_key": "war-or-military-action-f27aee8789",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001085",
-        "title": "NASA upgrades models for weather outlooks weeks to months ahead",
+        "story_id": "story_001104",
+        "title": "Colombia’s president says drone targeted his helicopter",
         "event_key": "election-florida",
         "relationship": "same_event",
         "confidence": 1.0,
@@ -159,9 +115,9 @@
         ]
       },
       {
-        "story_id": "story_001097",
-        "title": "NFL suspends Tyreek Hill through postseason for personal conduct policy violation",
-        "event_key": "unknown-event-a8d7782ff1",
+        "story_id": "story_001112",
+        "title": "U.S. inflation likely stayed high in November despite cheaper gas",
+        "event_key": "unknown-event-db71daeb5c",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -171,9 +127,9 @@
         ]
       },
       {
-        "story_id": "story_001098",
-        "title": "Kylian Mbappe breaks Lionel Messi’s under-28 Champions League scoring record",
-        "event_key": "shooting-040e896f74",
+        "story_id": "story_001113",
+        "title": "China’s vehicle exports top 10 million through November",
+        "event_key": "war-or-military-action-1225f67915",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -183,9 +139,9 @@
         ]
       },
       {
-        "story_id": "story_001099",
-        "title": "Sundance announces 107 features for Boulder debut, including Julie Andrews and Billy Strings documentaries",
-        "event_key": "unknown-event-885e0e0dec",
+        "story_id": "story_001114",
+        "title": "Met Office forecasts record global heat in 2027 as El Niño adds to warming",
+        "event_key": "death-dfc49354bf",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -195,17 +151,51 @@
         ]
       },
       {
-        "story_id": "story_001081",
-        "title": "Randy Newman returns to concerts after four-and-a-half-year absence",
-        "event_key": "election-new-york",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "reason": "Exact event key already belongs to this story",
+        "story_id": "story_001115",
+        "title": "Immigration website flaws exposed millions of travelers’ records",
+        "event_key": "unknown-event-0cdcfc9236",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
         "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001116",
+        "title": "Kylian Mbappe scores twice as Real Madrid beats Arsenal 4-2",
+        "event_key": "unknown-event-ba7dd308b4",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001117",
+        "title": "Friedman renews push for federal film and TV tax credit ahead of House hearing",
+        "event_key": "legislation-missouri",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_001118",
+        "title": "France’s TF1 pursues $2.1 billion acquisition of M6",
+        "event_key": "business-transaction-08f848a9f7",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
         ]
       },
       {
@@ -233,9 +223,21 @@
         ]
       },
       {
-        "story_id": "story_001069",
-        "title": "Supreme Court weighing Trump's \"third-country\" deportation policy",
-        "event_key": "court-ruling-55bab6229d",
+        "story_id": "story_001109",
+        "title": "News Wrap: Russian strikes target Ukrainian facilities producing drones and missile fuel",
+        "event_key": "war-or-military-action-kentucky",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_001112",
+        "title": "Inflation likely stayed high last month even as gas prices fell",
+        "event_key": "unknown-event-db71daeb5c",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -257,9 +259,9 @@
         ]
       },
       {
-        "story_id": "story_001074",
-        "title": "Trump reportedly emails Federal Reserve governors directly",
-        "event_key": "unknown-event-64513bbe4b",
+        "story_id": "story_001069",
+        "title": "Supreme Court weighing Trump's \"third-country\" deportation policy",
+        "event_key": "court-ruling-55bab6229d",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -269,21 +271,9 @@
         ]
       },
       {
-        "story_id": "story_001095",
-        "title": "Kash Patel traveled to Russia on unannounced trip",
-        "event_key": "war-or-military-action-0d8277d738",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001071",
-        "title": "Advocates push to delay Snap cuts as states brace for billions in costs",
-        "event_key": "unknown-event-890d2e60ae",
+        "story_id": "story_001111",
+        "title": "South Korea parliament votes to impeach Supreme Court chief justice",
+        "event_key": "election-4a61413fe8",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -295,30 +285,35 @@
     ],
     "decision_trace_examples": [
       {
-        "story_id": "story_001089",
-        "title": "Pediatricians expand early measles vaccine guidance for infants traveling in U.S.",
-        "event_key": "shooting-pennsylvania",
+        "story_id": "story_001108",
+        "title": "State unemployment systems go offline amid cybersecurity concerns",
+        "event_key": "cybersecurity-incident-kansas",
         "relationship": "new_story",
-        "confidence": 0.0891,
+        "confidence": 0.0,
         "matched_existing": false,
         "reason": "Created new story: conservative merge requirements were not met",
         "decision_trace": [
-          "Category: crime_public_safety",
-          "Facts overlap: 0.00",
-          "Locations overlap: 0.00",
-          "Agencies overlap: 0.00",
-          "Event types overlap: 0.50",
-          "Entities overlap: 0.12",
-          "Title support: 0.00",
-          "Event-key support: 0.00",
-          "Identity anchors: 2",
+          "No sufficiently supported match",
           "Threshold: 0.78"
         ]
       },
       {
-        "story_id": "story_001090",
-        "title": "Asian American group plans rallies in 20 cities after fatal New York subway attack",
-        "event_key": "unknown-event-6ac0b77149",
+        "story_id": "story_001109",
+        "title": "Pediatric group recommends earlier measles vaccination for more infants",
+        "event_key": "war-or-military-action-kentucky",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_001110",
+        "title": "Justice Department urges National Guard deployment to every New York City subway station",
+        "event_key": "unknown-event-89aa419dfd",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -329,9 +324,24 @@
         ]
       },
       {
-        "story_id": "story_001091",
-        "title": "FBI Director Kash Patel visited Russia for security talks",
-        "event_key": "unknown-event-abd7b9564c",
+        "story_id": "story_000629",
+        "title": "State and Treasury officials push National Gallery away from diversity initiatives",
+        "event_key": "election-mississippi",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_001111",
+        "title": "South Korea’s parliament impeaches chief justice over martial law cases",
+        "event_key": "election-4a61413fe8",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -342,73 +352,8 @@
         ]
       },
       {
-        "story_id": "story_001092",
-        "title": "Federal officials investigate JBS and National Beef",
-        "event_key": "unknown-event-c00533dd8e",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001093",
-        "title": "Canada unveils first new foreign policy plan in two decades to reduce U.S. reliance",
-        "event_key": "unknown-event-997d62eb82",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001094",
-        "title": "Israel’s Eisenkot secures ultra-Orthodox party’s support before confidence vote",
-        "event_key": "election-a2e151b612",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001095",
-        "title": "Kash Patel made first official FBI director visit to Russia since 2013",
-        "event_key": "war-or-military-action-0d8277d738",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001096",
-        "title": "Fed raises benchmark rate to 4% to 4.25% as inflation rises again",
-        "event_key": "war-or-military-action-f27aee8789",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001085",
-        "title": "NASA upgrades models for weather outlooks weeks to months ahead",
+        "story_id": "story_001104",
+        "title": "Colombia’s president says drone targeted his helicopter",
         "event_key": "election-florida",
         "relationship": "same_event",
         "confidence": 1.0,
@@ -422,9 +367,9 @@
         ]
       },
       {
-        "story_id": "story_001097",
-        "title": "NFL suspends Tyreek Hill through postseason for personal conduct policy violation",
-        "event_key": "unknown-event-a8d7782ff1",
+        "story_id": "story_001112",
+        "title": "U.S. inflation likely stayed high in November despite cheaper gas",
+        "event_key": "unknown-event-db71daeb5c",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -435,9 +380,9 @@
         ]
       },
       {
-        "story_id": "story_001098",
-        "title": "Kylian Mbappe breaks Lionel Messi’s under-28 Champions League scoring record",
-        "event_key": "shooting-040e896f74",
+        "story_id": "story_001113",
+        "title": "China’s vehicle exports top 10 million through November",
+        "event_key": "war-or-military-action-1225f67915",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -448,9 +393,9 @@
         ]
       },
       {
-        "story_id": "story_001099",
-        "title": "Sundance announces 107 features for Boulder debut, including Julie Andrews and Billy Strings documentaries",
-        "event_key": "unknown-event-885e0e0dec",
+        "story_id": "story_001114",
+        "title": "Met Office forecasts record global heat in 2027 as El Niño adds to warming",
+        "event_key": "death-dfc49354bf",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -461,18 +406,55 @@
         ]
       },
       {
-        "story_id": "story_001081",
-        "title": "Randy Newman returns to concerts after four-and-a-half-year absence",
-        "event_key": "election-new-york",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "matched_existing": true,
-        "reason": "Exact event key already belongs to this story",
+        "story_id": "story_001115",
+        "title": "Immigration website flaws exposed millions of travelers’ records",
+        "event_key": "unknown-event-0cdcfc9236",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
         "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001116",
+        "title": "Kylian Mbappe scores twice as Real Madrid beats Arsenal 4-2",
+        "event_key": "unknown-event-ba7dd308b4",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001117",
+        "title": "Friedman renews push for federal film and TV tax credit ahead of House hearing",
+        "event_key": "legislation-missouri",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_001118",
+        "title": "France’s TF1 pursues $2.1 billion acquisition of M6",
+        "event_key": "business-transaction-08f848a9f7",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
         ]
       },
       {
@@ -489,6 +471,21 @@
         ]
       },
       {
+        "story_id": "story_001094",
+        "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
+        "event_key": "election-a2e151b612",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
         "story_id": "story_001096",
         "title": "Fed raises rates despite Trump's push for cuts",
         "event_key": "war-or-military-action-f27aee8789",
@@ -502,22 +499,9 @@
         ]
       },
       {
-        "story_id": "story_001069",
-        "title": "Supreme Court weighing Trump's \"third-country\" deportation policy",
-        "event_key": "court-ruling-55bab6229d",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001069",
-        "title": "Supreme Court weighing Trump's \"third-country\" deportation policy",
-        "event_key": "court-ruling-55bab6229d",
+        "story_id": "story_001096",
+        "title": "Fed raises rates despite Trump's push for cuts",
+        "event_key": "war-or-military-action-f27aee8789",
         "relationship": "same_event",
         "confidence": 1.0,
         "matched_existing": true,
@@ -527,6 +511,32 @@
           "Exact event-key mapping: true",
           "No novel follow-up milestone: true",
           "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_001109",
+        "title": "News Wrap: Russian strikes target Ukrainian facilities producing drones and missile fuel",
+        "event_key": "war-or-military-action-kentucky",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_001112",
+        "title": "Inflation likely stayed high last month even as gas prices fell",
+        "event_key": "unknown-event-db71daeb5c",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
         ]
       },
       {
@@ -541,124 +551,19 @@
           "Sparse event-key resolver guard: true",
           "Resolver same-event merge bypassed: true"
         ]
-      },
-      {
-        "story_id": "story_001074",
-        "title": "Trump reportedly emails Federal Reserve governors directly",
-        "event_key": "unknown-event-64513bbe4b",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001074",
-        "title": "Trump reportedly emails Federal Reserve governors directly",
-        "event_key": "unknown-event-64513bbe4b",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "matched_existing": true,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
-        ]
       }
     ]
   },
   "follow_up_detection": {
     "mode": "observe_only",
     "publication_behavior_changed": false,
-    "candidate_count": 2,
+    "candidate_count": 0,
     "high_confidence_candidate_count": 0,
     "unanchored_candidate_suppressed_count": 0,
-    "current_relationships": {
-      "new_story": 2
-    },
-    "milestones": {
-      "death": 1,
-      "opening": 1
-    },
-    "reason_codes": {
-      "agency_match": 2,
-      "entity_match": 1,
-      "identity_anchor_qualified": 2,
-      "location_match": 2,
-      "novel_milestone": 2
-    },
-    "examples": [
-      {
-        "headline": "Asian American group plans rallies in 20 cities after fatal New York subway attack",
-        "event_key": "unknown-event-6ac0b77149",
-        "current_story_id": "story_001090",
-        "current_relationship": "new_story",
-        "candidate_story_id": "story_000584",
-        "candidate_confidence": 0.71,
-        "candidate_milestones": [
-          "death"
-        ],
-        "candidate_reason_codes": [
-          "novel_milestone",
-          "location_match",
-          "agency_match",
-          "entity_match",
-          "identity_anchor_qualified"
-        ],
-        "candidate_trace": [
-          "Follow-up candidate mode: observe_only",
-          "Candidate story: story_000584",
-          "Novel milestones: death",
-          "Exact event-key anchor: False",
-          "Facts overlap: 0.00",
-          "Title overlap: 0.10",
-          "Location match: True",
-          "Agency match: True",
-          "Event type match: False",
-          "Entity match: True",
-          "Agency conflict: False",
-          "Event type conflict: False",
-          "Candidate confidence: 0.71"
-        ]
-      },
-      {
-        "headline": "Federal officials investigate JBS and National Beef",
-        "event_key": "unknown-event-c00533dd8e",
-        "current_story_id": "story_001092",
-        "current_relationship": "new_story",
-        "candidate_story_id": "story_000848",
-        "candidate_confidence": 0.58,
-        "candidate_milestones": [
-          "opening"
-        ],
-        "candidate_reason_codes": [
-          "novel_milestone",
-          "location_match",
-          "agency_match",
-          "identity_anchor_qualified"
-        ],
-        "candidate_trace": [
-          "Follow-up candidate mode: observe_only",
-          "Candidate story: story_000848",
-          "Novel milestones: opening",
-          "Exact event-key anchor: False",
-          "Facts overlap: 0.00",
-          "Title overlap: 0.00",
-          "Location match: True",
-          "Agency match: True",
-          "Event type match: False",
-          "Entity match: False",
-          "Agency conflict: False",
-          "Event type conflict: False",
-          "Candidate confidence: 0.58"
-        ]
-      }
-    ],
+    "current_relationships": {},
+    "milestones": {},
+    "reason_codes": {},
+    "examples": [],
     "retrospective_candidate_count": 0,
     "retrospective_high_confidence_candidate_count": 0,
     "retrospective_activation_eligible_candidate_count": 0,
@@ -693,39 +598,39 @@
   },
   "audience_relevance": {
     "scopes": {
-      "global_major": 38,
-      "international": 32,
-      "unknown": 126,
-      "us_multistate": 26,
-      "us_national": 198,
-      "us_state_regional": 38
+      "global_major": 32,
+      "international": 31,
+      "unknown": 104,
+      "us_multistate": 24,
+      "us_national": 193,
+      "us_state_regional": 33
     },
-    "average_score": 84.12
+    "average_score": 85.17
   },
   "editorial_proximity": {
     "scopes": {
-      "global_major": 38,
-      "international": 32,
-      "unknown": 126,
-      "us_multistate": 26,
-      "us_national": 198,
-      "us_state_regional": 38
+      "global_major": 32,
+      "international": 31,
+      "unknown": 104,
+      "us_multistate": 24,
+      "us_national": 193,
+      "us_state_regional": 33
     },
-    "average_priority": 21.76
+    "average_priority": 23.3
   },
   "story_lifecycle": {
     "counts": {
-      "active": 365,
-      "breaking": 4,
-      "ongoing": 89
+      "active": 332,
+      "breaking": 2,
+      "ongoing": 83
     }
   },
   "registry_health": {
     "repair_version": 16,
     "changed": false,
     "status": "clean",
-    "active_stories_before": 947,
-    "active_stories_after": 947,
+    "active_stories_before": 958,
+    "active_stories_after": 958,
     "quarantined_story_count": 0,
     "quarantined_story_ids": [],
     "quarantine_reasons": {},
@@ -754,20 +659,20 @@
     "unified_incident_groups_resolved": 0,
     "unified_incident_story_records_removed": 0,
     "remaining_unified_incident_groups": 0,
-    "generated_at": "2026-12-09T23:07:41Z",
-    "quarantined_story_records_retained": 126,
-    "active_story_count": 966
+    "generated_at": "2026-12-10T13:08:29Z",
+    "quarantined_story_records_retained": 133,
+    "active_story_count": 977
   },
   "stories": {
-    "total": 458,
+    "total": 417,
     "importance_levels": {
-      "breaking": 53,
-      "high": 54,
-      "normal": 137,
-      "low": 214,
+      "breaking": 54,
+      "high": 50,
+      "normal": 126,
+      "low": 187,
       "archived": 0
     },
-    "average_importance": 33.26,
+    "average_importance": 34.88,
     "top": [
       {
         "story_id": "story_001094",
@@ -779,10 +684,10 @@
           "score": 100,
           "importance": 100,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 1.44
+          "age_hours": 15.45
         },
         "level": "breaking",
         "importance_reasons": [
@@ -828,10 +733,10 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
+          "state": "active",
+          "reason": "Single-event story is current",
           "last_updated": "2026-12-09T21:41:34+00:00",
-          "hours_since_update": 1.44,
+          "hours_since_update": 15.45,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -849,7 +754,7 @@
           "freshness_multiplier": 0.95,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 6.17
+          "age_hours": 20.18
         },
         "level": "breaking",
         "importance_reasons": [
@@ -890,28 +795,28 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
+          "state": "active",
+          "reason": "Single-event story is current",
           "last_updated": "2026-12-09T16:58:11+00:00",
-          "hours_since_update": 6.17,
+          "hours_since_update": 20.18,
           "event_count": 1,
           "timeline_entries": 1
         }
       },
       {
-        "story_id": "story_001069",
-        "title": "Supreme Court weighing Trump's \"third-country\" deportation policy",
-        "score": 97,
+        "story_id": "story_001109",
+        "title": "News Wrap: Russian strikes target Ukrainian facilities producing drones and missile fuel",
+        "score": 100,
         "editorial_priority": 100,
         "editorial_score": 100,
         "score_breakdown": {
           "score": 100,
-          "importance": 97,
+          "importance": 100,
           "proximity_multiplier": 1.0,
           "freshness_multiplier": 0.95,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 16.74
+          "source_multiplier": 1.132,
+          "source_trust": 94,
+          "age_hours": 18.39
         },
         "level": "breaking",
         "importance_reasons": [
@@ -921,14 +826,14 @@
             "points": 32
           },
           {
+            "code": "macroeconomy",
+            "label": "Broad economic consequence",
+            "points": 28
+          },
+          {
             "code": "war_diplomacy",
             "label": "War, diplomacy or national-security consequence",
             "points": 30
-          },
-          {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
           },
           {
             "code": "multi_agency",
@@ -944,8 +849,14 @@
         "audience_relevance": {
           "scope": "us_national",
           "score": 100,
-          "regions": [],
-          "places": []
+          "regions": [
+            "Kentucky",
+            "Wyoming"
+          ],
+          "places": [
+            "Kentucky",
+            "Wyoming"
+          ]
         },
         "editorial_proximity": {
           "score": 100,
@@ -959,8 +870,74 @@
         "lifecycle": {
           "state": "active",
           "reason": "Single-event story is current",
-          "last_updated": "2026-12-09T06:23:41+00:00",
-          "hours_since_update": 16.74,
+          "last_updated": "2026-12-09T18:45:04+00:00",
+          "hours_since_update": 18.39,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_001112",
+        "title": "Inflation likely stayed high last month even as gas prices fell",
+        "score": 100,
+        "editorial_priority": 96,
+        "editorial_score": 96,
+        "score_breakdown": {
+          "score": 96,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 10.91
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "macroeconomy",
+            "label": "Broad economic consequence",
+            "points": 28
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "Washington"
+          ],
+          "places": [
+            "Washington"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "breaking",
+          "reason": "Breaking importance with a current or undated update",
+          "last_updated": "2026-12-10T02:14:30+00:00",
+          "hours_since_update": 10.91,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -969,16 +946,16 @@
         "story_id": "story_001092",
         "title": "Trump administration launches probe into foreign-owned meatpacking 'cartel'",
         "score": 97,
-        "editorial_priority": 98,
-        "editorial_score": 98,
+        "editorial_priority": 94,
+        "editorial_score": 94,
         "score_breakdown": {
-          "score": 98,
+          "score": 94,
           "importance": 97,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 5.39
+          "age_hours": 19.4
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1028,10 +1005,201 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-12-09T17:44:24+00:00",
+          "hours_since_update": 19.4,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_001069",
+        "title": "Supreme Court weighing Trump's \"third-country\" deportation policy",
+        "score": 97,
+        "editorial_priority": 93,
+        "editorial_score": 93,
+        "score_breakdown": {
+          "score": 93,
+          "importance": 97,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 30.75
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "court_action",
+            "label": "Significant court/criminal-justice action",
+            "points": 15
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-12-09T06:23:41+00:00",
+          "hours_since_update": 30.75,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_001111",
+        "title": "South Korea parliament votes to impeach Supreme Court chief justice",
+        "score": 87,
+        "editorial_priority": 88,
+        "editorial_score": 88,
+        "score_breakdown": {
+          "score": 88,
+          "importance": 87,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 1.0,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 0.63
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "court_action",
+            "label": "Significant court/criminal-justice action",
+            "points": 15
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
           "state": "breaking",
           "reason": "Breaking importance with a current or undated update",
-          "last_updated": "2026-12-09T17:44:24+00:00",
-          "hours_since_update": 5.39,
+          "last_updated": "2026-12-10T12:31:02+00:00",
+          "hours_since_update": 0.63,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_001095",
+        "title": "Kash Patel traveled to Russia on unannounced trip",
+        "score": 82,
+        "editorial_priority": 87,
+        "editorial_score": 87,
+        "score_breakdown": {
+          "score": 87,
+          "importance": 82,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 19.95
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-12-09T17:11:27+00:00",
+          "hours_since_update": 19.95,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1040,16 +1208,16 @@
         "story_id": "story_001074",
         "title": "Trump reportedly emails Federal Reserve governors directly",
         "score": 100,
-        "editorial_priority": 96,
-        "editorial_score": 96,
+        "editorial_priority": 86,
+        "editorial_score": 86,
         "score_breakdown": {
-          "score": 96,
+          "score": 86,
           "importance": 100,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
+          "freshness_multiplier": 0.85,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 15.49
+          "age_hours": 29.51
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1109,385 +1277,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-12-09T07:38:16+00:00",
-          "hours_since_update": 15.49,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_001095",
-        "title": "Kash Patel traveled to Russia on unannounced trip",
-        "score": 82,
-        "editorial_priority": 92,
-        "editorial_score": 92,
-        "score_breakdown": {
-          "score": 92,
-          "importance": 82,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 1.0,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 5.94
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
-          "last_updated": "2026-12-09T17:11:27+00:00",
-          "hours_since_update": 5.94,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_001071",
-        "title": "Advocates push to delay Snap cuts as states brace for billions in costs",
-        "score": 80,
-        "editorial_priority": 85,
-        "editorial_score": 85,
-        "score_breakdown": {
-          "score": 85,
-          "importance": 80,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 12.12
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "macroeconomy",
-            "label": "Broad economic consequence",
-            "points": 28
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "New York",
-            "Arizona"
-          ],
-          "places": [
-            "New York",
-            "Arizona"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-12-09T11:00:38+00:00",
-          "hours_since_update": 12.12,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000189",
-        "title": "New federal school lunch rules would cut sugar, boost protein",
-        "score": 100,
-        "editorial_priority": 79,
-        "editorial_score": 79,
-        "score_breakdown": {
-          "score": 79,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.7,
-          "source_multiplier": 1.126,
-          "source_trust": 92,
-          "age_hours": 159.49
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "follow_up",
-            "label": "Story has follow-up coverage",
-            "points": 5
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "New Hampshire",
-            "Connecticut",
-            "Washington",
-            "California",
-            "New Jersey",
-            "Colorado",
-            "New York",
-            "Virginia",
-            "Illinois",
-            "Maryland",
-            "Vermont",
-            "Maine",
-            "Utah"
-          ],
-          "places": [
-            "New Hampshire",
-            "Connecticut",
-            "Washington",
-            "California",
-            "New Jersey",
-            "Colorado",
-            "New York",
-            "Virginia",
-            "Illinois",
-            "Maryland",
-            "Vermont",
-            "Maine",
-            "Utah"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 2,
-        "timeline_entries": 2,
-        "relationship_decisions": 2,
-        "canonical_source_candidates": 7,
-        "lifecycle": {
-          "state": "ongoing",
-          "reason": "Established multi-event story has not updated in the past 72 hours",
-          "last_updated": "2026-12-03T07:38:33+00:00",
-          "hours_since_update": 159.49,
-          "event_count": 2,
-          "timeline_entries": 2
-        }
-      },
-      {
-        "story_id": "story_000893",
-        "title": "Judge grills DOJ official over misconduct claims in failed case against ICE protesters",
-        "score": 100,
-        "editorial_priority": 79,
-        "editorial_score": 79,
-        "score_breakdown": {
-          "score": 79,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.7,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 167.05
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "Washington",
-            "Illinois"
-          ],
-          "places": [
-            "Washington",
-            "Illinois"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-12-03T00:04:58+00:00",
-          "hours_since_update": 167.05,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000911",
-        "title": "Russian diesel tankers blocked from entering New Jersey port",
-        "score": 100,
-        "editorial_priority": 79,
-        "editorial_score": 79,
-        "score_breakdown": {
-          "score": 79,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.7,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 159.5
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "Washington",
-            "New Jersey",
-            "New York"
-          ],
-          "places": [
-            "Washington",
-            "New Jersey",
-            "New York"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 2,
-        "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-12-03T07:37:58+00:00",
-          "hours_since_update": 159.5,
+          "hours_since_update": 29.51,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1505,7 +1295,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 148.37
+          "age_hours": 162.38
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1564,7 +1354,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-12-03T18:45:49+00:00",
-          "hours_since_update": 148.37,
+          "hours_since_update": 162.38,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1582,7 +1372,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 124.2
+          "age_hours": 138.22
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1626,7 +1416,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-12-04T18:55:38+00:00",
-          "hours_since_update": 124.2,
+          "hours_since_update": 138.22,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1644,7 +1434,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 39.7
+          "age_hours": 53.71
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1691,10 +1481,139 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
+          "state": "ongoing",
+          "reason": "Story is older than 48 hours but remains within the active news window",
+          "last_updated": "2026-12-08T07:25:48+00:00",
+          "hours_since_update": 53.71,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_001117",
+        "title": "Rep. Laura Friedman Presses For Passage Of Federal Film & TV Tax Credit, Warns Of Further Production Flight: “Our Competitors Aren’t Waiting For Us”",
+        "score": 77,
+        "editorial_priority": 78,
+        "editorial_score": 78,
+        "score_breakdown": {
+          "score": 78,
+          "importance": 77,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 1.0,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 3.15
+        },
+        "level": "high",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "Missouri"
+          ],
+          "places": [
+            "Missouri"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
           "state": "active",
           "reason": "Single-event story is current",
-          "last_updated": "2026-12-08T07:25:48+00:00",
-          "hours_since_update": 39.7,
+          "last_updated": "2026-12-10T10:00:00+00:00",
+          "hours_since_update": 3.15,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_001071",
+        "title": "Advocates push to delay Snap cuts as states brace for billions in costs",
+        "score": 80,
+        "editorial_priority": 76,
+        "editorial_score": 76,
+        "score_breakdown": {
+          "score": 76,
+          "importance": 80,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 26.13
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "macroeconomy",
+            "label": "Broad economic consequence",
+            "points": 28
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "New York",
+            "Arizona"
+          ],
+          "places": [
+            "New York",
+            "Arizona"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-12-09T11:00:38+00:00",
+          "hours_since_update": 26.13,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1712,7 +1631,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 107.12
+          "age_hours": 121.14
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1747,16 +1666,16 @@
           "score": 100,
           "regions": [
             "Wisconsin",
-            "New York",
             "Maryland",
+            "New York",
             "Georgia",
             "Ohio",
             "Utah"
           ],
           "places": [
             "Wisconsin",
-            "New York",
             "Maryland",
+            "New York",
             "Georgia",
             "Ohio",
             "Utah"
@@ -1775,7 +1694,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-12-05T12:00:26+00:00",
-          "hours_since_update": 107.12,
+          "hours_since_update": 121.14,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1793,7 +1712,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.12,
           "source_trust": 90,
-          "age_hours": 50.15
+          "age_hours": 64.17
         },
         "level": "high",
         "importance_reasons": [
@@ -1838,7 +1757,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-12-07T20:58:44+00:00",
-          "hours_since_update": 50.15,
+          "hours_since_update": 64.17,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1856,7 +1775,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 140.71
+          "age_hours": 154.72
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1904,7 +1823,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-12-04T02:25:19+00:00",
-          "hours_since_update": 140.71,
+          "hours_since_update": 154.72,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1922,7 +1841,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 57.76
+          "age_hours": 71.77
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1974,83 +1893,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-12-07T13:22:13+00:00",
-          "hours_since_update": 57.76,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_001070",
-        "title": "Republican pushes to ban lawmakers, presidents from buying stocks",
-        "score": 67,
-        "editorial_priority": 71,
-        "editorial_score": 71,
-        "score_breakdown": {
-          "score": 71,
-          "importance": 67,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 15.13
-        },
-        "level": "high",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "Washington",
-            "Wisconsin",
-            "Nebraska",
-            "Florida",
-            "Alabama",
-            "Indiana"
-          ],
-          "places": [
-            "Washington",
-            "Wisconsin",
-            "Nebraska",
-            "Florida",
-            "Alabama",
-            "Indiana"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-12-09T08:00:01+00:00",
-          "hours_since_update": 15.13,
+          "hours_since_update": 71.77,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -2068,7 +1911,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 128.17
+          "age_hours": 142.18
         },
         "level": "breaking",
         "importance_reasons": [
@@ -2130,27 +1973,27 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-12-04T14:57:56+00:00",
-          "hours_since_update": 128.17,
+          "hours_since_update": 142.18,
           "event_count": 1,
           "timeline_entries": 1
         }
       },
       {
-        "story_id": "story_001068",
-        "title": "Gabby Petito's parents bring wrongful death lawsuit to Utah Supreme Court",
-        "score": 68,
-        "editorial_priority": 66,
-        "editorial_score": 66,
+        "story_id": "story_000940",
+        "title": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
+        "score": 82,
+        "editorial_priority": 65,
+        "editorial_score": 65,
         "score_breakdown": {
-          "score": 66,
-          "importance": 68,
+          "score": 65,
+          "importance": 82,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.015,
-          "source_trust": 55,
-          "age_hours": 20.56
+          "freshness_multiplier": 0.7,
+          "source_multiplier": 1.132,
+          "source_trust": 94,
+          "age_hours": 144.46
         },
-        "level": "high",
+        "level": "breaking",
         "importance_reasons": [
           {
             "code": "federal_action",
@@ -2158,14 +2001,14 @@
             "points": 32
           },
           {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
           },
           {
-            "code": "single_death",
-            "label": "Death reported",
-            "points": 6
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
           },
           {
             "code": "national_scope",
@@ -2177,14 +2020,12 @@
           "scope": "us_national",
           "score": 100,
           "regions": [
-            "Florida",
-            "Wyoming",
-            "Utah"
+            "Washington",
+            "New York"
           ],
           "places": [
-            "Florida",
-            "Wyoming",
-            "Utah"
+            "Washington",
+            "New York"
           ]
         },
         "editorial_proximity": {
@@ -2197,10 +2038,10 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-12-09T02:34:26+00:00",
-          "hours_since_update": 20.56,
+          "state": "ongoing",
+          "reason": "Story is older than 48 hours but remains within the active news window",
+          "last_updated": "2026-12-04T12:41:08+00:00",
+          "hours_since_update": 144.46,
           "event_count": 1,
           "timeline_entries": 1
         }
