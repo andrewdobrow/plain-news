@@ -7,77 +7,40 @@
     "resolver_version": "3.0",
     "relationship_engine_version": "1.5"
   },
-  "generated_at": "2026-12-10T13:08:56Z",
+  "generated_at": "2026-12-10T23:07:31Z",
   "mode": "enforce",
   "publication_behavior_changed": false,
   "activation": {},
   "registry_path": "/home/runner/work/plain-news/plain-news/story-registry.json",
   "audit": {
-    "candidates_processed": 13,
+    "candidates_processed": 10,
     "routes": {
-      "generate_new": 11,
-      "skip": 1,
-      "update_existing": 1
+      "generate_new": 8,
+      "skip": 2
     },
     "eligibility": {
-      "publishable": 13
+      "low_value": 1,
+      "publishable": 9
     },
     "source_classes": {
-      "entertainment_news": 1,
-      "international_news": 3,
-      "national_news": 3,
-      "technology_news": 1,
-      "unknown": 5
+      "aggregator": 1,
+      "international_news": 1,
+      "national_news": 4,
+      "unknown": 4
     },
     "rejected_count": 0,
     "rejected_examples": []
   },
   "relationships": {
     "counts": {
-      "new_story": 11,
+      "new_story": 8,
       "same_event": 2
     },
     "examples": [
       {
-        "story_id": "story_001108",
-        "title": "State unemployment systems go offline amid cybersecurity concerns",
-        "event_key": "cybersecurity-incident-kansas",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_001109",
-        "title": "Pediatric group recommends earlier measles vaccination for more infants",
-        "event_key": "war-or-military-action-kentucky",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_001110",
-        "title": "Justice Department urges National Guard deployment to every New York City subway station",
-        "event_key": "unknown-event-89aa419dfd",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000629",
-        "title": "State and Treasury officials push National Gallery away from diversity initiatives",
-        "event_key": "election-mississippi",
+        "story_id": "story_001002",
+        "title": "U.S. charges dual citizen with training Chinese military pilots; he faces extradition from Ecuador",
+        "event_key": "arrest-washington",
         "relationship": "same_event",
         "confidence": 1.0,
         "reason": "Exact event key already belongs to this story",
@@ -89,21 +52,9 @@
         ]
       },
       {
-        "story_id": "story_001111",
-        "title": "South Korea’s parliament impeaches chief justice over martial law cases",
-        "event_key": "election-4a61413fe8",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001104",
-        "title": "Colombia’s president says drone targeted his helicopter",
-        "event_key": "election-florida",
+        "story_id": "story_000612",
+        "title": "Judge allows New York murder case against Luigi Mangione to proceed",
+        "event_key": "court-ruling-new-york",
         "relationship": "same_event",
         "confidence": 1.0,
         "reason": "Exact event key already belongs to this story",
@@ -115,69 +66,9 @@
         ]
       },
       {
-        "story_id": "story_001112",
-        "title": "U.S. inflation likely stayed high in November despite cheaper gas",
-        "event_key": "unknown-event-db71daeb5c",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001113",
-        "title": "China’s vehicle exports top 10 million through November",
-        "event_key": "war-or-military-action-1225f67915",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001114",
-        "title": "Met Office forecasts record global heat in 2027 as El Niño adds to warming",
-        "event_key": "death-dfc49354bf",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001115",
-        "title": "Immigration website flaws exposed millions of travelers’ records",
-        "event_key": "unknown-event-0cdcfc9236",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001116",
-        "title": "Kylian Mbappe scores twice as Real Madrid beats Arsenal 4-2",
-        "event_key": "unknown-event-ba7dd308b4",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001117",
-        "title": "Friedman renews push for federal film and TV tax credit ahead of House hearing",
-        "event_key": "legislation-missouri",
+        "story_id": "story_001127",
+        "title": "Trump signs order tightening visa screening and directing immigration guidance changes",
+        "event_key": "war-or-military-action-massachusetts",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: conservative merge requirements were not met",
@@ -187,9 +78,105 @@
         ]
       },
       {
-        "story_id": "story_001118",
-        "title": "France’s TF1 pursues $2.1 billion acquisition of M6",
-        "event_key": "business-transaction-08f848a9f7",
+        "story_id": "story_001128",
+        "title": "Jensen Huang testifies at classified House hearing on Nvidia security concerns",
+        "event_key": "unknown-event-71377d776f",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001129",
+        "title": "Gadi Eisenkot becomes Israel’s prime minister after 58-50 confidence vote",
+        "event_key": "election-ce4eda30c7",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001130",
+        "title": "U.S. stocks fall about 3% as inflation fuels interest-rate concerns",
+        "event_key": "unknown-event-47f6559251",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001131",
+        "title": "New York City to vote on rules for Amazon delivery contractors",
+        "event_key": "legislation-new-york",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_001132",
+        "title": "FBI hiring portal hack exposed data on at least 100,000 people, lawmaker says",
+        "event_key": "cybersecurity-incident-maryland",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_001133",
+        "title": "Ohio State quarterback Tavien St. Clair heads to transfer portal",
+        "event_key": "unknown-event-8ad96d59ac",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001134",
+        "title": "Skydance names leaders for combined Warner Bros. and Paramount TV studio",
+        "event_key": "unknown-event-ed2fd013a6",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001129",
+        "title": "Gadi Eisenkot sworn in as Israeli PM, ousting Benjamin Netanyahu",
+        "event_key": "election-ce4eda30c7",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001130",
+        "title": "Stocks tumble as investors fret over inflation and interest rates",
+        "event_key": "unknown-event-47f6559251",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -202,18 +189,6 @@
         "story_id": "story_001094",
         "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
         "event_key": "election-a2e151b612",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001096",
-        "title": "Fed raises rates despite Trump's push for cuts",
-        "event_key": "war-or-military-action-f27aee8789",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -247,9 +222,9 @@
         ]
       },
       {
-        "story_id": "story_001092",
-        "title": "Trump administration launches probe into foreign-owned meatpacking 'cartel'",
-        "event_key": "unknown-event-c00533dd8e",
+        "story_id": "story_001096",
+        "title": "Fed raises rates despite Trump's push for cuts",
+        "event_key": "war-or-military-action-f27aee8789",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
@@ -271,62 +246,47 @@
         ]
       },
       {
-        "story_id": "story_001111",
-        "title": "South Korea parliament votes to impeach Supreme Court chief justice",
-        "event_key": "election-4a61413fe8",
+        "story_id": "story_001128",
+        "title": "Jensen Huang faces House Intel Committee in classified hearing",
+        "event_key": "unknown-event-71377d776f",
         "relationship": "new_story",
         "confidence": 0.0,
         "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
         "decision_trace": [
           "Sparse event-key resolver guard: true",
           "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001074",
+        "title": "Trump reportedly emails Federal Reserve governors directly",
+        "event_key": "unknown-event-64513bbe4b",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001127",
+        "title": "EXCLUSIVE: Trump orders tougher vetting of US visa applicants, targeting extremism and fraud",
+        "event_key": "war-or-military-action-massachusetts",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
         ]
       }
     ],
     "decision_trace_examples": [
       {
-        "story_id": "story_001108",
-        "title": "State unemployment systems go offline amid cybersecurity concerns",
-        "event_key": "cybersecurity-incident-kansas",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_001109",
-        "title": "Pediatric group recommends earlier measles vaccination for more infants",
-        "event_key": "war-or-military-action-kentucky",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: conservative merge requirements were not met",
-        "decision_trace": [
-          "No sufficiently supported match",
-          "Threshold: 0.78"
-        ]
-      },
-      {
-        "story_id": "story_001110",
-        "title": "Justice Department urges National Guard deployment to every New York City subway station",
-        "event_key": "unknown-event-89aa419dfd",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_000629",
-        "title": "State and Treasury officials push National Gallery away from diversity initiatives",
-        "event_key": "election-mississippi",
+        "story_id": "story_001002",
+        "title": "U.S. charges dual citizen with training Chinese military pilots; he faces extradition from Ecuador",
+        "event_key": "arrest-washington",
         "relationship": "same_event",
         "confidence": 1.0,
         "matched_existing": true,
@@ -339,22 +299,9 @@
         ]
       },
       {
-        "story_id": "story_001111",
-        "title": "South Korea’s parliament impeaches chief justice over martial law cases",
-        "event_key": "election-4a61413fe8",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001104",
-        "title": "Colombia’s president says drone targeted his helicopter",
-        "event_key": "election-florida",
+        "story_id": "story_000612",
+        "title": "Judge allows New York murder case against Luigi Mangione to proceed",
+        "event_key": "court-ruling-new-york",
         "relationship": "same_event",
         "confidence": 1.0,
         "matched_existing": true,
@@ -367,74 +314,9 @@
         ]
       },
       {
-        "story_id": "story_001112",
-        "title": "U.S. inflation likely stayed high in November despite cheaper gas",
-        "event_key": "unknown-event-db71daeb5c",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001113",
-        "title": "China’s vehicle exports top 10 million through November",
-        "event_key": "war-or-military-action-1225f67915",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001114",
-        "title": "Met Office forecasts record global heat in 2027 as El Niño adds to warming",
-        "event_key": "death-dfc49354bf",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001115",
-        "title": "Immigration website flaws exposed millions of travelers’ records",
-        "event_key": "unknown-event-0cdcfc9236",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001116",
-        "title": "Kylian Mbappe scores twice as Real Madrid beats Arsenal 4-2",
-        "event_key": "unknown-event-ba7dd308b4",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001117",
-        "title": "Friedman renews push for federal film and TV tax credit ahead of House hearing",
-        "event_key": "legislation-missouri",
+        "story_id": "story_001127",
+        "title": "Trump signs order tightening visa screening and directing immigration guidance changes",
+        "event_key": "war-or-military-action-massachusetts",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -445,9 +327,113 @@
         ]
       },
       {
-        "story_id": "story_001118",
-        "title": "France’s TF1 pursues $2.1 billion acquisition of M6",
-        "event_key": "business-transaction-08f848a9f7",
+        "story_id": "story_001128",
+        "title": "Jensen Huang testifies at classified House hearing on Nvidia security concerns",
+        "event_key": "unknown-event-71377d776f",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001129",
+        "title": "Gadi Eisenkot becomes Israel’s prime minister after 58-50 confidence vote",
+        "event_key": "election-ce4eda30c7",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001130",
+        "title": "U.S. stocks fall about 3% as inflation fuels interest-rate concerns",
+        "event_key": "unknown-event-47f6559251",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001131",
+        "title": "New York City to vote on rules for Amazon delivery contractors",
+        "event_key": "legislation-new-york",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_001132",
+        "title": "FBI hiring portal hack exposed data on at least 100,000 people, lawmaker says",
+        "event_key": "cybersecurity-incident-maryland",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: conservative merge requirements were not met",
+        "decision_trace": [
+          "No sufficiently supported match",
+          "Threshold: 0.78"
+        ]
+      },
+      {
+        "story_id": "story_001133",
+        "title": "Ohio State quarterback Tavien St. Clair heads to transfer portal",
+        "event_key": "unknown-event-8ad96d59ac",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001134",
+        "title": "Skydance names leaders for combined Warner Bros. and Paramount TV studio",
+        "event_key": "unknown-event-ed2fd013a6",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001129",
+        "title": "Gadi Eisenkot sworn in as Israeli PM, ousting Benjamin Netanyahu",
+        "event_key": "election-ce4eda30c7",
+        "relationship": "new_story",
+        "confidence": 0.0,
+        "matched_existing": false,
+        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
+        "decision_trace": [
+          "Sparse event-key resolver guard: true",
+          "Resolver same-event merge bypassed: true"
+        ]
+      },
+      {
+        "story_id": "story_001130",
+        "title": "Stocks tumble as investors fret over inflation and interest rates",
+        "event_key": "unknown-event-47f6559251",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -474,34 +460,6 @@
         "story_id": "story_001094",
         "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
         "event_key": "election-a2e151b612",
-        "relationship": "same_event",
-        "confidence": 1.0,
-        "matched_existing": true,
-        "reason": "Exact event key already belongs to this story",
-        "decision_trace": [
-          "Relationship: same_event",
-          "Exact event-key mapping: true",
-          "No novel follow-up milestone: true",
-          "Confidence: 1.00"
-        ]
-      },
-      {
-        "story_id": "story_001096",
-        "title": "Fed raises rates despite Trump's push for cuts",
-        "event_key": "war-or-military-action-f27aee8789",
-        "relationship": "new_story",
-        "confidence": 0.0,
-        "matched_existing": false,
-        "reason": "Created new story: sparse event keys require exact-title identity or a supported follow-up",
-        "decision_trace": [
-          "Sparse event-key resolver guard: true",
-          "Resolver same-event merge bypassed: true"
-        ]
-      },
-      {
-        "story_id": "story_001096",
-        "title": "Fed raises rates despite Trump's push for cuts",
-        "event_key": "war-or-military-action-f27aee8789",
         "relationship": "same_event",
         "confidence": 1.0,
         "matched_existing": true,
@@ -527,6 +485,21 @@
         ]
       },
       {
+        "story_id": "story_001109",
+        "title": "News Wrap: Russian strikes target Ukrainian facilities producing drones and missile fuel",
+        "event_key": "war-or-military-action-kentucky",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
         "story_id": "story_001112",
         "title": "Inflation likely stayed high last month even as gas prices fell",
         "event_key": "unknown-event-db71daeb5c",
@@ -540,9 +513,24 @@
         ]
       },
       {
-        "story_id": "story_001092",
-        "title": "Trump administration launches probe into foreign-owned meatpacking 'cartel'",
-        "event_key": "unknown-event-c00533dd8e",
+        "story_id": "story_001112",
+        "title": "Inflation likely stayed high last month even as gas prices fell",
+        "event_key": "unknown-event-db71daeb5c",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
+      },
+      {
+        "story_id": "story_001096",
+        "title": "Fed raises rates despite Trump's push for cuts",
+        "event_key": "war-or-military-action-f27aee8789",
         "relationship": "new_story",
         "confidence": 0.0,
         "matched_existing": false,
@@ -551,19 +539,80 @@
           "Sparse event-key resolver guard: true",
           "Resolver same-event merge bypassed: true"
         ]
+      },
+      {
+        "story_id": "story_001096",
+        "title": "Fed raises rates despite Trump's push for cuts",
+        "event_key": "war-or-military-action-f27aee8789",
+        "relationship": "same_event",
+        "confidence": 1.0,
+        "matched_existing": true,
+        "reason": "Exact event key already belongs to this story",
+        "decision_trace": [
+          "Relationship: same_event",
+          "Exact event-key mapping: true",
+          "No novel follow-up milestone: true",
+          "Confidence: 1.00"
+        ]
       }
     ]
   },
   "follow_up_detection": {
     "mode": "observe_only",
     "publication_behavior_changed": false,
-    "candidate_count": 0,
-    "high_confidence_candidate_count": 0,
+    "candidate_count": 1,
+    "high_confidence_candidate_count": 1,
     "unanchored_candidate_suppressed_count": 0,
-    "current_relationships": {},
-    "milestones": {},
-    "reason_codes": {},
-    "examples": [],
+    "current_relationships": {
+      "new_story": 1
+    },
+    "milestones": {
+      "court_action": 1
+    },
+    "reason_codes": {
+      "agency_match": 1,
+      "entity_match": 1,
+      "identity_anchor_qualified": 1,
+      "location_match": 1,
+      "novel_milestone": 1,
+      "title_continuity": 1
+    },
+    "examples": [
+      {
+        "headline": "Jensen Huang testifies at classified House hearing on Nvidia security concerns",
+        "event_key": "unknown-event-71377d776f",
+        "current_story_id": "story_001128",
+        "current_relationship": "new_story",
+        "candidate_story_id": "story_000833",
+        "candidate_confidence": 0.75,
+        "candidate_milestones": [
+          "court_action"
+        ],
+        "candidate_reason_codes": [
+          "novel_milestone",
+          "location_match",
+          "agency_match",
+          "entity_match",
+          "title_continuity",
+          "identity_anchor_qualified"
+        ],
+        "candidate_trace": [
+          "Follow-up candidate mode: observe_only",
+          "Candidate story: story_000833",
+          "Novel milestones: court_action",
+          "Exact event-key anchor: False",
+          "Facts overlap: 0.00",
+          "Title overlap: 0.50",
+          "Location match: True",
+          "Agency match: True",
+          "Event type match: False",
+          "Entity match: True",
+          "Agency conflict: False",
+          "Event type conflict: False",
+          "Candidate confidence: 0.75"
+        ]
+      }
+    ],
     "retrospective_candidate_count": 0,
     "retrospective_high_confidence_candidate_count": 0,
     "retrospective_activation_eligible_candidate_count": 0,
@@ -599,38 +648,38 @@
   "audience_relevance": {
     "scopes": {
       "global_major": 32,
-      "international": 31,
-      "unknown": 104,
-      "us_multistate": 24,
-      "us_national": 193,
-      "us_state_regional": 33
+      "international": 30,
+      "unknown": 94,
+      "us_multistate": 22,
+      "us_national": 196,
+      "us_state_regional": 30
     },
-    "average_score": 85.17
+    "average_score": 85.91
   },
   "editorial_proximity": {
     "scopes": {
       "global_major": 32,
-      "international": 31,
-      "unknown": 104,
-      "us_multistate": 24,
-      "us_national": 193,
-      "us_state_regional": 33
+      "international": 30,
+      "unknown": 94,
+      "us_multistate": 22,
+      "us_national": 196,
+      "us_state_regional": 30
     },
-    "average_priority": 23.3
+    "average_priority": 24.21
   },
   "story_lifecycle": {
     "counts": {
-      "active": 332,
-      "breaking": 2,
-      "ongoing": 83
+      "active": 319,
+      "breaking": 5,
+      "ongoing": 80
     }
   },
   "registry_health": {
     "repair_version": 16,
     "changed": false,
     "status": "clean",
-    "active_stories_before": 958,
-    "active_stories_after": 958,
+    "active_stories_before": 969,
+    "active_stories_after": 969,
     "quarantined_story_count": 0,
     "quarantined_story_ids": [],
     "quarantine_reasons": {},
@@ -659,24 +708,24 @@
     "unified_incident_groups_resolved": 0,
     "unified_incident_story_records_removed": 0,
     "remaining_unified_incident_groups": 0,
-    "generated_at": "2026-12-10T13:08:29Z",
-    "quarantined_story_records_retained": 133,
-    "active_story_count": 977
+    "generated_at": "2026-12-10T23:07:04Z",
+    "quarantined_story_records_retained": 140,
+    "active_story_count": 985
   },
   "stories": {
-    "total": 417,
+    "total": 404,
     "importance_levels": {
-      "breaking": 54,
-      "high": 50,
-      "normal": 126,
-      "low": 187,
+      "breaking": 57,
+      "high": 49,
+      "normal": 121,
+      "low": 177,
       "archived": 0
     },
-    "average_importance": 34.88,
+    "average_importance": 36.1,
     "top": [
       {
-        "story_id": "story_001094",
-        "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
+        "story_id": "story_001129",
+        "title": "Gadi Eisenkot sworn in as Israeli PM, ousting Benjamin Netanyahu",
         "score": 100,
         "editorial_priority": 100,
         "editorial_score": 100,
@@ -684,10 +733,145 @@
           "score": 100,
           "importance": 100,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
+          "freshness_multiplier": 1.0,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 0.65
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "single_death",
+            "label": "Death reported",
+            "points": 6
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [],
+          "places": []
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "breaking",
+          "reason": "Breaking importance with a current or undated update",
+          "last_updated": "2026-12-10T22:28:35+00:00",
+          "hours_since_update": 0.65,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_001130",
+        "title": "Stocks tumble as investors fret over inflation and interest rates",
+        "score": 100,
+        "editorial_priority": 100,
+        "editorial_score": 100,
+        "score_breakdown": {
+          "score": 100,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 1.0,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 5.7
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "macroeconomy",
+            "label": "Broad economic consequence",
+            "points": 28
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "West Virginia",
+            "Virginia"
+          ],
+          "places": [
+            "West Virginia",
+            "Virginia"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "breaking",
+          "reason": "Breaking importance with a current or undated update",
+          "last_updated": "2026-12-10T17:25:43+00:00",
+          "hours_since_update": 5.7,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_001094",
+        "title": "Israel's Eisenkot expands coalition ahead of vote as deal agreed with ultra-Orthodox party",
+        "score": 100,
+        "editorial_priority": 96,
+        "editorial_score": 96,
+        "score_breakdown": {
+          "score": 96,
+          "importance": 100,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 15.45
+          "age_hours": 25.43
         },
         "level": "breaking",
         "importance_reasons": [
@@ -736,69 +920,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-12-09T21:41:34+00:00",
-          "hours_since_update": 15.45,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_001096",
-        "title": "Fed raises rates despite Trump's push for cuts",
-        "score": 100,
-        "editorial_priority": 100,
-        "editorial_score": 100,
-        "score_breakdown": {
-          "score": 100,
-          "importance": 100,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.123,
-          "source_trust": 91,
-          "age_hours": 20.18
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "macroeconomy",
-            "label": "Broad economic consequence",
-            "points": 28
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-12-09T16:58:11+00:00",
-          "hours_since_update": 20.18,
+          "hours_since_update": 25.43,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -807,16 +929,16 @@
         "story_id": "story_001109",
         "title": "News Wrap: Russian strikes target Ukrainian facilities producing drones and missile fuel",
         "score": 100,
-        "editorial_priority": 100,
-        "editorial_score": 100,
+        "editorial_priority": 96,
+        "editorial_score": 96,
         "score_breakdown": {
-          "score": 100,
+          "score": 96,
           "importance": 100,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
+          "freshness_multiplier": 0.85,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 18.39
+          "age_hours": 28.37
         },
         "level": "breaking",
         "importance_reasons": [
@@ -871,7 +993,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-12-09T18:45:04+00:00",
-          "hours_since_update": 18.39,
+          "hours_since_update": 28.37,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -889,7 +1011,7 @@
           "freshness_multiplier": 0.95,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 10.91
+          "age_hours": 20.88
         },
         "level": "breaking",
         "importance_reasons": [
@@ -934,28 +1056,28 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
+          "state": "active",
+          "reason": "Single-event story is current",
           "last_updated": "2026-12-10T02:14:30+00:00",
-          "hours_since_update": 10.91,
+          "hours_since_update": 20.88,
           "event_count": 1,
           "timeline_entries": 1
         }
       },
       {
-        "story_id": "story_001092",
-        "title": "Trump administration launches probe into foreign-owned meatpacking 'cartel'",
-        "score": 97,
-        "editorial_priority": 94,
-        "editorial_score": 94,
+        "story_id": "story_001096",
+        "title": "Fed raises rates despite Trump's push for cuts",
+        "score": 100,
+        "editorial_priority": 95,
+        "editorial_score": 95,
         "score_breakdown": {
-          "score": 94,
-          "importance": 97,
+          "score": 95,
+          "importance": 100,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
-          "source_multiplier": 1.015,
-          "source_trust": 55,
-          "age_hours": 19.4
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 30.15
         },
         "level": "breaking",
         "importance_reasons": [
@@ -965,19 +1087,14 @@
             "points": 32
           },
           {
+            "code": "macroeconomy",
+            "label": "Broad economic consequence",
+            "points": 28
+          },
+          {
             "code": "war_diplomacy",
             "label": "War, diplomacy or national-security consequence",
             "points": 30
-          },
-          {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
           },
           {
             "code": "national_scope",
@@ -988,12 +1105,8 @@
         "audience_relevance": {
           "scope": "us_national",
           "score": 100,
-          "regions": [
-            "Missouri"
-          ],
-          "places": [
-            "Missouri"
-          ]
+          "regions": [],
+          "places": []
         },
         "editorial_proximity": {
           "score": 100,
@@ -1007,8 +1120,8 @@
         "lifecycle": {
           "state": "active",
           "reason": "Single-event story is current",
-          "last_updated": "2026-12-09T17:44:24+00:00",
-          "hours_since_update": 19.4,
+          "last_updated": "2026-12-09T16:58:11+00:00",
+          "hours_since_update": 30.15,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1026,7 +1139,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 30.75
+          "age_hours": 40.73
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1075,87 +1188,25 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-12-09T06:23:41+00:00",
-          "hours_since_update": 30.75,
+          "hours_since_update": 40.73,
           "event_count": 1,
           "timeline_entries": 1
         }
       },
       {
-        "story_id": "story_001111",
-        "title": "South Korea parliament votes to impeach Supreme Court chief justice",
-        "score": 87,
-        "editorial_priority": 88,
-        "editorial_score": 88,
-        "score_breakdown": {
-          "score": 88,
-          "importance": 87,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 1.0,
-          "source_multiplier": 1.015,
-          "source_trust": 55,
-          "age_hours": 0.63
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "election",
-            "label": "Major election/political consequence",
-            "points": 25
-          },
-          {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [],
-          "places": []
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "breaking",
-          "reason": "Breaking importance with a current or undated update",
-          "last_updated": "2026-12-10T12:31:02+00:00",
-          "hours_since_update": 0.63,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_001095",
-        "title": "Kash Patel traveled to Russia on unannounced trip",
+        "story_id": "story_001128",
+        "title": "Jensen Huang faces House Intel Committee in classified hearing",
         "score": 82,
-        "editorial_priority": 87,
-        "editorial_score": 87,
+        "editorial_priority": 92,
+        "editorial_score": 92,
         "score_breakdown": {
-          "score": 87,
+          "score": 92,
           "importance": 82,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.95,
+          "freshness_multiplier": 1.0,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 19.95
+          "age_hours": 5.13
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1183,8 +1234,20 @@
         "audience_relevance": {
           "scope": "us_national",
           "score": 100,
-          "regions": [],
-          "places": []
+          "regions": [
+            "Connecticut",
+            "Washington",
+            "Arkansas",
+            "Colorado",
+            "Texas"
+          ],
+          "places": [
+            "Connecticut",
+            "Washington",
+            "Arkansas",
+            "Colorado",
+            "Texas"
+          ]
         },
         "editorial_proximity": {
           "score": 100,
@@ -1196,10 +1259,10 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "active",
-          "reason": "Single-event story is current",
-          "last_updated": "2026-12-09T17:11:27+00:00",
-          "hours_since_update": 19.95,
+          "state": "breaking",
+          "reason": "Breaking importance with a current or undated update",
+          "last_updated": "2026-12-10T17:59:49+00:00",
+          "hours_since_update": 5.13,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1217,7 +1280,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 29.51
+          "age_hours": 39.48
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1277,25 +1340,25 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-12-09T07:38:16+00:00",
-          "hours_since_update": 29.51,
+          "hours_since_update": 39.48,
           "event_count": 1,
           "timeline_entries": 1
         }
       },
       {
-        "story_id": "story_000935",
-        "title": "News Wrap: Execution of Fort Hood shooter rescheduled to Saturday",
-        "score": 100,
-        "editorial_priority": 79,
-        "editorial_score": 79,
+        "story_id": "story_001127",
+        "title": "EXCLUSIVE: Trump orders tougher vetting of US visa applicants, targeting extremism and fraud",
+        "score": 88,
+        "editorial_priority": 85,
+        "editorial_score": 85,
         "score_breakdown": {
-          "score": 79,
-          "importance": 100,
+          "score": 85,
+          "importance": 88,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.7,
-          "source_multiplier": 1.132,
-          "source_trust": 94,
-          "age_hours": 162.38
+          "freshness_multiplier": 0.95,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 7.12
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1305,9 +1368,75 @@
             "points": 32
           },
           {
-            "code": "macroeconomy",
-            "label": "Broad economic consequence",
-            "points": 28
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "single_death",
+            "label": "Death reported",
+            "points": 6
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "Massachusetts"
+          ],
+          "places": [
+            "Massachusetts"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "breaking",
+          "reason": "Breaking importance with a current or undated update",
+          "last_updated": "2026-12-10T16:00:14+00:00",
+          "hours_since_update": 7.12,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_001092",
+        "title": "Trump administration launches probe into foreign-owned meatpacking 'cartel'",
+        "score": 97,
+        "editorial_priority": 84,
+        "editorial_score": 84,
+        "score_breakdown": {
+          "score": 84,
+          "importance": 97,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 29.38
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
           },
           {
             "code": "war_diplomacy",
@@ -1320,14 +1449,75 @@
             "points": 15
           },
           {
-            "code": "public_safety",
-            "label": "Public-safety event",
-            "points": 10
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
           },
           {
-            "code": "multiple_deaths",
-            "label": "Multiple deaths reported",
-            "points": 18
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "Missouri"
+          ],
+          "places": [
+            "Missouri"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 1,
+        "lifecycle": {
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-12-09T17:44:24+00:00",
+          "hours_since_update": 29.38,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_001111",
+        "title": "South Korea parliament votes to impeach Supreme Court chief justice",
+        "score": 87,
+        "editorial_priority": 84,
+        "editorial_score": 84,
+        "score_breakdown": {
+          "score": 84,
+          "importance": 87,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.95,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 10.6
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "election",
+            "label": "Major election/political consequence",
+            "points": 25
+          },
+          {
+            "code": "court_action",
+            "label": "Significant court/criminal-justice action",
+            "points": 15
           },
           {
             "code": "national_scope",
@@ -1351,10 +1541,10 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-12-03T18:45:49+00:00",
-          "hours_since_update": 162.38,
+          "state": "breaking",
+          "reason": "Breaking importance with a current or undated update",
+          "last_updated": "2026-12-10T12:31:02+00:00",
+          "hours_since_update": 10.6,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1372,7 +1562,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.132,
           "source_trust": 94,
-          "age_hours": 138.22
+          "age_hours": 148.19
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1416,7 +1606,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-12-04T18:55:38+00:00",
-          "hours_since_update": 138.22,
+          "hours_since_update": 148.19,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1434,7 +1624,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 53.71
+          "age_hours": 63.69
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1484,27 +1674,27 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-12-08T07:25:48+00:00",
-          "hours_since_update": 53.71,
+          "hours_since_update": 63.69,
           "event_count": 1,
           "timeline_entries": 1
         }
       },
       {
-        "story_id": "story_001117",
-        "title": "Rep. Laura Friedman Presses For Passage Of Federal Film & TV Tax Credit, Warns Of Further Production Flight: “Our Competitors Aren’t Waiting For Us”",
-        "score": 77,
+        "story_id": "story_001095",
+        "title": "Kash Patel traveled to Russia on unannounced trip",
+        "score": 82,
         "editorial_priority": 78,
         "editorial_score": 78,
         "score_breakdown": {
           "score": 78,
-          "importance": 77,
+          "importance": 82,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 1.0,
-          "source_multiplier": 1.015,
-          "source_trust": 55,
-          "age_hours": 3.15
+          "freshness_multiplier": 0.85,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 29.93
         },
-        "level": "high",
+        "level": "breaking",
         "importance_reasons": [
           {
             "code": "federal_action",
@@ -1517,6 +1707,11 @@
             "points": 30
           },
           {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
             "code": "national_scope",
             "label": "Nationwide U.S. scope",
             "points": 15
@@ -1525,12 +1720,8 @@
         "audience_relevance": {
           "scope": "us_national",
           "score": 100,
-          "regions": [
-            "Missouri"
-          ],
-          "places": [
-            "Missouri"
-          ]
+          "regions": [],
+          "places": []
         },
         "editorial_proximity": {
           "score": 100,
@@ -1544,8 +1735,79 @@
         "lifecycle": {
           "state": "active",
           "reason": "Single-event story is current",
-          "last_updated": "2026-12-10T10:00:00+00:00",
-          "hours_since_update": 3.15,
+          "last_updated": "2026-12-09T17:11:27+00:00",
+          "hours_since_update": 29.93,
+          "event_count": 1,
+          "timeline_entries": 1
+        }
+      },
+      {
+        "story_id": "story_001002",
+        "title": "DOJ investigating Alice Huang for potential foreign agent violations: sources",
+        "score": 97,
+        "editorial_priority": 76,
+        "editorial_score": 76,
+        "score_breakdown": {
+          "score": 76,
+          "importance": 97,
+          "proximity_multiplier": 1.0,
+          "freshness_multiplier": 0.7,
+          "source_multiplier": 1.123,
+          "source_trust": 91,
+          "age_hours": 100.62
+        },
+        "level": "breaking",
+        "importance_reasons": [
+          {
+            "code": "federal_action",
+            "label": "Federal/national government action",
+            "points": 32
+          },
+          {
+            "code": "war_diplomacy",
+            "label": "War, diplomacy or national-security consequence",
+            "points": 30
+          },
+          {
+            "code": "court_action",
+            "label": "Significant court/criminal-justice action",
+            "points": 15
+          },
+          {
+            "code": "multi_agency",
+            "label": "Multiple agencies involved",
+            "points": 5
+          },
+          {
+            "code": "national_scope",
+            "label": "Nationwide U.S. scope",
+            "points": 15
+          }
+        ],
+        "audience_relevance": {
+          "scope": "us_national",
+          "score": 100,
+          "regions": [
+            "Washington"
+          ],
+          "places": [
+            "Washington"
+          ]
+        },
+        "editorial_proximity": {
+          "score": 100,
+          "scope": "us_national",
+          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
+        },
+        "event_count": 1,
+        "timeline_entries": 1,
+        "relationship_decisions": 1,
+        "canonical_source_candidates": 2,
+        "lifecycle": {
+          "state": "ongoing",
+          "reason": "Story is older than 48 hours but remains within the active news window",
+          "last_updated": "2026-12-06T18:30:05+00:00",
+          "hours_since_update": 100.62,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1563,7 +1825,7 @@
           "freshness_multiplier": 0.85,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 26.13
+          "age_hours": 36.11
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1613,7 +1875,7 @@
           "state": "active",
           "reason": "Single-event story is current",
           "last_updated": "2026-12-09T11:00:38+00:00",
-          "hours_since_update": 26.13,
+          "hours_since_update": 36.11,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1631,7 +1893,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.123,
           "source_trust": 91,
-          "age_hours": 121.14
+          "age_hours": 131.11
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1669,16 +1931,16 @@
             "Maryland",
             "New York",
             "Georgia",
-            "Ohio",
-            "Utah"
+            "Utah",
+            "Ohio"
           ],
           "places": [
             "Wisconsin",
             "Maryland",
             "New York",
             "Georgia",
-            "Ohio",
-            "Utah"
+            "Utah",
+            "Ohio"
           ]
         },
         "editorial_proximity": {
@@ -1694,25 +1956,25 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-12-05T12:00:26+00:00",
-          "hours_since_update": 121.14,
+          "hours_since_update": 131.11,
           "event_count": 1,
           "timeline_entries": 1
         }
       },
       {
-        "story_id": "story_001029",
-        "title": "Ron Howard, Taylor Sheridan, Sean Astin and Jeremy Renner to Testify in Front of Congress About Hollywood Tax Credit",
+        "story_id": "story_001117",
+        "title": "Rep. Laura Friedman Presses For Passage Of Federal Film & TV Tax Credit, Warns Of Further Production Flight: “Our Competitors Aren’t Waiting For Us”",
         "score": 77,
-        "editorial_priority": 73,
-        "editorial_score": 73,
+        "editorial_priority": 74,
+        "editorial_score": 74,
         "score_breakdown": {
-          "score": 73,
+          "score": 74,
           "importance": 77,
           "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.85,
-          "source_multiplier": 1.12,
-          "source_trust": 90,
-          "age_hours": 64.17
+          "freshness_multiplier": 0.95,
+          "source_multiplier": 1.015,
+          "source_trust": 55,
+          "age_hours": 13.12
         },
         "level": "high",
         "importance_reasons": [
@@ -1736,12 +1998,10 @@
           "scope": "us_national",
           "score": 100,
           "regions": [
-            "Nevada",
-            "Texas"
+            "Missouri"
           ],
           "places": [
-            "Nevada",
-            "Texas"
+            "Missouri"
           ]
         },
         "editorial_proximity": {
@@ -1754,10 +2014,10 @@
         "relationship_decisions": 1,
         "canonical_source_candidates": 1,
         "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-12-07T20:58:44+00:00",
-          "hours_since_update": 64.17,
+          "state": "active",
+          "reason": "Single-event story is current",
+          "last_updated": "2026-12-10T10:00:00+00:00",
+          "hours_since_update": 13.12,
           "event_count": 1,
           "timeline_entries": 1
         }
@@ -1775,7 +2035,7 @@
           "freshness_multiplier": 0.7,
           "source_multiplier": 1.015,
           "source_trust": 55,
-          "age_hours": 154.72
+          "age_hours": 164.7
         },
         "level": "breaking",
         "importance_reasons": [
@@ -1823,225 +2083,7 @@
           "state": "ongoing",
           "reason": "Story is older than 48 hours but remains within the active news window",
           "last_updated": "2026-12-04T02:25:19+00:00",
-          "hours_since_update": 154.72,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_001021",
-        "title": "Deadline approaching, funding stopgap may include fight over hemp products",
-        "score": 82,
-        "editorial_priority": 71,
-        "editorial_score": 71,
-        "score_breakdown": {
-          "score": 71,
-          "importance": 82,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.85,
-          "source_multiplier": 1.015,
-          "source_trust": 55,
-          "age_hours": 71.77
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "North Carolina",
-            "Washington",
-            "Kentucky"
-          ],
-          "places": [
-            "North Carolina",
-            "Washington",
-            "Kentucky"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-12-07T13:22:13+00:00",
-          "hours_since_update": 71.77,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000953",
-        "title": "Supreme Court won't halt firing squad execution of Fort Hood shooter Nidal Hasan",
-        "score": 83,
-        "editorial_priority": 66,
-        "editorial_score": 66,
-        "score_breakdown": {
-          "score": 66,
-          "importance": 83,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.7,
-          "source_multiplier": 1.132,
-          "source_trust": 94,
-          "age_hours": 142.18
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "court_action",
-            "label": "Significant court/criminal-justice action",
-            "points": 15
-          },
-          {
-            "code": "public_safety",
-            "label": "Public-safety event",
-            "points": 10
-          },
-          {
-            "code": "single_death",
-            "label": "Death reported",
-            "points": 6
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "South Carolina",
-            "Washington",
-            "Texas"
-          ],
-          "places": [
-            "South Carolina",
-            "Washington",
-            "Texas"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-12-04T14:57:56+00:00",
-          "hours_since_update": 142.18,
-          "event_count": 1,
-          "timeline_entries": 1
-        }
-      },
-      {
-        "story_id": "story_000940",
-        "title": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
-        "score": 82,
-        "editorial_priority": 65,
-        "editorial_score": 65,
-        "score_breakdown": {
-          "score": 65,
-          "importance": 82,
-          "proximity_multiplier": 1.0,
-          "freshness_multiplier": 0.7,
-          "source_multiplier": 1.132,
-          "source_trust": 94,
-          "age_hours": 144.46
-        },
-        "level": "breaking",
-        "importance_reasons": [
-          {
-            "code": "federal_action",
-            "label": "Federal/national government action",
-            "points": 32
-          },
-          {
-            "code": "war_diplomacy",
-            "label": "War, diplomacy or national-security consequence",
-            "points": 30
-          },
-          {
-            "code": "multi_agency",
-            "label": "Multiple agencies involved",
-            "points": 5
-          },
-          {
-            "code": "national_scope",
-            "label": "Nationwide U.S. scope",
-            "points": 15
-          }
-        ],
-        "audience_relevance": {
-          "scope": "us_national",
-          "score": 100,
-          "regions": [
-            "Washington",
-            "New York"
-          ],
-          "places": [
-            "Washington",
-            "New York"
-          ]
-        },
-        "editorial_proximity": {
-          "score": 100,
-          "scope": "us_national",
-          "reason": "Nationwide U.S. consequence directly matches Plain's core audience"
-        },
-        "event_count": 1,
-        "timeline_entries": 1,
-        "relationship_decisions": 1,
-        "canonical_source_candidates": 1,
-        "lifecycle": {
-          "state": "ongoing",
-          "reason": "Story is older than 48 hours but remains within the active news window",
-          "last_updated": "2026-12-04T12:41:08+00:00",
-          "hours_since_update": 144.46,
+          "hours_since_update": 164.7,
           "event_count": 1,
           "timeline_entries": 1
         }
